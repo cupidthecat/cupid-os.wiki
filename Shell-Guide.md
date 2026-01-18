@@ -361,5 +361,5 @@ MOTD.txt  234 bytes
 ---
 
 For more information about cupid-os internals, see:
-- [Home](Home.md) - Overview and quick start
-- [Development Guide](Development-Guide.md) - Contributing and extending the system
+- [[Home]] - Overview and quick start
+- [[Development Guide]] - Contributing and extending the system
