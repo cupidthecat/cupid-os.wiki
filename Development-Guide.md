@@ -430,6 +430,6 @@ testpf
 **Remember**: cupid-os is about learning and experimentation. Don't be afraid to break things, understand why they broke, and fix them. Every bug is a learning opportunity!
 
 For more information:
-- [Home](Home.md) - Project overview
-- [Building](Building.md) - Build system details
-- [Shell Guide](Shell-Guide.md) - Using the shell interface
+- [[Home]] - Project overview
+- [[Building]] - Build system details
+- [[Shell Guide]] - Using the shell interface
