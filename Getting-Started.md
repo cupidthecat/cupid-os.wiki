@@ -189,9 +189,9 @@ Now that you have cupid-os running, here are some suggested next steps:
 - Check system information and timing
 
 ### Learn More
-- Read the [Features](Features.md) page for detailed documentation
-- Check out [Architecture](Architecture.md) to understand how it works
-- Look at [Development](Development.md) if you want to contribute
+- Check out [[Development Guide]] for detailed technical documentation
+- Read [[Bootloader]] to understand how the system starts
+- Look at [[Interrupts and Exceptions]] for system architecture details
 
 ### Experiment
 - Try modifying simple things like shell messages
@@ -203,7 +203,7 @@ Now that you have cupid-os running, here are some suggested next steps:
 If you run into issues:
 
 1. Check this guide again for common solutions
-2. Look at the [Debugging](Debugging.md) guide
+2. Check [[Page Fault Handler]] for debugging techniques
 3. Check existing GitHub issues
 4. Open a new issue with:
    - Your OS and versions
