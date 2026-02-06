@@ -30,10 +30,11 @@ Welcome to the **cupid-os** wiki! cupid-os is a modern, 32-bit operating system 
 │  (GUI)   │  (Shell) │  (Editor) │   (.cup files)    │
 ├──────────┴──────────┴───────────┴───────────────────┤
 │              Shell + CupidScript                    │
-│   38 commands │ bash-like scripting │ ed editor     │
+│   38+ commands │ bash-like scripting │ ed editor    │
+│   colors │ pipes │ redirects │ jobs │ arrays      │
 ├─────────────────────────────────────────────────────┤
-│       Virtual File System (VFS)                     │
-│   RamFS (/) │ DevFS (/dev) │ FAT16 (/home)          │
+│       Virtual File System (VFS)                      │
+│   RamFS (/) │ DevFS (/dev) │ FAT16 (/home)         │
 ├─────────────────────────────────────────────────────┤
 │              Process Scheduler                      │
 │   Round-robin │ 10ms slices │ 32 kernel threads     │
@@ -44,7 +45,7 @@ Welcome to the **cupid-os** wiki! cupid-os is a modern, 32-bit operating system 
 │ Keyboard │  Mouse   │   VGA     │    Serial         │
 │  (IRQ1)  │ (IRQ12)  │ Mode 13h  │   (COM1)          │
 ├──────────┴──────────┴───────────┴───────────────────┤
-│              FAT16 + Block Cache + ATA              │
+│              FAT16 + Block Cache + ATA               │
 │   Block cache │ ATA/IDE PIO │ MBR partitions        │
 ├─────────────────────────────────────────────────────┤
 │              Memory Management                      │
@@ -54,7 +55,7 @@ Welcome to the **cupid-os** wiki! cupid-os is a modern, 32-bit operating system 
 │   Interrupts │ Exceptions │ Timer (100Hz)           │
 ├─────────────────────────────────────────────────────┤
 │              Bootloader (boot.asm)                  │
-│   Real mode → Protected mode │ GDT │ Load kernel    │
+│   Real mode → Protected mode │ GDT │ Load kernel   │
 └─────────────────────────────────────────────────────┘
 ```
 
@@ -106,6 +107,11 @@ cupid-os/
 │   ├── fat16_vfs.c/h          # FAT16 VFS wrapper
 │   ├── exec.c/h               # CUPD program loader
 │   ├── cupidscript*.c/h       # CupidScript scripting language
+│   ├── cupidscript_streams.c/h # Stream system (pipes, fd table)
+│   ├── cupidscript_strings.c  # Advanced string operations
+│   ├── cupidscript_arrays.c/h # Arrays & associative arrays
+│   ├── cupidscript_jobs.c/h   # Background job management
+│   ├── terminal_ansi.c/h      # ANSI escape sequence parser
 │   ├── ed.c/h                 # Ed line editor
 │   ├── process.c/h            # Process scheduler
 │   ├── context_switch.asm     # Assembly context switch
