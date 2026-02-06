@@ -1,6 +1,6 @@
 # Shell Commands
 
-cupid-os provides 38 built-in shell commands. The shell features command history (arrow up/down), tab completion for commands and filenames, current working directory tracking, and prompt display showing the CWD.
+cupid-os provides 38+ built-in shell commands. The shell features command history (arrow up/down), tab completion for commands and filenames, current working directory tracking, prompt display showing the CWD, and ANSI terminal color support.
 
 ---
 
@@ -12,7 +12,7 @@ cupid-os provides 38 built-in shell commands. The shell features command history
 |---------|-------|-------------|
 | `help` | `help` | List all available commands with descriptions |
 | `clear` | `clear` | Clear the screen (works in both text and GUI modes) |
-| `echo` | `echo <text>` | Print text to the terminal |
+| `echo` | `echo <text>` | Print text to the terminal |\n| `echo` | `echo -c <color> <text>` | Print colored text (auto-resets) |
 | `time` | `time` | Show system uptime in seconds and milliseconds |
 | `reboot` | `reboot` | Reboot the machine via keyboard controller reset |
 | `history` | `history` | Show the last 16 commands entered |
@@ -55,6 +55,23 @@ Scripts can also be run as:
 - `./script.cup [args]` — prefix with `./`
 - `script.cup [args]` — just type the `.cup` filename
 
+### Color Commands (CupidScript Builtins)
+
+| Command | Usage | Description |
+|---------|-------|-------------|
+| `setcolor` | `setcolor <fg> [bg]` | Set terminal foreground (and optional background) color |
+| `resetcolor` | `resetcolor` | Reset colors to defaults (light gray on black) |
+| `printc` | `printc <fg> <text>` | Print text in a specific color (auto-resets) |
+
+Color values: 0=Black, 1=Blue, 2=Green, 3=Cyan, 4=Red, 5=Magenta, 6=Brown, 7=Light Gray, 8=Dark Gray, 9=Light Blue, 10=Light Green, 11=Light Cyan, 12=Light Red, 13=Light Magenta, 14=Yellow, 15=White
+
+### Job Control Commands (CupidScript Builtins)
+
+| Command | Usage | Description |
+|---------|-------|-------------|
+| `jobs` | `jobs [-l]` | List background jobs (with `-l` to show PIDs) |
+| `declare` | `declare -A <name>` | Create an associative array |
+
 ### Process Commands
 
 | Command | Usage | Description |
@@ -92,6 +109,61 @@ Scripts can also be run as:
 ---
 
 ## Shell Features
+
+### Terminal Colors
+
+The terminal supports ANSI escape sequences for colored output. Colors work in both CupidScript scripts and interactive shell:
+
+```bash
+# Using built-in commands
+setcolor 2            # Green text
+echo "Success!"
+resetcolor
+
+# Colored echo
+echo -c 4 "Error: something went wrong"
+
+# Print with auto-reset
+printc 14 "Warning: disk nearly full"
+```
+
+### I/O Redirection & Pipes
+
+```bash
+# Pipe output between commands
+cat file.txt | grep error
+
+# Redirect output to file
+ls > filelist.txt
+echo "append this" >> filelist.txt
+
+# Redirect input from file
+sort < unsorted.txt
+
+# Redirect stderr
+command 2> errors.log
+command 2>&1            # Merge stderr into stdout
+```
+
+### Command Substitution
+
+```bash
+# Capture command output
+FILES=$(ls /home)
+echo "Files: $FILES"
+
+# Backtick syntax
+COUNT=`wc -l file.txt`
+```
+
+### Background Jobs
+
+```bash
+long_task &             # Run in background
+echo "PID: $!"          # Last background PID
+jobs                    # List background jobs
+jobs -l                 # List with PIDs
+```
 
 ### Tab Completion
 - Type partial command name + Tab → completes command
@@ -131,6 +203,13 @@ Navigate with `cd` to change the prompt:
 # System info
 > sysinfo
 > time
+
+# Terminal colors
+> setcolor 2
+> echo "This text is green!"
+> resetcolor
+> echo -c 4 "This is red"
+> printc 14 "This is yellow"
 
 # Navigate the VFS
 /> cd /home
