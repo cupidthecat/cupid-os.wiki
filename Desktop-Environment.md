@@ -77,8 +77,52 @@ Up to **16 overlapping windows** with z-ordered rendering.
 The taskbar sits at the bottom of the screen (20 pixels high):
 
 - Left side: "cupid-os" branding text
-- Right side: Buttons for each open window (click to focus)
+- Middle: Buttons for each open window (click to focus)
+- Right side: **Real-time clock** showing time (12-hour AM/PM) and short date
 - Active window is highlighted
+- Click the clock to open the **calendar popup**
+
+### Clock Display
+
+The clock reads from the CMOS Real-Time Clock (RTC) hardware:
+
+| Property | Value |
+|----------|-------|
+| Format | `2:35 PM  Feb 6` |
+| Position | Right-aligned in taskbar |
+| Update | Every minute (polls RTC each redraw, caches formatted strings) |
+| Click | Opens interactive calendar popup |
+
+### Calendar Popup
+
+Click the taskbar clock to open a 220×170 pixel calendar popup centered on screen:
+
+```
+┌─────────────────────────────────────┐
+│  <  February 2026  >                │
+│                        2:35:47 PM   │
+├─────────────────────────────────────┤
+│  Thursday, February 6, 2026        │
+│  Su Mo Tu We Th Fr Sa              │
+│                        1            │
+│   2  3  4  5 [6] 7  8              │
+│   9 10 11 12 13 14 15              │
+│  16 17 18 19 20 21 22              │
+│  23 24 25 26 27 28                 │
+└─────────────────────────────────────┘
+```
+
+**Features:**
+- Current day highlighted with colored background
+- Month/year header with `<` and `>` navigation arrows
+- Full date line (e.g., "Thursday, February 6, 2026")
+- Time display with seconds (updates each redraw)
+- Handles leap years and all month lengths correctly
+- Uses Zeller's congruence for weekday calculation
+
+**Close the popup:**
+- Click outside the calendar area
+- Press Escape
 
 ### Desktop Icons
 
@@ -162,6 +206,9 @@ The ANSI parser handles:
 | Click window body | Focus window |
 | Click desktop icon | Launch application |
 | Click taskbar button | Focus corresponding window |
+| Click taskbar clock | Toggle calendar popup |
+| Click calendar `<`/`>` | Navigate months |
+| Click outside calendar | Close calendar popup |
 
 ---
 
