@@ -70,7 +70,7 @@ This makes cupid-os ideal for learning how computers really work at the lowest l
 
 ---
 
-## 🔧 Quick Start
+## Quick Start
 
 ```bash
 # Install dependencies (Ubuntu/Debian)
