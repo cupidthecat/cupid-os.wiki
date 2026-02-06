@@ -100,15 +100,34 @@ The terminal application runs the shell inside a graphical window:
 | Default size | 280 × 160 pixels |
 | Character buffer | 80 columns × 50 rows |
 | Background | Dark (terminal-style) |
-| Text | White on dark background |
+| Default text | Light gray on dark background |
+| Color support | 16 foreground + 8 background colors via ANSI codes |
 | Cursor | Underline at current position |
 
 ### How It Works
 
 1. Shell writes to a **character buffer** (80×50) instead of VGA text memory
-2. Terminal app **renders** the buffer as graphical text inside its window
-3. Keyboard events are **forwarded** from the desktop event loop to the shell
-4. Shell has a **dual output mode**: text (VGA) or GUI (character buffer)
+2. **ANSI escape sequences** are parsed and stripped from the output stream
+3. A **parallel color buffer** stores per-character foreground/background VGA color indices
+4. Terminal app **renders** each character using its individual color, mapped to the Mode 13h palette
+5. Keyboard events are **forwarded** from the desktop event loop to the shell
+6. Shell has a **dual output mode**: text (VGA) or GUI (character buffer)
+
+### Color Rendering
+
+Each character cell in the terminal has:
+- **Character** — The ASCII character to display
+- **Foreground color** — VGA color index (0–15), mapped to Mode 13h palette
+- **Background color** — VGA color index (0–7), rendered as a colored rectangle behind the character
+
+The ANSI parser handles:
+- `\e[30m` – `\e[37m` — Standard foreground colors
+- `\e[40m` – `\e[47m` — Background colors
+- `\e[90m` – `\e[97m` — Bright foreground colors
+- `\e[0m` — Reset to defaults
+- `\e[1m` — Bold (bright foreground)
+- `\e[2J` — Clear screen
+- `\e[H` — Cursor home
 
 ### Interaction
 
