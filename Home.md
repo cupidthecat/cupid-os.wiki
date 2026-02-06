@@ -1,199 +1,130 @@
 # cupid-os Wiki
 
-Welcome to **cupid-os** - a modern, 32-bit x86 operating system written in **C** and **x86 assembly**, built as a transparent playground for learning low-level systems and experimenting with OS ideas.
-
-It boots on bare metal style rules (no "userland" separation right now): the system is intentionally simple, readable, and hackable.
+Welcome to the **cupid-os** wiki! cupid-os is a modern, 32-bit operating system written in C and x86 Assembly, combining clean design with nostalgic aesthetics. It runs entirely in ring 0 with no security boundaries — inspired by TempleOS and OsakaOS.
 
 ---
 
-## What is cupid-os?
+## 📖 Pages
 
-**cupid-os** is currently a **VGA text-mode**, **interrupt-driven** kernel with a small interactive shell, basic timing, keyboard input, early memory management, and a tiny in-memory filesystem.
-
-If you like the "open the hood and touch everything" vibe (TempleOS-style transparency mixed with classic UNIX/Linux sensibilities), you'll feel at home.
+| Page | Description |
+|------|-------------|
+| [Getting Started](Getting-Started) | Build requirements, compiling, booting in QEMU |
+| [Architecture](Architecture) | System overview, memory layout, boot sequence, component diagram |
+| [Shell Commands](Shell-Commands) | Full reference for all 24 built-in shell commands |
+| [CupidScript](CupidScript) | Scripting language guide — variables, loops, functions, examples |
+| [Ed Editor](Ed-Editor) | How to use the built-in ed(1) line editor |
+| [Desktop Environment](Desktop-Environment) | VGA graphics, window manager, mouse, terminal app |
+| [Process Management](Process-Management) | Scheduler, context switching, process API |
+| [Filesystem](Filesystem) | In-memory FS, FAT16 driver, disk I/O, block cache |
+| [Debugging](Debugging) | Serial console, memory safety, crash testing, assertions |
 
 ---
 
-## Quick Start
+## 🏗️ System at a Glance
 
-### Requirements
-- **NASM**
-- **GCC** (with 32-bit support)
-- **GNU Make**
-- **QEMU** (`qemu-system-i386`)
+```
+┌─────────────────────────────────────────────────────┐
+│                   cupid-os                          │
+├──────────┬──────────┬───────────┬───────────────────┤
+│  Desktop │ Terminal │  Notepad  │   User Scripts    │
+│  (GUI)   │  (Shell) │  (Editor) │   (.cup files)    │
+├──────────┴──────────┴───────────┴───────────────────┤
+│              Shell + CupidScript                    │
+│   24 commands │ bash-like scripting │ ed editor     │
+├─────────────────────────────────────────────────────┤
+│              Process Scheduler                      │
+│   Round-robin │ 10ms slices │ 32 kernel threads     │
+├─────────────────────────────────────────────────────┤
+│              Window Manager (GUI)                   │
+│   16 windows │ z-order │ drag │ focus │ taskbar     │
+├──────────┬──────────┬───────────┬───────────────────┤
+│ Keyboard │  Mouse   │   VGA     │    Serial         │
+│  (IRQ1)  │ (IRQ12)  │ Mode 13h  │   (COM1)          │
+├──────────┴──────────┴───────────┴───────────────────┤
+│              FAT16 Filesystem                       │
+│   Block cache │ ATA/IDE PIO │ MBR partitions        │
+├─────────────────────────────────────────────────────┤
+│              Memory Management                      │
+│   PMM bitmap │ Paging │ Heap + canaries │ Tracking  │
+├─────────────────────────────────────────────────────┤
+│              IDT / IRQ / PIC / PIT                  │
+│   Interrupts │ Exceptions │ Timer (100Hz)           │
+├─────────────────────────────────────────────────────┤
+│              Bootloader (boot.asm)                  │
+│   Real mode → Protected mode │ GDT │ Load kernel   │
+└─────────────────────────────────────────────────────┘
+```
 
-### Build
-From the repo root:
+---
+
+## 🎯 Philosophy
+
+cupid-os embraces complete user empowerment:
+
+- **No security boundaries** — all code runs in ring 0
+- **Direct hardware access** — no abstraction hiding the metal
+- **Full memory visibility** — no virtual memory restrictions
+- **Transparency** — every byte of the system is inspectable
+
+This makes cupid-os ideal for learning how computers really work at the lowest level.
+
+---
+
+## 🔧 Quick Start
+
 ```bash
+# Install dependencies (Ubuntu/Debian)
+sudo apt-get install nasm gcc make qemu-system-x86 dosfstools
+
+# Build
 make
-```
 
-### Run (QEMU)
-
-```bash
+# Run (with serial output)
 make run
-# or:
-make run-noaudio
+
+# Run with FAT16 disk
+make run-disk
 ```
 
-> Tip: If you're adding features and want tight feedback loops, keep QEMU + a terminal open side-by-side and iterate fast.
-
 ---
 
-## Using cupid-os
+## Project Structure
 
-### The Shell
-
-When the kernel finishes init, it drops into an interactive shell.
-
-**Built-in commands (current):**
-
-* `help` - list commands
-* `clear` - clear the screen
-* `echo <text>` - print text
-* `time` - show uptime
-* `reboot` - hard reboot via keyboard controller
-* `history` - show recent commands
-* `ls` - list files in the in-memory filesystem
-* `cat <file>` - print a file
-* `testpf` - intentionally trigger a page fault (for testing)
-
-### Keyboard features
-
-* Basic typing (US layout)
-* Backspace handling
-* Command history navigation (uses arrow keys)
-* Tab completion for command names
-
-  * Special-case completion for `cat ` to complete filenames from the in-memory FS
-
----
-
-## Current Features
-
-### Boot & CPU mode
-
-* Custom bootloader (BIOS load @ `0x7C00`)
-* Loads kernel to `0x1000`
-* Switches from **16-bit real mode** to **32-bit protected mode**
-* Minimal GDT setup
-
-### VGA text console
-
-* 80x25 VGA text mode output
-* Scrolling
-* Hardware cursor updates
-* `print()`, `putchar()`, integer printing, hex printing
-
-### Interrupts & exceptions
-
-* IDT installed with exception + IRQ handlers
-* PIC remapped (IRQs 0-15 mapped to interrupts 32-47)
-* Basic exception reporting (EIP/CS/EFLAGS + error code)
-* **Interactive page-fault handling** (see below)
-
-### Interactive Page-Fault Handler (fault shell)
-
-Instead of halting forever on a page fault, cupid-os can drop into a page-fault prompt that:
-
-* shows **CR2** (faulting address)
-* shows decoded fault flags (present/not-present, read/write, user/kernel)
-* lets you choose actions like:
-
-  * **continue** (retry the faulting instruction)
-  * **reboot** (hard reset)
-  * **info/help** (re-display details / list options)
-
-To test it:
-
-```text
-> testpf
 ```
-
-### Keyboard driver (PS/2)
-
-* IRQ-driven keyboard input
-* Scancode - ASCII mapping (US layout)
-* Shift + Caps Lock tracking
-* Extended scancodes supported (arrows, delete)
-
-### Timers
-
-* PIT configuration and tick-based timing
-* CPU frequency calibration using `RDTSC` (TSC-based measurement)
-* Uptime reporting (shell `time`)
-
-### Memory foundations
-
-* Bitmap-backed **physical page allocator** (targets the first **32MB**)
-* **Identity-mapped paging** (4KB pages, stable addresses in ring 0)
-* Simple kernel heap: `kmalloc()` / `kfree()` with splitting and merge
-
-### Minimal filesystem (in-memory, read-only)
-
-Exposed via `ls` / `cat`:
-
-* `LICENSE.txt`
-* `MOTD.txt`
-
----
-
-## Architecture at a Glance
-
-**Boot flow**
-
-1. BIOS loads boot sector to `0x7C00`
-2. Bootloader prints status, reads kernel sectors into memory @ `0x1000`
-3. Bootloader enables protected mode, sets segments, jumps to kernel
-4. Kernel initializes VGA, paging/memory, IDT/PIC, keyboard, timer, FS
-5. Shell runs and handles user input
-
----
-
-## Contributing / Hacking Guide (high level)
-
-The codebase is intentionally approachable:
-
-* Bootloader: loads kernel + enters protected mode
-* Kernel: init + drivers + shell loop
-* Drivers: keyboard, timer/PIT, speaker, etc.
-* Memory: PMM + paging + heap
-
-If you're making changes:
-
-* Keep changes small and test in QEMU often
-* Prefer clarity over cleverness
-* When adding a subsystem, add a minimal "visible proof" command in the shell (ex: `meminfo`, `ticks`, `beep`, etc.)
-
----
-
-## Roadmap (living)
-
-Some natural next steps:
-
-* Better memory stats + diagnostics commands (`meminfo`, heap dump)
-* Safer/cleaner paging tools (map/unmap helpers, guard pages, etc.)
-* More shell commands and scripting-like ergonomics
-* File loading beyond in-memory static tables
-* Basic process/scheduling experiments
-
----
-
-## Wiki Navigation
-
-Suggested pages (to be written next):
-
-* [[Getting Started]] (toolchain, build, run, debug, common issues)
-* [[Shell Guide]] (commands, key bindings, completion, adding commands)
-* [[Development Guide]] (coding conventions, layout, adding a driver)
-* [[Bootloader]] (real mode - protected mode, GDT, kernel load)
-* [[Interrupts and Exceptions]] (IDT, PIC, IRQ routing)
-* [[Page Fault Handler]] (fault shell, CR2, error decoding, testing)
-* [[Memory Management]] (PMM bitmap, paging, heap allocator)
-* [[Drivers]] (keyboard, PIT/timer, speaker)
+cupid-os/
+├── boot/
+│   └── boot.asm              # Bootloader (real → protected mode)
+├── kernel/
+│   ├── kernel.c/h             # Main kernel, VGA init, entry point
+│   ├── shell.c/h              # Shell with 24 commands
+│   ├── cupidscript*.c/h       # CupidScript scripting language
+│   ├── ed.c/h                 # Ed line editor
+│   ├── process.c/h            # Process scheduler
+│   ├── context_switch.asm     # Assembly context switch
+│   ├── memory.c/h             # Heap, PMM, canaries
+│   ├── fat16.c/h              # FAT16 filesystem
+│   ├── gui.c/h                # Window manager
+│   ├── desktop.c/h            # Desktop environment
+│   ├── graphics.c/h           # Drawing primitives
+│   ├── terminal_app.c/h       # GUI terminal
+│   ├── notepad.c/h            # Notepad application
+│   └── ...                    # IDT, IRQ, PIC, panic, etc.
+├── drivers/
+│   ├── keyboard.c/h           # PS/2 keyboard (IRQ1)
+│   ├── mouse.c/h              # PS/2 mouse (IRQ12)
+│   ├── vga.c/h                # VGA Mode 13h
+│   ├── ata.c/h                # ATA/IDE disk
+│   ├── serial.c/h             # COM1 serial port
+│   ├── timer.c/h + pit.c/h    # PIT timer
+│   └── speaker.c/h            # PC speaker
+├── docs/plans/                # Design documents
+├── link.ld                    # Linker script
+├── Makefile                   # Build system
+└── LICENSE                    # GPLv3
+```
 
 ---
 
 ## License
 
-cupid-os is licensed under **GPLv3**.
+cupid-os is released under the **GNU General Public License v3**.
