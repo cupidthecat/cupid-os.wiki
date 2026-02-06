@@ -20,7 +20,7 @@ Welcome to the **cupid-os** wiki! cupid-os is a modern, 32-bit operating system 
 
 ---
 
-## 🏗️ System at a Glance
+## System at a Glance
 
 ```
 ┌─────────────────────────────────────────────────────┐
@@ -57,7 +57,7 @@ Welcome to the **cupid-os** wiki! cupid-os is a modern, 32-bit operating system 
 
 ---
 
-## 🎯 Philosophy
+## Philosophy
 
 cupid-os embraces complete user empowerment:
 
