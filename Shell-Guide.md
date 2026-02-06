@@ -1,365 +1,139 @@
-# Shell Guide
+# Shell Commands
 
-The cupid-os shell is a basic interactive command-line interface that provides access to system functions and utilities. This guide covers all shell features, commands, and usage patterns.
+cupid-os provides 24 built-in shell commands. The shell features command history (arrow up/down), tab completion for commands and filenames, and prompt display.
 
-## Getting Started
+---
 
-When cupid-os boots successfully, you'll see:
+## Command Reference
 
-```
-cupid-os shell
->
-```
+### System Commands
 
-The shell prompt (`>`) indicates it's ready to accept commands. Type a command and press Enter to execute it.
+| Command | Usage | Description |
+|---------|-------|-------------|
+| `help` | `help` | List all available commands with descriptions |
+| `clear` | `clear` | Clear the screen (works in both text and GUI modes) |
+| `echo` | `echo <text>` | Print text to the terminal |
+| `time` | `time` | Show system uptime in seconds and milliseconds |
+| `reboot` | `reboot` | Reboot the machine via keyboard controller reset |
+| `history` | `history` | Show the last 16 commands entered |
+| `sysinfo` | `sysinfo` | Show uptime, CPU frequency, timer frequency, and memory usage |
 
-## Basic Usage
+### Filesystem Commands
 
-### Command Syntax
+| Command | Usage | Description |
+|---------|-------|-------------|
+| `ls` | `ls` | List files in the in-memory filesystem with sizes |
+| `cat` | `cat <filename>` | Display contents of an in-memory file |
+| `lsdisk` | `lsdisk` | List files on the FAT16 disk |
+| `catdisk` | `catdisk <filename>` | Display contents of a file from FAT16 disk |
+| `sync` | `sync` | Flush the block cache to disk |
+| `cachestats` | `cachestats` | Show block cache hit/miss statistics |
 
-Commands follow a simple format:
-```
-command [arguments...]
-```
+### Editor & Scripting
 
-- Commands are case-sensitive
-- Arguments are separated by spaces
-- Use quotes if arguments contain spaces (not currently supported - arguments are treated as single strings)
+| Command | Usage | Description |
+|---------|-------|-------------|
+| `ed` | `ed [filename]` | Launch the ed line editor (optionally opening a file) |
+| `cupid` | `cupid <script.cup> [args...]` | Run a CupidScript file |
 
-### Special Keys
+Scripts can also be run as:
+- `./script.cup [args]` — prefix with `./`
+- `script.cup [args]` — just type the `.cup` filename
 
-| Key | Function |
-|-----|----------|
-| `Enter` | Execute the current command |
-| `Backspace` | Delete the character before the cursor |
-| `Tab` | Auto-complete commands or filenames |
-| `↑` | Browse command history (previous command) |
-| `↓` | Browse command history (next command) |
+### Process Commands
 
-## Built-in Commands
+| Command | Usage | Description |
+|---------|-------|-------------|
+| `ps` | `ps` | List all processes with PID, state, and name |
+| `kill` | `kill <pid>` | Terminate a process by PID (cannot kill PID 1) |
+| `spawn` | `spawn [n]` | Create 1–16 test counting processes |
+| `yield` | `yield` | Voluntarily yield CPU to the next process |
 
-### help
-Displays a list of all available commands.
+### Debug Commands
 
-```bash
-help
-```
+| Command | Usage | Description |
+|---------|-------|-------------|
+| `memdump` | `memdump <hex_addr> [length]` | Hex + ASCII dump of memory (default 64 bytes, max 512) |
+| `memstats` | `memstats` | Show heap and physical memory statistics |
+| `memleak` | `memleak [seconds]` | Detect allocations older than threshold (default 60s) |
+| `memcheck` | `memcheck` | Walk all heap blocks and verify canary integrity |
+| `stacktrace` | `stacktrace` | Print current call stack (EBP frame chain) |
+| `registers` | `registers` | Dump all general-purpose CPU registers + EFLAGS |
+| `loglevel` | `loglevel [level]` | Get/set serial log level (`debug`/`info`/`warn`/`error`/`panic`) |
+| `logdump` | `logdump` | Print the in-memory circular log buffer |
+| `crashtest` | `crashtest <type>` | Test crash handling (see below) |
 
-**Output:**
-```
-Available commands:
-  help - Show available commands
-  clear - Clear the screen
-  echo - Echo text back
-  time - Show system uptime
-  reboot - Reboot the machine
-  history - Show recent commands
-  ls - List files in the in-memory filesystem
-  cat - Show a file from the in-memory filesystem
-  testpf - Test page fault handler (access invalid memory)
-```
+### Crash Test Types
 
-### clear
-Clears the screen and moves the cursor to the top-left.
+| Type | What it does |
+|------|-------------|
+| `panic` | Trigger a kernel panic with a test message |
+| `nullptr` | Dereference a NULL pointer (page fault) |
+| `divzero` | Divide by zero (exception) |
+| `assert` | Trigger an assertion failure |
+| `overflow` | Overflow a heap buffer (detected on free by canary check) |
+| `stackoverflow` | Allocate 64KB on stack (page fault) |
 
-```bash
-clear
-```
+---
 
-### echo
-Prints the provided text back to the screen, followed by a newline.
-
-```bash
-echo Hello, World!
-echo This is a test message
-```
-
-**Arguments:**
-- `text`: The text to display (can contain spaces)
-
-### time
-Displays the system uptime since boot.
-
-```bash
-time
-```
-
-**Output:**
-```
-Uptime: 45.123s (45123 ms)
-```
-
-Shows uptime in both seconds (with millisecond precision) and total milliseconds.
-
-### reboot
-Performs a hard reboot of the system via the keyboard controller.
-
-```bash
-reboot
-```
-
-**Warning:** This will immediately restart the system without saving any state.
-
-### history
-Displays the command history, showing recently executed commands with line numbers.
-
-```bash
-history
-```
-
-**Output:**
-```
-1: help
-2: time
-3: ls
-4: cat LICENSE.txt
-```
-
-- Shows the most recent commands first
-- Maximum of 16 commands are stored
-- Commands are numbered starting from 1
-
-### ls
-Lists all files in the in-memory filesystem with their sizes.
-
-```bash
-ls
-```
-
-**Output:**
-```
-LICENSE.txt  35123 bytes
-MOTD.txt  234 bytes
-```
-
-### cat
-Displays the contents of a file from the in-memory filesystem.
-
-```bash
-cat LICENSE.txt
-cat MOTD.txt
-```
-
-**Arguments:**
-- `filename`: Name of the file to display
-
-**Error handling:**
-- If the file doesn't exist: `File not found: filename`
-- If no filename provided: `Usage: cat <filename>`
-
-### testpf
-Intentionally triggers a page fault by attempting to access invalid memory. This demonstrates the interactive page fault handler.
-
-```bash
-testpf
-```
-
-**Output:**
-```
-Testing page fault handler...
-Attempting to access invalid memory address 0xDEADBEEF
-```
-
-This will trigger a page fault and drop you into the page fault shell (see below).
-
-## Advanced Features
-
-### Command History
-
-The shell maintains a history of executed commands that can be browsed using arrow keys:
-
-- **↑ (Up Arrow)**: Navigate to previous command in history
-- **↓ (Down Arrow)**: Navigate to next command in history
-
-**Usage:**
-1. Type a few commands
-2. Press ↑ to see previous commands
-3. Press ↓ to return to newer commands or empty line
-4. Press Enter to execute the recalled command
-
-**Notes:**
-- History is preserved across commands
-- Maximum 16 commands stored (oldest are discarded)
-- Editing recalled commands resets history browsing
+## Shell Features
 
 ### Tab Completion
+- Type partial command name + Tab → completes command
+- `cat ` + Tab → completes filenames from in-memory filesystem
+- Multiple matches → lists all possibilities
 
-The shell supports intelligent tab completion for commands and filenames.
+### Command History
+- **Up arrow** — Previous command
+- **Down arrow** — Next command (or clear line)
+- Up to 16 commands stored
 
-#### Command Completion
+### Input Editing
+- **Backspace** — Delete last character
+- Characters are echoed as typed
 
-When typing a command, press Tab to auto-complete:
-
-```bash
-hel<Tab>  # Completes to "help"
-t<Tab>    # Shows "time testpf" options
-```
-
-If multiple matches exist, it displays all options.
-
-#### Filename Completion
-
-Special completion for the `cat` command:
-
-```bash
-cat LIC<Tab>  # Completes to "cat LICENSE.txt"
-```
-
-If multiple files match the prefix, it displays all matching filenames.
-
-### Page Fault Handler
-
-When a page fault occurs (either naturally or via `testpf`), the system drops into an interactive page fault shell:
-
-```
-PAGE FAULT
-CR2: 0xDEADBEEF
-ERR: 0x00000000  (not-present read kernel )
-EIP: 0x0010ABCD  CS: 0x0008  EFLAGS: 0x00000202
-
-Type: continue | reboot | info | help
-pf>
-```
-
-#### Page Fault Information
-
-- **CR2**: The memory address that caused the fault
-- **ERR**: Error code with decoded flags:
-  - `not-present/present`: Whether the page table entry exists
-  - `read/write`: Whether it was a read or write operation
-  - `kernel/user`: Privilege level of the operation
-  - `reserved`: Reserved bit was set
-  - `instruction-fetch`: Fault occurred during instruction fetch
-
-#### Page Fault Commands
-
-| Command | Alias | Description |
-|---------|-------|-------------|
-| `continue` | `c` | Return from fault handler and retry the instruction |
-| `reboot` | `r` | Perform a hard reboot |
-| `info` | | Redisplay fault information |
-| `help` | | Show available commands |
-
-**Usage:**
-```bash
-pf> continue    # Try to continue execution
-pf> info        # Show fault details again
-pf> reboot      # Restart the system
-```
-
-## Shell Internals
-
-### Input Processing
-
-- **Maximum input length**: 80 characters
-- **Character encoding**: ASCII
-- **Special character handling**: Backspace, tab, enter, arrows
-
-### History Implementation
-
-- **Storage**: Circular buffer of 16 commands
-- **Maximum command length**: 80 characters
-- **Navigation**: Stack-based browsing (most recent first)
-
-### Completion Logic
-
-- **Commands**: Exact prefix matching against command table
-- **Files**: Only works for `cat` command, matches against filesystem entries
-- **Multiple matches**: Displays all options, requires manual completion
-
-## Troubleshooting
-
-### Common Issues
-
-#### Command not found
-- Check spelling and case sensitivity
-- Use `help` to see available commands
-- Try tab completion
-
-#### Tab completion not working
-- Ensure you're typing at the beginning of a command
-- For file completion, only `cat` supports it currently
-
-#### History navigation not working
-- Make sure you have executed some commands first
-- History is cleared on reboot
-
-#### Page fault shell not responding
-- The page fault shell only accepts basic input
-- No history or tab completion in fault shell
-
-### Error Messages
-
-| Message | Cause | Solution |
-|---------|-------|----------|
-| `Unknown command: xyz` | Command doesn't exist | Check spelling or use `help` |
-| `File not found: xyz` | File doesn't exist in filesystem | Use `ls` to see available files |
-| `Usage: cat <filename>` | Missing filename argument | Provide a filename |
-
-## Extending the Shell
-
-### Adding New Commands
-
-To add a new command (for developers):
-
-1. Add a function: `static void shell_newcmd(const char* args)`
-2. Add to command table: `{"newcmd", "Description", shell_newcmd}`
-3. Implement the command logic
-
-### Command Categories
-
-Current commands fall into these categories:
-
-- **Information**: `help`, `time`, `history`
-- **System control**: `clear`, `reboot`
-- **Filesystem**: `ls`, `cat`
-- **Testing**: `testpf`
-- **Utility**: `echo`
+---
 
 ## Examples
 
-### Basic Session
-```
-cupid-os shell
-> help
-Available commands:
-  help - Show available commands
-  clear - Clear the screen
-  echo - Echo text back
-  time - Show system uptime
-  reboot - Reboot the machine
-  history - Show recent commands
-  ls - List files in the in-memory filesystem
-  cat - Show a file from the in-memory filesystem
-  testpf - Test page fault handler (access invalid memory)
+```bash
+# System info
+> sysinfo
 > time
-Uptime: 12.345s (12345 ms)
-> ls
-LICENSE.txt  35123 bytes
-MOTD.txt  234 bytes
-> cat MOTD.txt
-Welcome to cupid-os!
->
-```
 
-### Using History and Completion
-```
-> echo hello<Tab>  # No completion (echo takes any text)
-> hist<Tab>        # Completes to "history"
-> history
-1: help
-2: time
-3: ls
-4: cat MOTD.txt
-5: history
-> <↑><↑><↑><Enter>  # Execute "ls" again
-LICENSE.txt  35123 bytes
-MOTD.txt  234 bytes
->
+# Files
+> ls
+> cat MOTD.txt
+> lsdisk
+> catdisk README.TXT
+
+# Create and run a script
+> ed hello.cup
+a
+echo "Hello from CupidScript!"
+.
+w
+q
+> cupid hello.cup
+
+# Process management
+> ps
+> spawn 3
+> ps
+> kill 4
+
+# Debugging
+> memstats
+> memcheck
+> memdump 0xB8000 32
+> loglevel debug
+> logdump
 ```
 
 ---
 
-For more information about cupid-os internals, see:
-- [[Home]] - Overview and quick start
-- [[Development Guide]] - Contributing and extending the system
+## See Also
+
+- [CupidScript](CupidScript) — Scripting language reference
+- [Ed Editor](Ed-Editor) — Editor usage guide
+- [Debugging](Debugging) — In-depth debugging guide
