@@ -10,7 +10,7 @@ Welcome to the **cupid-os** wiki! cupid-os is a modern, 32-bit operating system 
 |------|-------------|
 | [Getting Started](Getting-Started) | Build requirements, compiling, booting in QEMU |
 | [Architecture](Architecture) | System overview, memory layout, boot sequence, component diagram |
-| [Shell Commands](Shell Guide) | Full reference for all 24 built-in shell commands |
+| [Shell Commands](Shell-Guide) | Full reference for all 24 built-in shell commands |
 | [CupidScript](CupidScript) | Scripting language guide — variables, loops, functions, examples |
 | [Ed Editor](Ed-Editor) | How to use the built-in ed(1) line editor |
 | [Desktop Environment](Desktop-Environment) | VGA graphics, window manager, mouse, terminal app |
