@@ -4,7 +4,7 @@ Welcome to the **cupid-os** wiki! cupid-os is a modern, 32-bit operating system 
 
 ---
 
-## 📖 Pages
+## Pages
 
 | Page | Description |
 |------|-------------|
