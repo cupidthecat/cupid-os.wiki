@@ -25,8 +25,7 @@ BIOS loads boot.asm at 0x7C00 (real mode, 16-bit)
             ├── heap_init()         — Kernel heap with canaries
             ├── keyboard_init()     — PS/2 keyboard (IRQ1)
             ├── pit_init()          — PIT at 100Hz (IRQ0)
-            ├── serial_init()       — COM1 at 115200 baud
-            ├── fat16_init()        — FAT16 filesystem + block cache
+            ├── serial_init()       — COM1 at 115200 baud            ├── rtc_init()          ─ CMOS Real-Time Clock            ├── fat16_init()        — FAT16 filesystem + block cache
             ├── fs_init()           — In-memory filesystem
             ├── vfs_init()          — Virtual File System
             │   ├── Register ramfs, devfs, fat16 filesystem types
@@ -100,6 +99,7 @@ BIOS loads boot.asm at 0x7C00 (real mode, 16-bit)
 | ATA | `ata.c/h` | — | PIO disk read/write |
 | Serial | `serial.c/h` | — | COM1 logging |
 | Speaker | `speaker.c/h` | — | PC speaker tones |
+| RTC | `rtc.c/h` | — | CMOS real-time clock |
 
 ### Subsystems
 | Subsystem | Files | Purpose |
@@ -119,6 +119,7 @@ BIOS loads boot.asm at 0x7C00 (real mode, 16-bit)
 | Terminal | `terminal_app.c/h` | GUI terminal application |
 | Notepad | `notepad.c/h` | Text editor application (VFS file dialog) |
 | Clipboard | `clipboard.c/h` | System clipboard |
+| Calendar | `calendar.c/h` | Calendar math, time/date formatting, popup state |
 
 ---
 
@@ -161,11 +162,11 @@ This avoids the complexity and stack corruption risks of switching inside interr
       │
       ▼
 ┌──────────────┐     ┌──────────────┐     ┌──────────────┐
-     Lexer      ───▶     Parser      ───▶   Interpreter  
+│    Lexer     │───▶│    Parser    │────▶│  Interpreter │
 │ (tokenize)   │     │ (build AST)  │     │ (execute AST)│
 └──────────────┘     └──────────────┘     └──────┬───────┘
-                                                  │
-                           ┌──────────────────────┤
+                                                 │
+                           ┌─────────────────────┤
                            ▼                      ▼
                     ┌──────────────┐     ┌──────────────┐
                     │   Runtime    │     │    Shell     │
