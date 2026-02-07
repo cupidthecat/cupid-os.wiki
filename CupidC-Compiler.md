@@ -269,6 +269,8 @@ switch (cmd) {
 
 `break` and `continue` work inside `while`, `for`, `do-while` loops, and `switch` statements.
 
+**Break statement implementation**: CupidC supports multiple `break` statements per loop (up to 32 breaks per loop, 64 nested loop levels). The compiler maintains an array of break patch locations and patches them all when the loop ends.
+
 ### Functions
 
 Functions use the cdecl calling convention. Up to 16 parameters per function.
@@ -293,9 +295,31 @@ Forward references are supported: functions can call other functions that are de
 ```c
 char* msg = "Hello, CupidOS!\n";
 char ch = 'A';
+char esc = '\x1B';  // ESC character for ANSI codes
 ```
 
-Escape sequences: `\n` (newline), `\t` (tab), `\r` (carriage return), `\\` (backslash), `\'` (single quote), `\"` (double quote), `\0` (null).
+#### Escape Sequences
+
+CupidC supports the following escape sequences in string and character literals:
+
+| Escape | Meaning | ASCII Value |
+|--------|---------|-------------|
+| `\n` | Newline (LF) | 10 |
+| `\t` | Tab | 9 |
+| `\r` | Carriage return (CR) | 13 |
+| `\b` | Backspace | 8 |
+| `\\` | Backslash | 92 |
+| `\'` | Single quote | 39 |
+| `\"` | Double quote | 34 |
+| `\0` | Null terminator | 0 |
+| `\xNN` | Hexadecimal byte (00-FF) | Variable |
+
+**Hexadecimal Escapes**: The `\xNN` escape sequence allows specifying a byte value in hexadecimal. Both uppercase and lowercase hex digits are supported:
+
+```c
+char *red = "\x1B[31m";     // ANSI red color code
+print("\x48\x69");          // Prints "Hi" (0x48='H', 0x69='i')
+```
 
 String literals are stored in the data section and their address is loaded into registers.
 
@@ -635,6 +659,116 @@ void main() {
     vfs_close(fd);
 }
 ```
+
+---
+
+## Common Patterns
+
+### Parsing Command-Line Arguments
+
+Programs receive arguments as a single string via `get_args()`. To parse multiple space-separated arguments, use a token parsing function:
+
+```c
+// Parse a single token from a string
+int parse_token(char *str, int start, char *out, int maxlen) {
+    int i = start;
+
+    // Skip leading spaces
+    while (str[i] == ' ' || str[i] == '\t') {
+        i = i + 1;
+    }
+
+    // Check if end of string
+    if (str[i] == 0) {
+        out[0] = 0;
+        return 0;
+    }
+
+    // Copy token until space or end
+    int j = 0;
+    while (str[i] != 0 && str[i] != ' ' && str[i] != '\t' && j < maxlen - 1) {
+        out[j] = str[i];
+        i = i + 1;
+        j = j + 1;
+    }
+    out[j] = 0;
+
+    return i - start;
+}
+
+// Usage example
+void main() {
+    char *args = (char*)get_args();
+    char token[256];
+    int pos = 0;
+
+    while (1) {
+        int len = parse_token(args, pos, token, 256);
+        if (len == 0) break;  // No more tokens
+
+        print("Token: ");
+        print(token);
+        print("\n");
+
+        pos = pos + len;
+    }
+}
+```
+
+This pattern is used in commands like `rm` to handle multiple file arguments.
+
+### Error Handling with VFS
+
+VFS functions return negative error codes on failure. Check return values and provide user-friendly error messages:
+
+```c
+int fd = vfs_open(path, 0);
+if (fd < 0) {
+    print("Error opening file: ");
+    print(path);
+    print("\n");
+    return;
+}
+
+// Use file...
+vfs_close(fd);
+```
+
+Common VFS error codes:
+- `-2`: No such file or directory (ENOENT)
+- `-13`: Permission denied (EACCES)
+- `-21`: Is a directory (EISDIR)
+
+### Using ANSI Colors
+
+Use hexadecimal escape sequences to embed ANSI color codes:
+
+```c
+void main() {
+    char *red = "\x1B[31m";
+    char *green = "\x1B[32m";
+    char *reset = "\x1B[0m";
+
+    print(red);
+    print("Error: ");
+    print(reset);
+    print("Something went wrong\n");
+
+    print(green);
+    print("Success!\n");
+    print(reset);
+}
+```
+
+Common ANSI codes:
+- `\x1B[0m` — Reset all attributes
+- `\x1B[31m` — Red text
+- `\x1B[32m` — Green text
+- `\x1B[33m` — Yellow text
+- `\x1B[34m` — Blue text
+- `\x1B[35m` — Magenta text
+- `\x1B[36m` — Cyan text
+- `\x1B[95m` — Bright magenta
 
 ---
 
