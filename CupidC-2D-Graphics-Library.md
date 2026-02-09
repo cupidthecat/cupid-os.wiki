@@ -292,6 +292,111 @@ void gfx2d_draw_cursor();   // draw cursor at current mouse position
 void gfx2d_cursor_hide();   // restore pixels under cursor (call before drawing frame)
 ```
 
+### File Dialogs
+
+Modal file open/save dialogs with directory navigation. The dialog blocks the caller with its own event loop (keyboard + mouse) until the user confirms or cancels. Visual style matches the Win95-inspired notepad dialog.
+
+```c
+int gfx2d_file_dialog_open(char *start_path, char *result_path, char *filter_ext);
+int gfx2d_file_dialog_save(char *start_path, char *default_name,
+                           char *result_path, char *filter_ext);
+```
+
+**Parameters:**
+
+| Parameter | Description |
+|-----------|-------------|
+| `start_path` | Initial directory to browse (e.g., `"/"`, `"/home"`) |
+| `default_name` | Pre-filled filename for save dialog (e.g., `"untitled.bmp"`) |
+| `result_path` | Output buffer for selected path (must be 128 bytes / `VFS_MAX_PATH`) |
+| `filter_ext` | Extension filter (e.g., `".bmp"`, `".txt"`) or `0` for all files |
+
+**Returns:** `1` if user confirmed, `0` if cancelled, negative on error.
+
+**Dialog features:**
+- Directory listing with `[D]` icons for folders, `|=` for files
+- Click or Enter to navigate into directories, `..` goes up
+- Double-click file to select (open) or type a filename (save)
+- Scrollable file list (up to 64 entries)
+- OK and Cancel buttons
+- Extension filter shown in title bar: `"Open (*.bmp)"`
+
+**Example:**
+```c
+void main() {
+    gfx2d_init();
+    gfx2d_fullscreen_enter();
+
+    char path[128];
+
+    // Open dialog filtered to .bmp files
+    if (file_dialog_open("/home", path, ".bmp") == 1) {
+        int spr = gfx2d_sprite_load(path);
+        if (spr >= 0) {
+            gfx2d_sprite_draw(spr, 0, 0);
+            gfx2d_flip();
+            gfx2d_sprite_free(spr);
+        }
+    }
+
+    gfx2d_fullscreen_exit();
+}
+```
+
+### BMP Image Support
+
+Load and save standard 24-bit BMP (bitmap) image files. Decodes to/from 32bpp XRGB pixel buffers (`0x00RRGGBB`), compatible with the framebuffer and sprite system.
+
+```c
+int bmp_get_info(char *path, void *info);        // read dimensions without loading pixels
+int bmp_decode(char *path, int *buffer, int buffer_size);  // decode BMP to XRGB buffer
+int bmp_encode(char *path, int *buffer, int width, int height);  // encode XRGB buffer to BMP
+int bmp_decode_to_fb(char *path, int x, int y);  // decode BMP directly to framebuffer
+```
+
+**`bmp_info_t` struct** (passed as `void*` to `bmp_get_info`):
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `width` | `int` | Image width in pixels |
+| `height` | `int` | Image height in pixels |
+| `bpp` | `int` | Bits per pixel (24 for supported files) |
+| `data_size` | `int` | Bytes needed for XRGB buffer (`width * height * 4`) |
+
+**Error codes:**
+
+| Code | Name | Meaning |
+|------|------|--------|
+| `0` | `BMP_OK` | Success |
+| `-1` | `BMP_EINVAL` | Invalid file or parameters |
+| `-2` | `BMP_EFORMAT` | Unsupported BMP format (not 24-bit uncompressed) |
+| `-3` | `BMP_EIO` | File I/O error |
+| `-4` | `BMP_ENOMEM` | Buffer too small |
+
+**Supported format:** BITMAPINFOHEADER (Windows 3.x+), 24-bit uncompressed only. Max dimension: 8192×8192.
+
+**Example — Screenshot:**
+```c
+void main() {
+    // Capture the framebuffer as a BMP
+    int *fb = 0;  // use gfx2d framebuffer
+    // ... draw something first ...
+    bmp_encode("/home/screen.bmp", fb, 640, 480);
+    println("Screenshot saved!");
+}
+```
+
+**Example — Load and display:**
+```c
+void main() {
+    // Decode directly to screen
+    int ret = bmp_decode_to_fb("/home/logo.bmp", 100, 100);
+    if (ret < 0) {
+        println("Failed to load BMP");
+    }
+}
+```
+
 ---
 
 ## Example: Retro Window
@@ -322,9 +427,13 @@ void draw_window(int x, int y, int w, int h, char *title) {
 
 | File | Purpose |
 |------|---------|
-| `kernel/gfx2d.h` | Public API header |
-| `kernel/gfx2d.c` | Library implementation |
-| `cupidc.c` | Binding registration (~80 entries) |
+| `kernel/gfx2d.h` | Public API header (including file dialogs) |
+| `kernel/gfx2d.c` | Library implementation (including file dialog UI + event loop) |
+| `kernel/bmp.h` | BMP encoding/decoding API header |
+| `kernel/bmp.c` | BMP format implementation |
+| `kernel/vfs_helpers.h` | High-level VFS convenience functions |
+| `kernel/vfs_helpers.c` | VFS helpers implementation |
+| `cupidc.c` | Binding registration (~100 entries) |
 | `cupidc_lex.c` | `unsigned`, `typedef`, `const` keywords |
 | `cupidc_parse.c` | Type parsing for new keywords |
 
