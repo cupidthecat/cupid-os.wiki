@@ -19,6 +19,7 @@ Welcome to the **cupid-os** wiki! cupid-os is a modern, 32-bit operating system 
 | [Desktop Environment](Desktop-Environment) | VBE 640×480 32bpp graphics, window manager, mouse, terminal app |
 | [Process Management](Process-Management) | Scheduler, context switching, process API |
 | [Filesystem](Filesystem) | VFS, RamFS, DevFS, FAT16, disk I/O, program loader |
+| [Disk Setup](Disk-Setup) | Creating and formatting FAT16 disk images for QEMU |
 | [ELF Programs](ELF-Programs) | Compiling, loading, and running ELF32 executables, syscall table API |
 | [Debugging](Debugging) | Serial console, memory safety, crash testing, assertions |
 
@@ -34,11 +35,11 @@ Welcome to the **cupid-os** wiki! cupid-os is a modern, 32-bit operating system 
 │  (GUI)   │  (Shell) │  (Editor) │   (.cup files)    │
 ├──────────┴──────────┴───────────┴───────────────────┤
 │              Shell + CupidScript + CupidC           │
-│   40+ commands │ bash-like scripting │ C compiler  │
-│   colors │ pipes │ redirects │ jobs │ JIT + AOT   │
+│   40+ commands │ bash-like scripting │ C compiler   │
+│   colors │ pipes │ redirects │ jobs │ JIT + AOT     │
 ├─────────────────────────────────────────────────────┤
-│       Virtual File System (VFS)                      │
-│   RamFS (/) │ DevFS (/dev) │ FAT16 (/home)         │
+│       Virtual File System (VFS)                     │
+│   RamFS (/) │ DevFS (/dev) │ FAT16 (/home)          │
 ├─────────────────────────────────────────────────────┤
 │              Process Scheduler                      │
 │   Round-robin │ 10ms slices │ 32 kernel threads     │
@@ -49,7 +50,7 @@ Welcome to the **cupid-os** wiki! cupid-os is a modern, 32-bit operating system 
 │ Keyboard │  Mouse   │   VBE     │    Serial         │
 │  (IRQ1)  │ (IRQ12)  │640×480    │   (COM1)          │
 ├──────────┴──────────┴───────────┴───────────────────┤
-│              FAT16 + Block Cache + ATA               │
+│              FAT16 + Block Cache + ATA              │
 │   Block cache │ ATA/IDE PIO │ MBR partitions        │
 ├─────────────────────────────────────────────────────┤
 │              Memory Management                      │
@@ -59,7 +60,7 @@ Welcome to the **cupid-os** wiki! cupid-os is a modern, 32-bit operating system 
 │   Interrupts │ Exceptions │ Timer (100Hz)           │
 ├─────────────────────────────────────────────────────┤
 │              Bootloader (boot.asm)                  │
-│   Real mode → Protected mode │ GDT │ Load kernel   │
+│   Real mode → Protected mode │ GDT │ Load kernel    │
 └─────────────────────────────────────────────────────┘
 ```
 
