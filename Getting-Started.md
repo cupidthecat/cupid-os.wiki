@@ -1,219 +1,150 @@
-# Getting Started with cupid-os
+# Getting Started
 
-Welcome! This guide will help you get cupid-os running on your system in just a few minutes.
+This guide walks you through building cupid-os from source and running it in QEMU.
 
-## Prerequisites
+---
 
-### System Requirements
-- **Operating System**: Linux, macOS, or Windows (with WSL)
-- **RAM**: At least 512MB (1GB recommended)
-- **Storage**: 50MB free space
-- **Tools**: Git, terminal access
+## Requirements
 
-### Required Software
-- **NASM** (Netwide Assembler) - for assembling the bootloader
-- **GCC** (32-bit support required) - for compiling the kernel
-- **GNU Make** - for building the project
-- **QEMU** - for testing the OS
+| Tool | Purpose |
+|------|---------|
+| **NASM** | Assembler for bootloader and context switch |
+| **GCC** (32-bit support) | C compiler for kernel and drivers |
+| **GNU Make** | Build system |
+| **QEMU** (`qemu-system-i386`) | x86 emulator for testing |
+| **dosfstools** | Creating FAT16 test disk images |
+| **Linux environment** | Ubuntu, Debian, WSL, or equivalent |
 
-## Installation
+---
 
-### Ubuntu/Debian
+## Install Dependencies
+
+### Ubuntu / Debian
 ```bash
-sudo apt-get update
-sudo apt-get install nasm gcc make qemu-system-x86
+sudo apt-get install nasm gcc make qemu-system-x86 dosfstools
 ```
 
-### Fedora/RHEL/CentOS
+### Arch Linux
 ```bash
-sudo dnf install nasm gcc make qemu-system-x86
+sudo pacman -S nasm gcc make qemu-full dosfstools
 ```
 
-### macOS (with Homebrew)
+### WSL (Windows Subsystem for Linux)
+Same as Ubuntu/Debian. For display, ensure an X server (VcXsrv, WSLg) is available for QEMU's graphical output.
+
+---
+
+## Building
+
 ```bash
-brew install nasm gcc make qemu
-```
-
-### Windows (with WSL)
-```bash
-# Install WSL if not already installed
-wsl --install
-
-# In WSL terminal
-sudo apt-get update
-sudo apt-get install nasm gcc make qemu-system-x86
-```
-
-## Running cupid-os
-
-### Step 1: Clone the Repository
-```bash
-git clone https://github.com/yourusername/cupid-os.git
+git clone https://github.com/your-username/cupid-os.git
 cd cupid-os
-```
-
-### Step 2: Build the OS
-```bash
 make
 ```
-This will:
-- Assemble the bootloader (`boot.asm`)
-- Compile all kernel and driver code
-- Link everything into a bootable image (`cupidos.img`)
 
-### Step 3: Run in QEMU
+This produces:
+- `boot/boot.bin` — 512-byte bootloader
+- `kernel/kernel.bin` — Flat binary kernel
+- `cupidos.img` — Bootable 1.44MB floppy image
+
+### Build Targets
+
+| Target | Description |
+|--------|-------------|
+| `make` | Build the OS image |
+| `make clean` | Remove all build artifacts |
+| `make run` | Build and run in QEMU (serial to stdout) |
+| `make run-disk` | Build and run with FAT16 hard disk attached |
+| `make run-log` | Build and run with serial output saved to `debug.log` |
+
+---
+
+## Running in QEMU
+
+### Basic (no disk)
 ```bash
 make run
 ```
+Boots into the graphical desktop. Serial output appears in your terminal.
 
-You should see QEMU start and boot into cupid-os. The system will display:
-- Boot messages
-- Memory information
-- A welcome message
-- Shell prompt: `cupid-os shell`
-
-## 🎮 Using the Shell
-
-Once booted, you'll see the cupid-os shell prompt. Here are some commands to try:
-
-### Basic Commands
+### With FAT16 Disk
 ```bash
-help          # Show all available commands
-clear         # Clear the screen
-echo Hello!   # Echo text back
-time          # Show system uptime
-ls            # List files in the in-memory filesystem
-cat filename  # Display file contents
+make run-disk
 ```
+Requires a `test-disk.img` file — see the **[Disk Setup](Disk-Setup)** guide for full instructions. Enables `lsdisk`, `catdisk`, disk writes, and CupidScript files on disk.
 
-### Command Features
-- **History**: Use ↑/↓ arrow keys to browse command history
-- **Tab Completion**: Press Tab to auto-complete commands
-- **Backspace**: Works as expected for editing
-
-## 🧪 Testing Features
-
-### Test the Page Fault Handler
+### Serial Logging
 ```bash
-testpf
+make run-log
 ```
+All serial output (debug logs, kernel messages) saved to `debug.log`.
 
-This intentionally triggers a page fault and drops you into the **fault shell**:
+---
 
-```
-PAGE FAULT
-CR2: 0xDEADBEEF
-ERR: 0x00000000  (not-present read kernel )
-EIP: 0x0010ABCD  CS: 0x0008  EFLAGS: 0x00000202
+## Creating a FAT16 Test Disk
 
-Type: continue | reboot | info | help
-pf>
-```
+The disk commands and CupidScript file execution require a FAT16 disk image with an MBR partition table:
 
-**Fault Shell Commands:**
-- `continue` or `c` - Try to continue execution (may fault again)
-- `reboot` or `r` - Reboot the system
-- `info` - Redisplay fault information
-- `help` - Show available commands
-
-## 🔧 Troubleshooting
-
-### Build Issues
-
-**"nasm: command not found"**
 ```bash
-# Ubuntu/Debian
-sudo apt-get install nasm
+# 1. Create a 10MB blank image
+dd if=/dev/zero of=test-disk.img bs=1M count=10
 
-# macOS
-brew install nasm
+# 2. Create MBR with a FAT16 partition (type 0x06)
+echo -e 'o\nn\np\n1\n\n\nt\n6\nw' | fdisk test-disk.img
+
+# 3. Set up loop device for the partition
+sudo losetup -o $((2048*512)) --sizelimit $((18432*512)) /dev/loop0 test-disk.img
+
+# 4. Format as FAT16
+sudo mkfs.fat -F 16 -n "CUPIDOS" /dev/loop0
+
+# 5. Mount and add files
+sudo mkdir -p /tmp/testdisk
+sudo mount /dev/loop0 /tmp/testdisk
+echo "Hello from CupidOS!" | sudo tee /tmp/testdisk/README.TXT
+echo -e '#!/bin/cupid\nNAME=world\necho "Hello $NAME"' | sudo tee /tmp/testdisk/HELLO.CUP
+
+# 6. Clean up
+sudo umount /tmp/testdisk
+sudo losetup -d /dev/loop0
+rmdir /tmp/testdisk
 ```
 
-**"gcc: command not found"**
-```bash
-# Ubuntu/Debian
-sudo apt-get install gcc
+---
 
-# macOS
-brew install gcc
+## First Boot
+
+When cupid-os boots, you'll see:
+
+1. **Bootloader** — Loads kernel at 0x1000, switches to protected mode
+2. **Kernel init** — IDT, PIC, PIT, keyboard, memory, paging, serial
+3. **Desktop** — VBE 640×480 32bpp graphical desktop with pastel theme
+
+### Exploring the Shell
+
+Click the **Terminal** icon on the desktop (or boot in text mode). You'll see:
+
+```
+cupid-os shell
+> help
 ```
 
-**"make: command not found"**
-```bash
-# Ubuntu/Debian
-sudo apt-get install make
-
-# macOS
-brew install make
+Try these commands to get started:
+```
+help              # List all commands
+sysinfo           # System information
+ls                # List in-memory files
+lsdisk            # List files on FAT16 disk
+ed hello.cup      # Create a script with the editor
+cupid hello.cup   # Run your script
 ```
 
-### Runtime Issues
+---
 
-**QEMU window doesn't appear**
-- Make sure you have a graphical environment
-- Try running with different display options:
-```bash
-qemu-system-i386 -drive file=cupidos.img,format=raw,index=0,media=disk -display sdl
-```
+## Next Steps
 
-**System hangs during boot**
-- Check the terminal output for error messages
-- Try rebuilding: `make clean && make`
-
-**Keyboard input not working**
-- Make sure QEMU window has focus
-- Try clicking in the QEMU window first
-
-### Common Problems
-
-**"Permission denied" on make**
-- Make sure you have write permissions in the directory
-- Check if files are read-only: `ls -la`
-
-**QEMU complains about missing SDL**
-```bash
-# Ubuntu/Debian
-sudo apt-get install libsdl2-dev
-
-# macOS
-brew install sdl2
-```
-
-## 🎯 What Next?
-
-Now that you have cupid-os running, here are some suggested next steps:
-
-### Explore Features
-- Try all shell commands listed in `help`
-- Experiment with the page fault handler using `testpf`
-- Check system information and timing
-
-### Learn More
-- Check out [[Development Guide]] for detailed technical documentation
-- Read [[Bootloader]] to understand how the system starts
-- Look at [[Interrupts and Exceptions]] for system architecture details
-
-### Experiment
-- Try modifying simple things like shell messages
-- Add your own basic commands
-- Explore the codebase structure
-
-## 📞 Getting Help
-
-If you run into issues:
-
-1. Check this guide again for common solutions
-2. Check [[Page Fault Handler]] for debugging techniques
-3. Check existing GitHub issues
-4. Open a new issue with:
-   - Your OS and versions
-   - Exact error messages
-   - Steps to reproduce
-
-## Congratulations!
-
-You've successfully booted your first operating system! 🎊
-
-cupid-os is designed to be both educational and experimental. Feel free to explore, modify, and learn how operating systems work at the lowest level.
-
-**Happy hacking!**
+- **[Shell Commands](Shell-Commands)** — Full command reference
+- **[CupidScript](CupidScript)** — Write and run scripts
+- **[Ed Editor](Ed-Editor)** — Create and edit files
+- **[Disk Setup](Disk-Setup)** — Create a FAT16 disk image for persistent storage
+- **[Desktop Environment](Desktop-Environment)** — Using the GUI
