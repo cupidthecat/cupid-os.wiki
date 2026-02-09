@@ -495,6 +495,35 @@ CupidC programs can call kernel functions directly. These are pre-registered in 
 | `timer_get_frequency` | `int timer_get_frequency()` | Timer interrupt rate in Hz |
 | `process_get_count` | `int process_get_count()` | Number of running processes |
 
+### BMP Image Encoding/Decoding
+
+| Function | Signature | Description |
+|----------|-----------|-------------|
+| `bmp_get_info` | `int bmp_get_info(char* path, void* info)` | Get BMP dimensions without loading pixels (fills `bmp_info_t`) |
+| `bmp_decode` | `int bmp_decode(char* path, int* buf, int size)` | Decode 24-bit BMP to 32bpp XRGB buffer |
+| `bmp_encode` | `int bmp_encode(char* path, int* buf, int w, int h)` | Encode 32bpp XRGB buffer to 24-bit BMP file |
+| `bmp_decode_to_fb` | `int bmp_decode_to_fb(char* path, int x, int y)` | Decode BMP directly to framebuffer at position |
+
+All BMP functions return `0` on success. Error codes: `-1` (invalid), `-2` (unsupported format), `-3` (I/O error), `-4` (buffer too small).
+
+### File Dialogs
+
+| Function | Signature | Description |
+|----------|-----------|-------------|
+| `file_dialog_open` | `int file_dialog_open(char* start, char* result, char* ext)` | Show modal file open dialog; returns 1 if selected, 0 if cancelled |
+| `file_dialog_save` | `int file_dialog_save(char* start, char* name, char* result, char* ext)` | Show modal file save dialog; returns 1 if confirmed, 0 if cancelled |
+
+The `result` buffer must be 128 bytes. Pass `0` for `ext` to show all files.
+
+### VFS Helpers
+
+| Function | Signature | Description |
+|----------|-----------|-------------|
+| `vfs_read_all` | `int vfs_read_all(char* path, void* buf, int max)` | Read entire file into buffer; returns bytes read or negative error |
+| `vfs_write_all` | `int vfs_write_all(char* path, void* buf, int size)` | Write buffer to file (creates/truncates); returns bytes written or negative error |
+| `vfs_read_text` | `int vfs_read_text(char* path, char* buf, int max)` | Read text file as null-terminated string; returns string length |
+| `vfs_write_text` | `int vfs_write_text(char* path, char* text)` | Write null-terminated string to file; returns bytes written |
+
 ### Block Cache
 
 | Function | Signature | Description |
