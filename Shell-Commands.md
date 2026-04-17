@@ -22,6 +22,8 @@ Commands marked with _(CupidC)_ are user programs in `/bin/` that are JIT-compil
 | `sysinfo` | `sysinfo` | Show uptime, CPU frequency, timer frequency, and memory usage _(CupidC)_ |
 | `date` | `date [+epoch\|+short]` | Show current date and time from the RTC _(CupidC)_ |
 | `cupidfetch` | `cupidfetch` | Show system info with ASCII art (includes date/time) |
+| `godspeak` | `godspeak` | Print one random word from `/god/Vocab.DD` in GodSpeak format _(CupidC)_ |
+| `godsong` | `godsong [seed]` | Play a TempleOS-inspired randomized PC speaker melody _(CupidC)_ |
 
 ### Filesystem Commands (VFS)
 
@@ -46,12 +48,12 @@ Commands marked with _(CupidC)_ are user programs in `/bin/` that are JIT-compil
 
 | Command | Usage | Description |
 |---------|-------|-------------|
-| `ed` | `ed [filename]` | Launch the ed line editor — CupidC program ([details](Ed-Editor)) |
+| `ed` | `ed [filename]` | Launch the ed line editor - CupidC program ([details](Ed-Editor)) |
 | `cupid` | `cupid <script.cup> [args...]` | Run a CupidScript file |
 
 Scripts can also be run as:
-- `./script.cup [args]` — prefix with `./`
-- `script.cup [args]` — just type the `.cup` filename
+- `./script.cup [args]` - prefix with `./`
+- `script.cup [args]` - just type the `.cup` filename
 
 ### Color Commands
 
@@ -181,20 +183,37 @@ jobs -l                 # List with PIDs
 - Multiple matches → lists all possibilities
 
 ### Command History
-- **Up arrow** — Previous command
-- **Down arrow** — Next command (or clear line)
+- **Up arrow** - Previous command
+- **Down arrow** - Next command (or clear line)
 - Up to 16 commands stored
 
 ### Input Editing
-- **Backspace** — Delete last character
+- **Backspace** - Delete last character
 - Characters are echoed as typed
+
+### F7 GodSpeak Hotkey
+- **F7 in Terminal/shell** - Runs `godspeak` (standalone CupidC program)
+- **F7 in CupidC Notepad** - Inserts GodSpeak text at cursor (prefix once, then additional words on repeated F7)
+- Data source: `/god/Vocab.DD`
 
 ### Prompt
 
-The shell prompt shows the current working directory:
+The shell prompt is also a TempleOS-style CupidC REPL. It shows the current
+working directory and, after a successful REPL evaluation, prints the last
+execution time and `ans` before the next prompt. The reference behavior comes
+from TempleOS's `ExeCmdLine()`, `LexStmt2Bin()`, and `CmdLinePmt()`.
 
 ```
 /home> _
+```
+
+Example:
+
+```
+/home> 3 + 4;
+0.000s ans=0x00000007=7
+/home> ans;
+0.000s ans=0x00000007=7
 ```
 
 Navigate with `cd` to change the prompt:
@@ -204,6 +223,24 @@ Navigate with `cd` to change the prompt:
 /dev> cd /
 /> _
 ```
+
+REPL notes:
+
+- CupidC is tried before normal command dispatch.
+- End REPL statements with semicolons for HolyC-style behavior.
+- Zero-argument REPL-defined functions can be called as `Foo;`, matching the
+  TempleOS command line convention.
+- Multi-line blocks use a continuation prompt:
+
+```
+/home> U32 Add(U32 a, U32 b) {
+..>   return a + b;
+..> }
+```
+
+- Reset persistent REPL state with `reset`.
+- Forward-call patches now stay in the long-lived REPL compiler state, so a
+  later function definition can satisfy earlier REPL-defined callers.
 
 ---
 
@@ -277,6 +314,6 @@ q
 
 ## See Also
 
-- [CupidScript](CupidScript) — Scripting language reference
-- [Ed Editor](Ed-Editor) — Editor usage guide
-- [Debugging](Debugging) — In-depth debugging guide
+- [CupidScript](CupidScript) - Scripting language reference
+- [Ed Editor](Ed-Editor) - Editor usage guide
+- [Debugging](Debugging) - In-depth debugging guide
