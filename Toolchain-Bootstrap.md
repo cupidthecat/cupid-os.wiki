@@ -29,6 +29,22 @@ avoids a rename-back sharing violation while retaining frozen-input
 protection. Tests cover existing and absent outputs, denied directory
 replacement, exact rollback, and cleanup.
 
+Anonymous POSIX author and inspection calls now use the retained `/proc`
+working directory. Their frozen descriptor arguments are unchanged, and the
+generic checked runner keeps its caller's requested directory. This source
+repair is committed in
+[`16a86f5b`](https://github.com/cupidthecat/cupid-os/commit/16a86f5b1693e017c36c6d902df9946c5d674b17).
+The launch tests also verify child termination, reaping, and descriptor
+cleanup when a launch checkpoint fails.
+
+WSL builds on `/mnt/c` remain supported. DrvFS can lose safe relative lookup
+through an open directory after a concurrent parent replacement. CupidBuild
+then rejects publication, leaves foreign files untouched, and retains the
+verified previous output as recovery evidence. Native Linux filesystems with
+stable retained lookup still require exact restoration. A backup is
+recoverable state, not restoration of the old public name. See
+[ADR 0388](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0388-keep-drvfs-publication-with-explicit-recovery-limits.md).
+
 These source capabilities are committed in
 [`962e476b`](https://github.com/cupidthecat/cupid-os/commit/962e476b4f6bfef4e9776f913d4d3a7cb9856246).
 Clean Linux and native Windows candidates from that 59-file source snapshot
