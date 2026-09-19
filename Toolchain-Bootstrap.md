@@ -31,9 +31,29 @@ replacement, exact rollback, and cleanup.
 
 These source capabilities are committed in
 [`962e476b`](https://github.com/cupidthecat/cupid-os/commit/962e476b4f6bfef4e9776f913d4d3a7cb9856246).
-Their paired seed reconstruction and production recipe handoff are pending.
-The normal ISO fixture recipe still uses Hostbuild. The current production
-ownership count is 195 CupidBuild transforms and 257 Python transforms.
+Clean Linux and native Windows candidates from that 59-file source snapshot
+matched all stage-three and stage-four objects and tools. Linux passed 32
+failure, seven help, and 38 success groups; native Windows passed 20, seven,
+and 25. The full Windows OS replay then exposed a kernel-inspection launch
+limit, so the candidate promotion and production recipe handoff remain pending.
+The committed normal ISO fixture recipe still uses Hostbuild. Production
+ownership remains 195 CupidBuild transforms and 257 Python transforms.
+
+## Windows kernel inspection
+
+[`572f8c6c`](https://github.com/cupidthecat/cupid-os/commit/572f8c6cbc19ebd5e487935934addb193e79f8b5)
+restores short input filenames relative to CupidBuild's retained private
+working directory on Windows. The full replay's 431 absolute paths occupied
+45,255 characters before the executable and options, beyond the Windows
+command limit. Linux keeps its sealed descriptor paths. Every input still
+reaches the same broad CupidDis check.
+
+The new tests exercise all 500 supported inputs and reject a malformed final
+member without changing the previous output or timestamp. Both fixed-point
+definitions include that full cohort, with expected failure/help/success
+groups of 33/7/38 on Linux and 21/7/25 on Windows. Hosted tests passed on both
+platforms; 140 bootstrap verifier and integration tests passed without skips.
+Fresh candidate proofs and a complete OS/runtime replay are still required.
 
 ## Validation
 
@@ -42,7 +62,7 @@ post-command survival interval. An early QEMU exit reports its status and
 bounded host output; a live boot timeout remains a separate failure. Panic,
 command-completion, and SMP runtime checks remain active.
 
-The source-step OS build passed with the original checked seed pair. It built
+The earlier source-step OS build passed with the original checked seed pair. It built
 the kernel and Doom, passed strict disassembly and exact artifact-size checks,
 and produced the disk image. A private-image QEMU smoke passed with four CPUs,
 SMP runtime assertions, e1000 networking, and a GUI terminal `ls` command.
