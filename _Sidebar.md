@@ -19,6 +19,7 @@
 - [CupidC Language Reference](CupidC-Language-Reference)
 - [CupidC 2D Graphics Library](CupidC-2D-Graphics-Library)
 - [CupidASM Assembler](CupidASM-Assembler)
+- [Toolchain Bootstrap](Toolchain-Bootstrap)
 - [Floating Point](Floating-Point)
 
 **Programs & Docs**
