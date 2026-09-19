@@ -37,6 +37,11 @@ ownership count is 195 CupidBuild transforms and 257 Python transforms.
 
 ## Validation
 
+The ordinary GUI smoke requires Cupid OS to remain running through its
+post-command survival interval. An early QEMU exit reports its status and
+bounded host output; a live boot timeout remains a separate failure. Panic,
+command-completion, and SMP runtime checks remain active.
+
 The source-step OS build passed with the original checked seed pair. It built
 the kernel and Doom, passed strict disassembly and exact artifact-size checks,
 and produced the disk image. A private-image QEMU smoke passed with four CPUs,
