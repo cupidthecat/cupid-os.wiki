@@ -6,33 +6,28 @@ CupidDis. GCC and NASM remain optional development and comparison tools;
 Python and Make still coordinate parts of the build. The system is not yet
 fully self-hosting.
 
-Source-head CupidC accepts closed `CUPSRC1` source bundles. It retains logical
-include paths and reads only captured source and header bytes. Source-head
-CupidBuild uses this interface in `compile-kernel` for all 157 kernel-profile
-closures, with the fixed kernel profile, ELF32 validation,
-publication locks, and rollback. Final publication checks also recheck captured
-file contents after installation. The promoted seeds predate the bundle reader,
-so the normal build still has 240 Python-coordinated kernel and Doom
-compilations. Paired seed proof and recipe adoption remain required. See
-[ADR 0390](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0390-compile-closed-kernel-inputs-with-cupidbuild.md).
+The normal Make build invokes checked `cupidbuild compile-kernel` for all
+157 kernel-profile sources. CupidC reads closed `CUPSRC1` source bundles with
+the original logical include paths; a missing captured path cannot fall back
+to a live file. Each recipe retains its complete source/header closure,
+Makefile, six-tool seed, and exact source/output binding. Equal validated
+objects retain their timestamps after input and publication checks.
+[ADR 0393](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0393-adopt-closed-kernel-compilation-in-make.md)
+records the adoption.
 
-This checkpoint's Windows normal build passes all 16 artifact checks with
-the expanded manual and a 9,551,688-byte raw kernel. The manual adds exactly
-300 bytes to `.data`; every other section size remains unchanged. A private
-four-CPU SMP and `ls` smoke passes without changing the published image.
 All 157 native transactions match ordinary compilation on Linux and Windows.
 The largest capture contains 90 source and header files; missing late headers
 preserve the previous object and timestamp.
 [ADR 0392](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0392-capture-every-kernel-profile-closure.md)
 records the complete closure policy and six repaired Make dependencies.
 
-The next paired proof exercises closed compilation through each compared
-compiler and coordinator generation, including unchanged-output reuse,
-missing captured inputs, failure recovery, and cleanup.
+Both clean fixed-point proofs exercise closed compilation through each
+compared compiler and coordinator generation, including unchanged-output
+reuse, missing captured inputs, failure recovery, and cleanup.
 [ADR 0391](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0391-prove-closed-compilation-across-bootstrap-generations.md)
-records the source-level prerequisite. The remaining 83 Doom compilations
-need a separate directory policy because their objects are published inside
-the discovered source tree. The
+records the generation checks. The remaining 83 Doom compilations need a
+separate directory policy because their objects are published inside the
+discovered source tree. The
 [Doom coordinator audit](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/NEXT-DOOM-COORDINATOR.md)
 records the required capture and concurrent-publication checks.
 
@@ -83,12 +78,21 @@ clean up these files or write through a replacement directory without
 establishing ownership.
 
 The checked Linux and Windows seed pair comes from
-[`16a86f5b`](https://github.com/cupidthecat/cupid-os/commit/16a86f5b1693e017c36c6d902df9946c5d674b17)
-and the same 59-file source snapshot. Clean fixed-point proofs matched all
-29 Linux and 32 Windows final artifact pairs. Linux passed 33 failure, seven
-help, and 38 success groups; Windows passed 21, seven, and 25. A separate
-Windows reproof using the promoted seeds matched all six initial tools with
-each reconstructed generation.
+[`9d2529a7`](https://github.com/cupidthecat/cupid-os/commit/9d2529a718672edcd970f24960535db6ddbde5e4)
+and the same 59-file source snapshot,
+`bb4f598b2f72140d82d01fbfdedc14e4c774965d08c155ca848596daf3aa054f`.
+Clean fixed-point proofs match all 29 Linux and 32 Windows final artifact
+pairs. Linux passes 36 failure, seven help, and 42 success groups; Windows
+passes 24, seven, and 29. Independent promotion checks verify exact source
+bytes, complete stage inventories, ELF32/PE32 profiles, plan identities,
+parent lineage, and compared bytes. Only CupidC and CupidBuild change from
+the preceding pair.
+
+The Linux manifest has SHA-256
+`30adaac167ee6cdde136ce5d957e6b4ca0b0a2bdc23ff376436634a6a0db027e`;
+the Windows manifest has SHA-256
+`6960e4cb8bd26c3711db85aede44655f0f9b83a0a2fc3612053bb5d91674ff6a`.
+Both descend from the `16a86f5b` pair.
 
 Make invokes checked CupidBuild directly for the Doom profile manifest and
 the ISO spanning pattern. All 254 source-directory writers wait for the
@@ -108,9 +112,10 @@ the Linux image with E1000 and RTL8139 pass compiler, ISO, swap, graphics,
 audio, USB replug, and SMP checks. The Windows image with preserved FAT
 contents separately passes an SMP and `ls` smoke.
 
-CupidBuild participates in 197 of the 452 audited transforms; Python
-participates in 255. Python still coordinates compilation, complete ISO and
-disk publication, and bootstrap verification. Cupid tools produce and inspect
+CupidBuild participates in 354 of the 452 audited transforms; Python
+participates in 98. Python still coordinates Doom, generated installation
+and user compilation, complete ISO and disk publication, and bootstrap
+verification. Cupid tools produce and inspect
 the code and binary formats in those paths.
 
 The Toolchain publication schema binds 76 publication inputs, 59 bootstrap
@@ -136,9 +141,9 @@ command limit. Linux keeps its sealed descriptor paths. Every input still
 reaches the same broad CupidDis check.
 
 The new tests exercise all 500 supported inputs and reject a malformed final
-member without changing the previous output or timestamp. Both fixed-point
-definitions include that full cohort, with expected failure/help/success
-groups of 33/7/38 on Linux and 21/7/25 on Windows. Final-seed acceptance passed
+member without changing the previous output or timestamp. The fixed-point
+definitions at that checkpoint included the full cohort, with
+failure/help/success groups of 33/7/38 on Linux and 21/7/25 on Windows. Final-seed acceptance passed
 155 tests per host, including both full-cohort cases. Platform-specific
 skips were 12 on Windows and 16 on Linux.
 
@@ -149,7 +154,7 @@ post-command survival interval. An early QEMU exit reports its status and
 bounded host output; a live boot timeout remains a separate failure. Panic,
 command-completion, and SMP runtime checks remain active.
 
-The production regression suite passed 167 tests with two platform skips.
+At the preceding checkpoint, the production regression suite passed 167 tests with two platform skips.
 A separate Linux handoff suite passed 48 tests with one Windows-junction
 skip, including the two cases omitted on Windows. Another 182 bootstrap,
 manifest, and import checks passed without skips. The source-only conditional
@@ -168,6 +173,21 @@ Doom gameplay, input, audio, save/load, or reboot-persistence acceptance.
 
 Final OS build and runtime results are recorded in the bootstrap log,
 separately from toolchain fixed-point convergence.
+
+The current promoted pair builds normal images on Windows and native Linux,
+with all 16 exact artifact checks passing. The pass-one ELF, final ELF, and
+raw kernel are byte-identical across hosts. The raw kernel is 9,552,000 bytes
+with SHA-256 `5bcbc558ffb438227c96b89522a875daffdeaf1c92be93fd67f0eb62205fb418`.
+Both images pass private four-CPU SMP and CupidC `ls` smokes. Each published
+image retains its original hash after the check. These checks cover boot and
+compiler execution; Doom gameplay acceptance remains open.
+
+Production replays execute all 157 native compiler calls on both hosts without
+a forbidden command. Each preserves 448 artifacts and 471 controls, including
+their timestamps. Linux completes the full validator run. Windows completes
+normal preparation and a separately verified corrected replay after repairing
+a stale-profile dry-run check. The bootstrap log retains the original failure
+and the hashes that bind the successful replay to its preparation.
 
 The [bootstrap log](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/LOG.md)
 records test counts, artifact hashes, failed approaches, and remaining
