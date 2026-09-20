@@ -16,8 +16,8 @@ material and is not part of the OS build or ownership counts.
 ## Publication and recovery
 
 CupidBuild guards generated artifacts with frozen inputs, a verified six-tool
-seed, private candidates, and publication checks. Source-head
-`assemble-iso-pattern` adds the ISO spanning fixture to that transaction. It
+seed, private candidates, and publication checks. The checked
+`assemble-iso-pattern` command publishes the ISO spanning fixture. It
 requires exactly 4,096 bytes repeating `00` through `ff`, with a base-zero
 raw map containing one data range and no control edges. CupidDis inspects the
 pinned candidate before publication. Equal bytes retain the existing file's
@@ -45,15 +45,56 @@ stable retained lookup still require exact restoration. A backup is
 recoverable state, not restoration of the old public name. See
 [ADR 0388](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0388-keep-drvfs-publication-with-explicit-recovery-limits.md).
 
-These source capabilities are committed in
-[`962e476b`](https://github.com/cupidthecat/cupid-os/commit/962e476b4f6bfef4e9776f913d4d3a7cb9856246).
-Clean Linux and native Windows candidates from that 59-file source snapshot
-matched all stage-three and stage-four objects and tools. Linux passed 32
-failure, seven help, and 38 success groups; native Windows passed 20, seven,
-and 25. The full Windows OS replay then exposed a kernel-inspection launch
-limit, so the candidate promotion and production recipe handoff remain pending.
-The committed normal ISO fixture recipe still uses Hostbuild. Production
-ownership remains 195 CupidBuild transforms and 257 Python transforms.
+Keep the displaced directory, `.cupidbuild-old-*` backup, and retained lock
+and transaction files until recovery has been inspected. Stop other
+publishers and verify the regular, non-symlink backup against the known old
+output before restoring it. A matching filename alone is not enough. Do not
+clean up these files or write through a replacement directory without
+establishing ownership.
+
+The checked Linux and Windows seed pair comes from
+[`16a86f5b`](https://github.com/cupidthecat/cupid-os/commit/16a86f5b1693e017c36c6d902df9946c5d674b17)
+and the same 59-file source snapshot. Clean fixed-point proofs matched all
+29 Linux and 32 Windows final artifact pairs. Linux passed 33 failure, seven
+help, and 38 success groups; Windows passed 21, seven, and 25. A separate
+Windows reproof using the promoted seeds matched all six initial tools with
+each reconstructed generation.
+
+Make invokes checked CupidBuild directly for the Doom profile manifest and
+the ISO spanning pattern. All 254 source-directory writers wait for the
+profile manifest. The two recipes retain the complete six-tool prerequisite
+closure and reject attempts to override their source or output paths. The
+standalone ISO target does not depend on the Doom profile.
+
+The artifact verifier separately waits for `test_iso/hello.iso` through an
+order-only Make prerequisite. The pattern transaction's temporary root
+entries change directory mtime even when it reuses equal output. ISO work
+must finish before the verifier pins that directory. The audit enforces this
+exact scheduling edge without changing size-policy inputs or weakening drift
+checks. Final-manual parallel replays pass on Windows and native Linux,
+including all 16 artifact checks and image publication. Both produce the
+same 9,550,844-byte raw kernel. The private four-CPU runtime frontiers on
+the Linux image with E1000 and RTL8139 pass compiler, ISO, swap, graphics,
+audio, USB replug, and SMP checks. The Windows image with preserved FAT
+contents separately passes an SMP and `ls` smoke.
+
+CupidBuild participates in 197 of the 452 audited transforms; Python
+participates in 255. Python still coordinates compilation, complete ISO and
+disk publication, and bootstrap verification. Cupid tools produce and inspect
+the code and binary formats in those paths.
+
+The Toolchain publication schema binds 76 publication inputs, 59 bootstrap
+inputs, and 22 artifacts. The earlier 16a bundle passed native `CUPMAN2`
+verification in a stable copy; its manifest has SHA-256
+`ba5e531172f4861237238d403f8119f229c3e6d1267a483277efc3f19e615c92`.
+That result predates the preprocessor-count and ABI-consumer repairs in
+`b25a3374`. Fresh publication with those repairs and refreshed object
+expectations agrees on all 62 stage pairs. The six published tool images
+match the checked Linux seed exactly, and all 22 artifacts pass native
+`CUPMAN2` verification on Linux and Windows. Its 29,619-byte manifest has
+SHA-256 `419d1e6f3b4a90b1cbfae04f5aa397c900449efe7d4197b7116f0cadb5070afd`.
+The full executable suite and user build pass.
+Older 75-input, 58-file publications are historical checkpoints.
 
 ## Windows kernel inspection
 
@@ -67,9 +108,9 @@ reaches the same broad CupidDis check.
 The new tests exercise all 500 supported inputs and reject a malformed final
 member without changing the previous output or timestamp. Both fixed-point
 definitions include that full cohort, with expected failure/help/success
-groups of 33/7/38 on Linux and 21/7/25 on Windows. Hosted tests passed on both
-platforms; 140 bootstrap verifier and integration tests passed without skips.
-Fresh candidate proofs and a complete OS/runtime replay are still required.
+groups of 33/7/38 on Linux and 21/7/25 on Windows. Final-seed acceptance passed
+155 tests per host, including both full-cohort cases. Platform-specific
+skips were 12 on Windows and 16 on Linux.
 
 ## Validation
 
@@ -78,10 +119,25 @@ post-command survival interval. An early QEMU exit reports its status and
 bounded host output; a live boot timeout remains a separate failure. Panic,
 command-completion, and SMP runtime checks remain active.
 
-The earlier source-step OS build passed with the original checked seed pair. It built
-the kernel and Doom, passed strict disassembly and exact artifact-size checks,
-and produced the disk image. A private-image QEMU smoke passed with four CPUs,
-SMP runtime assertions, e1000 networking, and a GUI terminal `ls` command.
+The production regression suite passed 167 tests with two platform skips.
+A separate Linux handoff suite passed 48 tests with one Windows-junction
+skip, including the two cases omitted on Windows. Another 182 bootstrap,
+manifest, and import checks passed without skips. The source-only conditional
+inventory check also passed after its metadata was brought up to date.
+
+The combined audit, artifact-size runner, and size-policy suite passed 155
+tests with four platform skips. All 138 GUI-helper tests passed. The helper
+now types FAT short paths such as `/disk/wads/freedo~1.wad` and rejects
+unsupported command characters before sending any keys. A real guest
+diagnostic preserved the exact tilde path.
+
+A separate pinned-IWAD Doom timedemo probe panics during HomeFS rewriting
+with `ehci: DMA ownership could not be revoked after transfer`, before
+proven gameplay. The passing asset-free runtime frontier does not satisfy
+Doom gameplay, input, audio, save/load, or reboot-persistence acceptance.
+
+Final OS build and runtime results are recorded in the bootstrap log,
+separately from toolchain fixed-point convergence.
 
 The [bootstrap log](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/LOG.md)
 records test counts, artifact hashes, failed approaches, and remaining
