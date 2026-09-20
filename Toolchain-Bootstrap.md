@@ -6,6 +6,22 @@ CupidDis. GCC and NASM remain optional development and comparison tools;
 Python and Make still coordinate parts of the build. The system is not yet
 fully self-hosting.
 
+Source-head CupidC accepts closed `CUPSRC1` source bundles. It retains logical
+include paths and reads only captured source and header bytes. Source-head
+CupidBuild uses this interface in `compile-kernel` for the eleven established
+frozen kernel closures, with the fixed kernel profile, ELF32 validation,
+publication locks, and rollback. Final publication checks also recheck captured
+file contents after installation. The promoted seeds predate the bundle reader,
+so the normal build still has 240 Python-coordinated kernel and Doom
+compilations. Paired seed proof and recipe adoption remain required. See
+[ADR 0390](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0390-compile-closed-kernel-inputs-with-cupidbuild.md).
+
+This checkpoint's Windows normal build passes all 16 artifact checks with
+the expanded manual and a 9,551,388-byte raw kernel. Both kernel ELFs and the
+raw output reproduce byte for byte. A private four-CPU SMP and `ls` smoke
+passes without changing the published image. The compiler and coordinator
+contracts also pass on Linux and Windows, including linked Cupid-built tools.
+
 The active implementation branch is
 [`bootstrap/cupid-self-hosting`](https://github.com/cupidthecat/cupid-os/tree/bootstrap/cupid-self-hosting).
 Its [bootstrap guide](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/README.md)
@@ -71,8 +87,8 @@ order-only Make prerequisite. The pattern transaction's temporary root
 entries change directory mtime even when it reuses equal output. ISO work
 must finish before the verifier pins that directory. The audit enforces this
 exact scheduling edge without changing size-policy inputs or weakening drift
-checks. Final-manual parallel replays pass on Windows and native Linux,
-including all 16 artifact checks and image publication. Both produce the
+checks. The earlier five-manual replays passed on Windows and native Linux,
+including all 16 artifact checks and image publication. Both produced the
 same 9,550,844-byte raw kernel. The private four-CPU runtime frontiers on
 the Linux image with E1000 and RTL8139 pass compiler, ISO, swap, graphics,
 audio, USB replug, and SMP checks. The Windows image with preserved FAT
