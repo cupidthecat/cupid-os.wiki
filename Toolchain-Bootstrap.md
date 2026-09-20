@@ -8,8 +8,8 @@ fully self-hosting.
 
 Source-head CupidC accepts closed `CUPSRC1` source bundles. It retains logical
 include paths and reads only captured source and header bytes. Source-head
-CupidBuild uses this interface in `compile-kernel` for the eleven established
-frozen kernel closures, with the fixed kernel profile, ELF32 validation,
+CupidBuild uses this interface in `compile-kernel` for all 157 kernel-profile
+closures, with the fixed kernel profile, ELF32 validation,
 publication locks, and rollback. Final publication checks also recheck captured
 file contents after installation. The promoted seeds predate the bundle reader,
 so the normal build still has 240 Python-coordinated kernel and Doom
@@ -17,10 +17,24 @@ compilations. Paired seed proof and recipe adoption remain required. See
 [ADR 0390](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0390-compile-closed-kernel-inputs-with-cupidbuild.md).
 
 This checkpoint's Windows normal build passes all 16 artifact checks with
-the expanded manual and a 9,551,388-byte raw kernel. Both kernel ELFs and the
-raw output reproduce byte for byte. A private four-CPU SMP and `ls` smoke
-passes without changing the published image. The compiler and coordinator
-contracts also pass on Linux and Windows, including linked Cupid-built tools.
+the expanded manual and a 9,551,688-byte raw kernel. The manual adds exactly
+300 bytes to `.data`; every other section size remains unchanged. A private
+four-CPU SMP and `ls` smoke passes without changing the published image.
+All 157 native transactions match ordinary compilation on Linux and Windows.
+The largest capture contains 90 source and header files; missing late headers
+preserve the previous object and timestamp.
+[ADR 0392](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0392-capture-every-kernel-profile-closure.md)
+records the complete closure policy and six repaired Make dependencies.
+
+The next paired proof exercises closed compilation through each compared
+compiler and coordinator generation, including unchanged-output reuse,
+missing captured inputs, failure recovery, and cleanup.
+[ADR 0391](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0391-prove-closed-compilation-across-bootstrap-generations.md)
+records the source-level prerequisite. The remaining 83 Doom compilations
+need a separate directory policy because their objects are published inside
+the discovered source tree. The
+[Doom coordinator audit](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/NEXT-DOOM-COORDINATOR.md)
+records the required capture and concurrent-publication checks.
 
 The active implementation branch is
 [`bootstrap/cupid-self-hosting`](https://github.com/cupidthecat/cupid-os/tree/bootstrap/cupid-self-hosting).
