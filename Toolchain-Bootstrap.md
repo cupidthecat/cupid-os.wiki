@@ -25,11 +25,28 @@ Both clean fixed-point proofs exercise closed compilation through each
 compared compiler and coordinator generation, including unchanged-output
 reuse, missing captured inputs, failure recovery, and cleanup.
 [ADR 0391](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0391-prove-closed-compilation-across-bootstrap-generations.md)
-records the generation checks. The remaining 83 Doom compilations need a
-separate directory policy because their objects are published inside the
-discovered source tree. The
+records the generation checks. The
 [Doom coordinator audit](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/NEXT-DOOM-COORDINATOR.md)
-records the required capture and concurrent-publication checks.
+records the separate directory policy needed for Doom objects published
+inside the discovered source tree.
+
+Source commit
+[`83d00ce7`](https://github.com/cupidthecat/cupid-os/commit/83d00ce70e5607dc5c011bb97c6478121f24a21c)
+adds `compile-doom` for all 83 Doom sources. It derives the existing profile
+from the source path and sends the selected source and captured headers to
+CupidC in a closed bundle. Discovery checks allow concurrent object writes
+while rejecting changed source membership, headers, and directory identities.
+All 83 objects match the existing profiles on Windows and Linux. Positive
+and negative tests cover races, missing inputs, limits, output preservation,
+and recovery. The staged bootstrap checks now exercise this command through
+each compared compiler and coordinator generation.
+
+The checked seeds and normal Doom recipes still use the preceding checkpoint.
+Clean proofs of this source commit must pass before seed promotion and the
+83-recipe handoff. See
+[ADR 0394](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0394-compile-doom-with-filtered-discovery.md)
+and
+[ADR 0395](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0395-prove-doom-compilation-before-seed-refresh.md).
 
 The active implementation branch is
 [`bootstrap/cupid-self-hosting`](https://github.com/cupidthecat/cupid-os/tree/bootstrap/cupid-self-hosting).
@@ -174,13 +191,21 @@ Doom gameplay, input, audio, save/load, or reboot-persistence acceptance.
 Final OS build and runtime results are recorded in the bootstrap log,
 separately from toolchain fixed-point convergence.
 
-The current promoted pair builds normal images on Windows and native Linux,
+At the preceding kernel handoff, the promoted pair built normal images on Windows and native Linux,
 with all 16 exact artifact checks passing. The pass-one ELF, final ELF, and
 raw kernel are byte-identical across hosts. The raw kernel is 9,552,000 bytes
 with SHA-256 `5bcbc558ffb438227c96b89522a875daffdeaf1c92be93fd67f0eb62205fb418`.
 Both images pass private four-CPU SMP and CupidC `ls` smokes. Each published
 image retains its original hash after the check. These checks cover boot and
 compiler execution; Doom gameplay acceptance remains open.
+
+The Doom coordinator source checkpoint also passes all 16 artifact checks
+on both hosts and produces matching kernels. Its raw kernel is 9,552,604 bytes,
+including the updated embedded manual. Windows image publication and a private
+four-CPU SMP/`ls` smoke pass without changing the published image. Linux image
+publication passes; its smoke attempt ended without usable diagnostics and
+does not count as a runtime pass. The bootstrap log retains the hashes and
+separates these OS checks from the pending committed-source bootstrap proofs.
 
 Production replays execute all 157 native compiler calls on both hosts without
 a forbidden command. Each preserves 448 artifacts and 471 controls, including
