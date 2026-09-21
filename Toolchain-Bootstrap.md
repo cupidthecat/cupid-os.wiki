@@ -6,6 +6,16 @@ CupidDis. GCC and NASM remain optional development and comparison tools;
 Python and Make still coordinate parts of the build. The system is not yet
 fully self-hosting.
 
+Source-head CupidBuild also validates external user ELF candidates in memory.
+The parser preserves the Python user-link validator's rules for i386 ELF32,
+up to sixteen program headers, bounded and nonoverlapping load segments,
+alignment, permissions, and an entry in executable file-backed bytes.
+Both Windows and native Linux pass 1,367 cases with host-built and Cupid-built
+validators, including freshly linked `cat`, `hello`, and `ls`. Linux address
+and undefined-behavior sanitizer runs pass the boundary and mutation suites.
+The three user links still use Python for capture, tool execution, inspection,
+and publication. This API does not change checked seeds or production ownership.
+
 The normal Make build invokes checked `cupidbuild compile-kernel` for all
 157 kernel-profile sources. CupidC reads closed `CUPSRC1` source bundles with
 the original logical include paths; a missing captured path cannot fall back
@@ -241,12 +251,21 @@ Windows passes an unchanged retry after one `undefined variable` failure.
 The bootstrap log retains both results without assigning an unproven cause.
 
 The generated-source and decoder source steps also pass both OS builds with
-matching kernels and preserved smoke images. The latest raw kernel is
+matching kernels and preserved smoke images. At the decoder checkpoint, the raw
+kernel is
 9,554,884 bytes, SHA-256
 `a0e10e612421865c00b26c8485f54c862d3d2323266ab31f9d1c1773a9f95a85`.
 Both private four-CPU smokes execute `dis /bin/ls.cc`, require actual decoded
 instructions, then complete `ls`. These checks are separate from the next
 toolchain fixed-point proof and Doom gameplay acceptance.
+
+The native user-ELF validation step passes Windows and Linux OS builds, all
+16 artifact checks, user ABI/program checks, and private four-CPU disassembly
+and `ls` smokes. Both hosts produce the same 9,555,432-byte raw kernel,
+SHA-256 `dc008e7ab6c28574b87e4f11fe5c06daea40af6a12b785bdc9f8acadde3c94d9`.
+Their source images match and retain their hashes after the private smokes.
+The log records the first Linux ABI preparation timeout and its successful
+retry. Checked seeds and production ownership counts remain unchanged.
 
 The [bootstrap log](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/LOG.md)
 records test counts, artifact hashes, failed approaches, and remaining
