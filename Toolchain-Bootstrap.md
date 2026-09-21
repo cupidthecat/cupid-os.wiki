@@ -41,12 +41,29 @@ and negative tests cover races, missing inputs, limits, output preservation,
 and recovery. The staged bootstrap checks now exercise this command through
 each compared compiler and coordinator generation.
 
-The checked seeds and normal Doom recipes still use the preceding checkpoint.
-Clean proofs of this source commit must pass before seed promotion and the
-83-recipe handoff. See
-[ADR 0394](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0394-compile-doom-with-filtered-discovery.md)
-and
-[ADR 0395](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0395-prove-doom-compilation-before-seed-refresh.md).
+The normal Make build now uses checked `compile-doom` for all 83 sources,
+bringing native compilation to all 240 kernel and Doom roots. Both hosts
+execute every Doom recipe with the Python wrapper blocked and preserve 448
+artifacts and 554 controls, including timestamps. Source capture, profile
+headers, six-tool prerequisites, and the shared profile barrier remain required.
+[ADR 0396](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0396-adopt-checked-doom-compilation-in-make.md)
+records the promotion and production handoff.
+
+Source-head `compile-production` also handles the three generated installation
+tables. Each bundle contains its source and five installation headers, with
+the existing kernel profile and publication checks. The reader accepts paired
+`9d2529a7`/`83d00ce7` v2 parents and rejects retired or mixed generations.
+[ADR 0397](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0397-capture-generated-installation-sources-in-cupidbuild.md)
+records this source capability. Its 71-method suites pass on both hosts;
+generated Make recipes await clean paired proofs and promotion.
+
+The shared decoder initializes candidate storage after early opcode/prefix
+rejection and before writing decoded fields. All 64 checked-native contract
+executions pass, and 256 rendered/strict cases match on each host. One retained
+431-file Windows batch drops from 293.462 to 71.535 seconds under the unchanged
+300-second deadline. Catalogue order, aliases, and recovery stay unchanged.
+[ADR 0398](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0398-initialize-only-matching-x86-decoder-candidates.md)
+records the measurements and tests. Checked production tools await promotion.
 
 The active implementation branch is
 [`bootstrap/cupid-self-hosting`](https://github.com/cupidthecat/cupid-os/tree/bootstrap/cupid-self-hosting).
@@ -95,21 +112,20 @@ clean up these files or write through a replacement directory without
 establishing ownership.
 
 The checked Linux and Windows seed pair comes from
-[`9d2529a7`](https://github.com/cupidthecat/cupid-os/commit/9d2529a718672edcd970f24960535db6ddbde5e4)
+[`83d00ce7`](https://github.com/cupidthecat/cupid-os/commit/83d00ce70e5607dc5c011bb97c6478121f24a21c)
 and the same 59-file source snapshot,
-`bb4f598b2f72140d82d01fbfdedc14e4c774965d08c155ca848596daf3aa054f`.
+`f2b3a1349b3cf5476fc2f141b307afe3babe0e673d6154fb98afee3511507718`.
 Clean fixed-point proofs match all 29 Linux and 32 Windows final artifact
-pairs. Linux passes 36 failure, seven help, and 42 success groups; Windows
-passes 24, seven, and 29. Independent promotion checks verify exact source
-bytes, complete stage inventories, ELF32/PE32 profiles, plan identities,
-parent lineage, and compared bytes. Only CupidC and CupidBuild change from
-the preceding pair.
+pairs. Linux passes 41 failure, seven help, and 47 success groups; Windows
+passes 29, seven, and 34. Independent promotion checks verify source bytes,
+stage inventories, executable formats, plan identities, and parent lineage.
+Only CupidBuild changes from the preceding pair.
 
 The Linux manifest has SHA-256
-`30adaac167ee6cdde136ce5d957e6b4ca0b0a2bdc23ff376436634a6a0db027e`;
+`a11c8af08eb1170d040dc6b361c30df321c088fcb4ae5becd6c2864995380622`;
 the Windows manifest has SHA-256
-`6960e4cb8bd26c3711db85aede44655f0f9b83a0a2fc3612053bb5d91674ff6a`.
-Both descend from the `16a86f5b` pair.
+`f5124cbddbeb55a61ce2f8ae93923daae512dfec6732a532b1e8f0d15bed590`.
+Both descend from the `9d2529a7` pair.
 
 Make invokes checked CupidBuild directly for the Doom profile manifest and
 the ISO spanning pattern. All 254 source-directory writers wait for the
@@ -129,10 +145,10 @@ the Linux image with E1000 and RTL8139 pass compiler, ISO, swap, graphics,
 audio, USB replug, and SMP checks. The Windows image with preserved FAT
 contents separately passes an SMP and `ls` smoke.
 
-CupidBuild participates in 354 of the 452 audited transforms; Python
-participates in 98. Python still coordinates Doom, generated installation
-and user compilation, complete ISO and disk publication, and bootstrap
-verification. Cupid tools produce and inspect
+CupidBuild participates in 437 of the 452 audited transforms; Python
+participates in 15. Python still coordinates six generated-install/user
+compilations, three user links, two image publications, three verification
+operations, and one Toolchain publication. Cupid tools produce and inspect
 the code and binary formats in those paths.
 
 The Toolchain publication schema binds 76 publication inputs, 59 bootstrap
@@ -183,10 +199,14 @@ now types FAT short paths such as `/disk/wads/freedo~1.wad` and rejects
 unsupported command characters before sending any keys. A real guest
 diagnostic preserved the exact tilde path.
 
-A separate pinned-IWAD Doom timedemo probe panics during HomeFS rewriting
-with `ehci: DMA ownership could not be revoked after transfer`, before
-proven gameplay. The passing asset-free runtime frontier does not satisfy
-Doom gameplay, input, audio, save/load, or reboot-persistence acceptance.
+A pinned-IWAD Doom probe panicked during HomeFS rewriting with
+`ehci: DMA ownership could not be revoked after transfer`. Later probes did
+not reproduce that failure but still missed timedemo completion. A private
+bounded music-producer fix passes nine function regressions and lets the guest
+advance game ticks, but it still misses the unchanged 1,200-second deadline.
+Its newer guest image is not a controlled one-change comparison with the earlier
+image. The EHCI failure remains unexplained; gameplay, input, audio, save/load,
+and reboot-persistence acceptance remain open.
 
 Final OS build and runtime results are recorded in the bootstrap log,
 separately from toolchain fixed-point convergence.
@@ -213,6 +233,20 @@ their timestamps. Linux completes the full validator run. Windows completes
 normal preparation and a separately verified corrected replay after repairing
 a stale-profile dry-run check. The bootstrap log retains the original failure
 and the hashes that bind the successful replay to its preparation.
+
+The Doom production handoff passes both host builds, user ABI/program checks,
+and all 16 artifact checks. Both hosts produce the same 9,553,060-byte raw
+kernel and pass private four-CPU SMP/`ls` smoke. Linux passes first try;
+Windows passes an unchanged retry after one `undefined variable` failure.
+The bootstrap log retains both results without assigning an unproven cause.
+
+The generated-source and decoder source steps also pass both OS builds with
+matching kernels and preserved smoke images. The latest raw kernel is
+9,554,884 bytes, SHA-256
+`a0e10e612421865c00b26c8485f54c862d3d2323266ab31f9d1c1773a9f95a85`.
+Both private four-CPU smokes execute `dis /bin/ls.cc`, require actual decoded
+instructions, then complete `ls`. These checks are separate from the next
+toolchain fixed-point proof and Doom gameplay acceptance.
 
 The [bootstrap log](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/LOG.md)
 records test counts, artifact hashes, failed approaches, and remaining
