@@ -6,7 +6,7 @@ CupidDis. GCC and NASM remain optional development and comparison tools;
 Python and Make still coordinate parts of the build. The system is not yet
 fully self-hosting.
 
-Source-head CupidBuild also validates external user ELF candidates in memory.
+Checked CupidBuild also validates external user ELF candidates in memory.
 The parser preserves the Python user-link validator's rules for i386 ELF32,
 up to sixteen program headers, bounded and nonoverlapping load segments,
 alignment, permissions, and an entry in executable file-backed bytes.
@@ -14,7 +14,7 @@ Both Windows and native Linux pass 1,367 cases with host-built and Cupid-built
 validators, including freshly linked `cat`, `hello`, and `ls`. Linux address
 and undefined-behavior sanitizer runs pass the boundary and mutation suites.
 The three user links still use Python for capture, tool execution, inspection,
-and publication. This API does not change checked seeds or production ownership.
+and publication. The promoted seeds include this API; user-link ownership is unchanged.
 
 The normal Make build invokes checked `cupidbuild compile-kernel` for all
 157 kernel-profile sources. CupidC reads closed `CUPSRC1` source bundles with
@@ -59,13 +59,19 @@ headers, six-tool prerequisites, and the shared profile barrier remain required.
 [ADR 0396](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0396-adopt-checked-doom-compilation-in-make.md)
 records the promotion and production handoff.
 
-Source-head `compile-production` also handles the three generated installation
-tables. Each bundle contains its source and five installation headers, with
-the existing kernel profile and publication checks. The reader accepts paired
-`9d2529a7`/`83d00ce7` v2 parents and rejects retired or mixed generations.
-[ADR 0397](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0397-capture-generated-installation-sources-in-cupidbuild.md)
-records this source capability. Its 71-method suites pass on both hosts;
-generated Make recipes await clean paired proofs and promotion.
+The normal Make build now invokes checked `compile-production` for all three
+generated installation tables. Each bundle contains its source and five
+installation headers, including `homefs.h`; all five are Make prerequisites.
+The fixed kernel profile, complete seed checks, and guarded publication remain
+required. Both hosts pass full normal builds, sixteen artifact checks, and a
+replay that executes exactly three native compiles with Python and host
+code-producing commands poisoned. Independent checks verify 448 artifacts and
+478 controls per host. Kernels, generated objects, and all three user programs
+match across hosts. Native ABI checks and private four-CPU SMP, disassembly,
+and `ls` smokes pass without modifying the source images.
+[Commit addc3c37](https://github.com/cupidthecat/cupid-os/commit/addc3c37)
+records the promotion and handoff. The source capability is documented in
+[ADR 0397](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0397-capture-generated-installation-sources-in-cupidbuild.md).
 
 The shared decoder initializes candidate storage after early opcode/prefix
 rejection and before writing decoded fields. All 64 checked-native contract
@@ -73,7 +79,7 @@ executions pass, and 256 rendered/strict cases match on each host. One retained
 431-file Windows batch drops from 293.462 to 71.535 seconds under the unchanged
 300-second deadline. Catalogue order, aliases, and recovery stay unchanged.
 [ADR 0398](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0398-initialize-only-matching-x86-decoder-candidates.md)
-records the measurements and tests. Checked production tools await promotion.
+records the measurements and tests. Both promoted tool cohorts include this decoder change.
 
 The active implementation branch is
 [`bootstrap/cupid-self-hosting`](https://github.com/cupidthecat/cupid-os/tree/bootstrap/cupid-self-hosting).
@@ -122,20 +128,20 @@ clean up these files or write through a replacement directory without
 establishing ownership.
 
 The checked Linux and Windows seed pair comes from
-[`83d00ce7`](https://github.com/cupidthecat/cupid-os/commit/83d00ce70e5607dc5c011bb97c6478121f24a21c)
+[`142a9737`](https://github.com/cupidthecat/cupid-os/commit/142a9737f618ab8500308576a1c222501d639e5f)
 and the same 59-file source snapshot,
-`f2b3a1349b3cf5476fc2f141b307afe3babe0e673d6154fb98afee3511507718`.
+`2346284239faf9f5571223587f2e2b2dfdd5197cffd41b97a12e234386810695`.
 Clean fixed-point proofs match all 29 Linux and 32 Windows final artifact
-pairs. Linux passes 41 failure, seven help, and 47 success groups; Windows
-passes 29, seven, and 34. Independent promotion checks verify source bytes,
-stage inventories, executable formats, plan identities, and parent lineage.
-Only CupidBuild changes from the preceding pair.
+pairs. Linux passes 46 failure, seven help, and 54 success groups; Windows
+passes 34, seven, and 41. Independent promotion checks verify source bytes,
+stage inventories, executable formats, plan identities, and parent lineage;
+they reject ten altered Linux reports and thirteen Windows reports.
 
 The Linux manifest has SHA-256
-`a11c8af08eb1170d040dc6b361c30df321c088fcb4ae5becd6c2864995380622`;
+`7eeb40dcb6a66fbd6f3e5cc1798695d5b2895c8e1f693451684a9864f1733b52`;
 the Windows manifest has SHA-256
-`f5124cbddbeb55a61ce2f8ae93923daae512dfec6732a532b1e8f0d15bed590`.
-Both descend from the `9d2529a7` pair.
+`2d2cb287d90dd942b95629472e72f74013d8fcc4da64187fe87c0bcd0973cccd`.
+Both descend from the `83d00ce7` pair.
 
 Make invokes checked CupidBuild directly for the Doom profile manifest and
 the ISO spanning pattern. All 254 source-directory writers wait for the
@@ -155,9 +161,8 @@ the Linux image with E1000 and RTL8139 pass compiler, ISO, swap, graphics,
 audio, USB replug, and SMP checks. The Windows image with preserved FAT
 contents separately passes an SMP and `ls` smoke.
 
-CupidBuild participates in 437 of the 452 audited transforms; Python
-participates in 15. Python still coordinates six generated-install/user
-compilations, three user links, two image publications, three verification
+CupidBuild participates in 440 of the 452 audited transforms; Python
+participates in 12. Python still coordinates three user compilations, three user links, two image publications, three verification
 operations, and one Toolchain publication. Cupid tools produce and inspect
 the code and binary formats in those paths.
 
