@@ -6,6 +6,30 @@ CupidDis. GCC and NASM remain optional development and comparison tools;
 Python and Make still coordinate parts of the build. The system is not yet
 fully self-hosting.
 
+CupidASM now supports `%ifdef`, `%ifndef`, `%else` and `%endif` in its shared
+assembler. Native and Cupid-built CLI and C API tests cover active and skipped
+branches, includes, definition scope, nesting limits and rejected input.
+Three generations match on each host: 35 Windows and 32 Linux artifacts per
+generation, bound to a canonical 66-input source snapshot.
+
+Both hosts pass OS image and user-program builds, sixteen artifact checks, and
+four-CPU max/e1000 runtime/disassembly/shell smokes. Independent verification
+rehashes 1,501 inputs and 431 link inputs per host. The matching 200 MiB images
+have SHA-256
+`e5f4ddc67697067acf1d209ccc51d484f7868957d6d125fe4ba01b091906ee82`.
+The smoke harness can require a fresh terminal completion marker, preventing
+the next command from arriving while disassembly is still running. All 141
+harness tests and fourteen size-policy tests pass on both hosts.
+
+[Commit e4f2ed65](https://github.com/cupidthecat/cupid-os/commit/e4f2ed652e756b1abb375ec061923f5259799e01)
+and [ADR 0404](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0404-assemble-definition-conditionals.md)
+record the capability and acceptance. The committed-input audit checks all
+1,501 Git blobs, the LFS payloads and the exact 105-input tool proof closure.
+Seed promotion remains separate. Build ownership remains 440 CupidBuild and
+twelve Python participations; native artifact verification is still pending.
+
+The preceding release-identity checkpoint follows.
+
 Artifact verification now captures `bootstrap/seeds/release.json`, a reviewed
 record of both installed six-tool cohorts. The Python runner checks its semantic
 identities against the retained independent pins before launching the Cupid
