@@ -6,7 +6,30 @@ CupidDis. GCC and NASM remain optional development and comparison tools;
 Python and Make still coordinate parts of the build. The system is not yet
 fully self-hosting.
 
-CupidBuild now provides a retained read-only filesystem observer. It keeps
+Artifact verification now captures `bootstrap/seeds/release.json`, a reviewed
+record of both installed six-tool cohorts. The Python runner checks its semantic
+identities against the retained independent pins before launching the Cupid
+contract, then rechecks the captured bytes. Its 26-input closure includes the
+record, checker and Python package marker. The authoring command validates the
+installed pair and creates a new review candidate without replacing a file or
+promoting seeds. JSON order and equivalent escapes remain semantic.
+
+Both hosts pass 104 related tests, final OS image and user builds, all sixteen
+artifact checks, and private four-CPU max/e1000 SMP/disassembly/shell smokes.
+Independent verification rehashes 1,499 inputs and 431 link inputs per host.
+The matching 200 MiB images have SHA-256
+`77e96ade365b01a5805332df8bc6f92d7b743f1b13269c0ff250a4411747c312`
+and remain unchanged through runtime checks. The updated manual accounts for
+the kernel growth; its exact-size policy records 9,558,372 bytes. All three
+user executables match the preceding acceptance.
+
+[Commit bd13198b](https://github.com/cupidthecat/cupid-os/commit/bd13198b27454d1fafe1379fa7eab038ee69f4f5)
+and [ADR 0402](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0402-capture-reviewed-seed-release-identities.md)
+record the release authority and acceptance. Installed seeds and production
+ownership remain unchanged: 440 CupidBuild and twelve Python participations.
+Native verifier integration and seed promotion remain open.
+
+The preceding observer checkpoint provides a retained read-only filesystem observer. It keeps
 original file and ancestor handles, checks exact directory membership,
 supports strict UTF-8 paths and 64-bit metadata sizes, and rechecks captured
 payload hashes. Failed operations clear outputs and poison the lifetime.
@@ -25,7 +48,8 @@ and remain unchanged through the smokes.
 and [ADR 0401](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0401-retain-read-only-filesystem-observations.md)
 record the capability, failed approaches and limits. Installed seeds remain
 unchanged. Production ownership remains 440 CupidBuild and twelve Python
-participations; release-file authority and native verifier integration remain.
+participations. Release-file authority was added in ADR 0402; native verifier
+integration remains.
 
 CupidBuild now uses a shared seed-manifest reader. The byte API validates either
 host format and returns owned artifact identities. A separate release reader
@@ -48,8 +72,9 @@ plan instead of the candidate plan. The corrected publisher passes both
 agreement on all 65 contract stage pairs.
 [Commit 9814c273](https://github.com/cupidthecat/cupid-os/commit/9814c273)
 and [ADR 0400](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0400-share-seed-manifest-and-release-validation.md)
-record the change. Release-file authority and production integration of retained
-observations and final drift checks remain necessary for native verification. No seeds
+record the change. At that checkpoint, release-file authority and production
+integration of retained observations and final drift checks remained necessary
+for native verification. No seeds
 were promoted, and the twelve Python-coordinated operations remain in place.
 
 The preceding extraction exposed reusable artifact-policy and seed-image validators.
