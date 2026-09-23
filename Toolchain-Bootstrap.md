@@ -6,12 +6,37 @@ CupidDis. GCC and NASM remain optional development and comparison tools;
 Python and Make still coordinate parts of the build. The system is not yet
 fully self-hosting.
 
-Source head also exposes reusable artifact-policy and seed-image validators.
+CupidBuild now uses a shared seed-manifest reader. The byte API validates either
+host format and returns owned artifact identities. A separate release reader
+checks twelve image identities, and the pair validator binds both manifests to
+the release and hashes the supplied Linux manifest to check the Windows plan
+binding. Candidate plans now contain 66 bootstrap and 80 publication inputs;
+installed seeds retain their verified 59-input release.
+
+Both retained staged proofs pass, with 32 Linux and 35 Windows artifact pairs.
+The integrated API suites pass 46 methods per host, publication and manifest
+suites pass 107, CLI suites pass 148, and checked byte callers pass 4,694 cases.
+Paired OS acceptance passes ABI validation, all sixteen artifact checks, three
+user builds and private four-CPU disassembly and shell smokes. Independent
+comparison confirms matching artifacts, generated objects, user executables,
+ABI reports and 200 MiB images.
+
+The first Linux publication attempt caught a Python oracle using the installed
+plan instead of the candidate plan. The corrected publisher passes both
+67-method regression suites and the complete Linux acceptance replay, including
+agreement on all 65 contract stage pairs.
+[Commit 9814c273](https://github.com/cupidthecat/cupid-os/commit/9814c273)
+and [ADR 0400](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0400-share-seed-manifest-and-release-validation.md)
+record the change. Release-file authority, retained filesystem observation and
+final drift checks remain necessary for native artifact verification. No seeds
+were promoted, and the twelve Python-coordinated operations remain in place.
+
+The preceding extraction exposed reusable artifact-policy and seed-image validators.
 The immutable CUPSIZE2 API returns an explicit result and bounded diagnostics;
 its executable adapter and the manifest verifier share parsing helpers with
 per-call error state. CupidBuild can inspect either ELF32 or PE32 bytes against
 an explicit tool role on both hosts. Execution still selects the host format.
-The source inventories contain 61 bootstrap and 78 publication inputs, while
+That extraction's inventories contained 61 bootstrap and 78 publication inputs, while
 the installed seeds retain their verified 59-input generation.
 
 Paired staged proofs match 29 Linux and 32 Windows artifact pairs. Normal OS
