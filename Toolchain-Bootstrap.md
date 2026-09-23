@@ -6,6 +6,27 @@ CupidDis. GCC and NASM remain optional development and comparison tools;
 Python and Make still coordinate parts of the build. The system is not yet
 fully self-hosting.
 
+Source head also exposes reusable artifact-policy and seed-image validators.
+The immutable CUPSIZE2 API returns an explicit result and bounded diagnostics;
+its executable adapter and the manifest verifier share parsing helpers with
+per-call error state. CupidBuild can inspect either ELF32 or PE32 bytes against
+an explicit tool role on both hosts. Execution still selects the host format.
+The source inventories contain 61 bootstrap and 78 publication inputs, while
+the installed seeds retain their verified 59-input generation.
+
+Paired staged proofs match 29 Linux and 32 Windows artifact pairs. Normal OS
+builds, all sixteen size checks, user ABI validation, three user builds, and
+private four-CPU SMP, disassembly, and shell smokes pass on both hosts.
+Independent checks confirm identical artifacts, generated objects, user
+executables, ABI reports, and images. The embedded manual accounts for the
+only changed kernel input object; the measured size policy includes its growth.
+[Commit 6f2fe0e9](https://github.com/cupidthecat/cupid-os/commit/6f2fe0e9)
+and [ADR 0399](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0399-extract-reusable-artifact-and-seed-validation.md)
+record the extraction and acceptance. Native artifact-verification coordination,
+filesystem capture, release identities, and final rechecks remain unfinished.
+This step leaves twelve Python-coordinated operations and the installed seeds
+unchanged.
+
 Checked CupidBuild also validates external user ELF candidates in memory.
 The parser preserves the Python user-link validator's rules for i386 ELF32,
 up to sixteen program headers, bounded and nonoverlapping load segments,
