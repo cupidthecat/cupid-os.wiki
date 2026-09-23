@@ -6,6 +6,27 @@ CupidDis. GCC and NASM remain optional development and comparison tools;
 Python and Make still coordinate parts of the build. The system is not yet
 fully self-hosting.
 
+CupidBuild now provides a retained read-only filesystem observer. It keeps
+original file and ancestor handles, checks exact directory membership,
+supports strict UTF-8 paths and 64-bit metadata sizes, and rechecks captured
+payload hashes. Failed operations clear outputs and poison the lifetime.
+The observer creates no files or locks; its drift checks are sequential.
+
+Its 36-method suite passes with native and Cupid-built callers on Windows and
+Linux. Both staged proofs pass independent rehashing: 35 Windows and 32 Linux
+object/tool pairs match. Linux contract publication agrees on all 65 stage
+pairs. Both hosts pass final image, ABI, user-program and private four-CPU
+SMP/disassembly/shell checks. Independent paired verification covers 1,495
+source inputs, sixteen artifacts and 431 link inputs. The 200 MiB images match,
+SHA-256 `d5eabad433bf496ea65b310a71d885cd7fc7fd5e56ca3b52c5f122b49e49511a`,
+and remain unchanged through the smokes.
+
+[Commit 4d80628a](https://github.com/cupidthecat/cupid-os/commit/4d80628aa50dc9152620e56f8e589bf7073317e4)
+and [ADR 0401](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0401-retain-read-only-filesystem-observations.md)
+record the capability, failed approaches and limits. Installed seeds remain
+unchanged. Production ownership remains 440 CupidBuild and twelve Python
+participations; release-file authority and native verifier integration remain.
+
 CupidBuild now uses a shared seed-manifest reader. The byte API validates either
 host format and returns owned artifact identities. A separate release reader
 checks twelve image identities, and the pair validator binds both manifests to
@@ -27,8 +48,8 @@ plan instead of the candidate plan. The corrected publisher passes both
 agreement on all 65 contract stage pairs.
 [Commit 9814c273](https://github.com/cupidthecat/cupid-os/commit/9814c273)
 and [ADR 0400](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0400-share-seed-manifest-and-release-validation.md)
-record the change. Release-file authority, retained filesystem observation and
-final drift checks remain necessary for native artifact verification. No seeds
+record the change. Release-file authority and production integration of retained
+observations and final drift checks remain necessary for native verification. No seeds
 were promoted, and the twelve Python-coordinated operations remain in place.
 
 The preceding extraction exposed reusable artifact-policy and seed-image validators.
