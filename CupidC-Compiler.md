@@ -3,16 +3,16 @@
 ## Hosted toolchain checkpoint, 2026-09-30
 
 Fresh native Windows and Linux proofs from `8403b0a8` pass with the same
-77-input long-file source snapshot. Both proposed seeds rebuild themselves;
+77-input long-file source snapshot. Both checked seeds rebuild themselves;
 the complete default 76-input Windows bootstrap also passes with its exact
 plan. Independent verification checks every staged artifact and the committed
-source. The reviewed pair remains uninstalled during final publication and
-Linux user/boot validation.
+source. The reviewed pair is installed after current-publication verification
+and user/boot acceptance on both hosts.
 
 The Linux user ABI recipe now carries explicit long-profile selection. Twenty
 ABI/profile methods pass on each host, including current-publication reuse and
 live-input rejection. The installed-seed Windows manual replay and proposed
-Windows image pass private four-CPU disassembly, shell and SMP checks. Their
+Windows and Linux images pass private four-CPU disassembly, shell and SMP checks. Their
 images and all 431 link inputs match; normal build ownership remains 441
 CupidBuild actions and eleven Python actions.
 

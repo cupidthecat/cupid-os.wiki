@@ -1,5 +1,36 @@
 # Toolchain bootstrap
 
+## Promoted long-file release, 2026-09-30
+
+The checked Linux and Windows six-tool seeds now come from `8403b0a8` and the
+same 77-input source snapshot. Both native fixed points and both long-profile
+self-bootstrap proofs pass. The complete default 76-input Windows bootstrap
+also passes with its own exact plan. Independent verification binds the
+committed closure, captured parents and every staged artifact.
+
+Both hosts pass the complete OS build, the three unchanged user programs,
+sixteen artifact checks and private four-CPU disassembly/shell/SMP smoke.
+Their 431 link inputs and images match. The corrected Linux ABI recipe produces
+a fresh publication; native Windows verifies its current 89 inputs, 77 producer
+inputs and 22 artifacts. The reviewed nineteen-path release is installed.
+The final embedded-manual replay has its own acceptance record.
+
+The final 63,444-byte manual produces matching 9,576,480-byte raw kernels and
+9,806,268-byte final ELFs. Native checks reject both obsolete policy values
+before their measured rows change. Both final user/artifact/private-boot
+replays pass and preserve the images. Final image SHA-256 is
+`af2a2c537facca3aa5ac4a38af47685f82873e6c58a960c24a979621893b3165`.
+The installed regression selection passes 253 methods, followed by twenty-five
+manifest methods with explicit historical fixtures.
+The final 79-method manifest and size-policy replay passes after kernel size
+calibration, with its captured inputs unchanged.
+
+Ownership remains 441 CupidBuild actions and eleven Python actions. Native
+user compilation, links and full Doom runtime acceptance remain open. The
+[repository release record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/LONG-FILE-RELEASE.md)
+retains exact identities, commands, failed harness attempts and evidence.
+The following entries retain their earlier checkpoint states.
+
 ## User ABI profile selection and image acceptance, 2026-09-30
 
 The Linux user recipe now passes `--windows-long-paths` to its syscall ABI

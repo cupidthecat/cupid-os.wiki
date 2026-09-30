@@ -8,12 +8,17 @@ This guide walks you through building cupid-os from source and running it in QEM
 
 | Tool | Purpose |
 |------|---------|
-| **NASM** | Assembler for bootloader and context switch |
-| **GCC** (32-bit support) | C compiler for kernel and drivers |
 | **GNU Make** | Build system |
+| **Python 3** | Remaining build coordination, verification and image publication |
+| **Checked Cupid Toolchain seeds** | Compile, assemble, link and inspect normal build outputs |
 | **QEMU** (`qemu-system-i386`) | x86 emulator for testing |
-| **dosfstools** | Creating FAT16 partition in the HDD image |
-| **Linux environment** | Ubuntu, Debian, WSL, or equivalent |
+| **Windows or Linux host** | Runs its checked native six-tool seed cohort |
+
+The paired seeds ship in `bootstrap/seeds/`. Normal OS, user and hosted
+toolchain builds do not require GCC, Clang, NASM or a host linker. Those tools
+remain optional development and comparison tools. QEMU is needed for guest
+testing. CupidObj constructs the normal image templates; the Python image
+publisher retains filesystem and replacement checks.
 
 ---
 
@@ -21,12 +26,12 @@ This guide walks you through building cupid-os from source and running it in QEM
 
 ### Ubuntu / Debian
 ```bash
-sudo apt-get install nasm gcc make qemu-system-x86 dosfstools
+sudo apt-get install make python3 qemu-system-x86
 ```
 
 ### Arch Linux
 ```bash
-sudo pacman -S nasm gcc make qemu-full dosfstools
+sudo pacman -S make python qemu-full
 ```
 
 ### WSL (Windows Subsystem for Linux)
@@ -37,13 +42,13 @@ Same as Ubuntu/Debian. For display, ensure an X server (VcXsrv, WSLg) is availab
 ## Building
 
 ```bash
-git clone https://github.com/your-username/cupid-os.git
+git clone --branch bootstrap/cupid-self-hosting https://github.com/cupidthecat/cupid-os.git
 cd cupid-os
 make
 ```
 
 This produces:
-- `boot/boot.bin` - 512-byte bootloader
+- `boot/boot.bin` - 2,560-byte bootloader with its second stage
 - `kernel/kernel.bin` - Flat binary kernel
 - `cupidos.img` - Bootable IDE HDD image (default 200MB) with embedded FAT16 partition
 
