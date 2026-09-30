@@ -1,5 +1,29 @@
 # CupidC Compiler
 
+## Hosted toolchain checkpoint, 2026-09-30
+
+Fresh native Windows and Linux proofs from `8403b0a8` pass with the same
+77-input long-file source snapshot. Both proposed seeds rebuild themselves;
+the complete default 76-input Windows bootstrap also passes with its exact
+plan. Independent verification checks every staged artifact and the committed
+source. The reviewed pair remains uninstalled during final publication and
+Linux user/boot validation.
+
+The Linux user ABI recipe now carries explicit long-profile selection. Twenty
+ABI/profile methods pass on each host, including current-publication reuse and
+live-input rejection. The installed-seed Windows manual replay and proposed
+Windows image pass private four-CPU disassembly, shell and SMP checks. Their
+images and all 431 link inputs match; normal build ownership remains 441
+CupidBuild actions and eleven Python actions.
+
+The latest retained IWAD timedemo still misses its 1,200-second deadline.
+An isolated sustained-note check produces identical PCM with the actual
+CupidC-built OPL object and GCC oracle objects, but native timing does not prove
+QEMU or whole-game performance. Gameplay, audio quality, save/load and reboot
+acceptance remain open. [The bootstrap record](Toolchain-Bootstrap) has the
+source, image and diagnostic evidence.
+
+
 CupidC is a HolyC-inspired C compiler built directly into the cupid-os kernel. It compiles `.cc` source files to native x86 machine code and runs them with full ring-0 privileges - no VM, no interpreter, no restrictions. Inspired by TempleOS's HolyC, CupidC embodies cupid-os's philosophy of complete user empowerment.
 
 ---
