@@ -13,9 +13,8 @@ existing runner correctly rejects that replacement during contract execution.
 The corrected fixture asserts that earlier rejection and preserves the report.
 
 Both hosts also pass the 148-method driver selection and all 54 policy methods;
-Linux has sixteen expected driver skips. All 129 Windows audit methods pass.
-The Linux full audit is still running; its already completed driver, ABI and
-policy selections retain their separate passing records. The generated audit
+Linux has sixteen expected driver skips. All 129 audit methods pass on both hosts. Linux runs without Git environment
+overrides. Driver, ABI and policy selections retain their separate passing records. The generated audit
 and current-source check pass. Ownership remains 441 CupidBuild actions and
 eleven Python actions. This selection repair does not move user compilation
 or linking into CupidBuild.
