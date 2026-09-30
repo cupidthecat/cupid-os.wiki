@@ -2,6 +2,17 @@
 
 ## Hosted toolchain checkpoint, 2026-09-30
 
+Source-head CupidBuild now coordinates `compile-user` through checked CupidC.
+Each approved example captures exactly its source and `user/cupid.h`, retains
+the fixed freestanding profile and configurable output parents, and publishes
+a validated object. Both hosts reproduce the three current objects with native
+and CupidC-built coordinators. The staged helper and parent-reader checks pass.
+The complete sixteen-method integrated caller suite passes on both hosts.
+The normal recipes await paired bootstrap, seed carriage and Make handoff;
+the three user links remain separate. The repository
+[source record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/USER-COMPILE-SOURCE.md)
+retains exact evidence and limits.
+
 Fresh native Windows and Linux proofs from `8403b0a8` pass with the same
 77-input long-file source snapshot. Both checked seeds rebuild themselves;
 the complete default 76-input Windows bootstrap also passes with its exact

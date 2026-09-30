@@ -1,5 +1,34 @@
 # Toolchain bootstrap
 
+## Native user compilation source checkpoint, 2026-09-30
+
+Source-head `compile-user` captures each approved example with `user/cupid.h`
+in a closed two-record bundle. It retains the fixed freestanding profile,
+configurable output parents, source/output binding and the guarded publication
+checks. Native and CupidC-built coordinators reproduce all three real objects
+on both hosts. Long Windows repository arguments launch from a short directory.
+
+Seventeen staged-helper and related methods pass on each host. The helper checks
+the three sources, logical filenames, lexical aliases, unchanged timestamps,
+eight failures and recovery. Checked readers also pass the next exact parent
+tuple: 1,367 manifest cases, fifteen pair cases and 320 policy requests per host.
+The complete sixteen-method caller suite also passes after integration, with
+thirteen unchanged source/test files bound before and after each host run.
+
+The source step is committed as `78e71bd6`. Both normal OS kernel targets and
+images match, with sixteen artifacts, 431 link inputs and 1,544 source/control
+inputs rechecked. The 64,715-byte manual produces a 9,577,752-byte raw kernel;
+only that measured size row changes. Windows user and private four-CPU boot
+checks pass and preserve the image. Linux's updated publication and final
+user/boot replay remain running work.
+
+The installed release and normal Make recipes remain unchanged. Paired bootstrap,
+seed carriage and ordinary/custom-directory Make handoff remain required.
+Ownership stays at 441 CupidBuild actions and eleven Python actions. The three
+user links and full Doom runtime gate remain separate work.
+[The source record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/USER-COMPILE-SOURCE.md)
+retains tests, failed approaches and Linux recovery evidence.
+
 ## Promoted long-file release, 2026-09-30
 
 The checked Linux and Windows six-tool seeds now come from `8403b0a8` and the
