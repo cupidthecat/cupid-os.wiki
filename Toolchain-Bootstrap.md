@@ -61,9 +61,9 @@ Independent verification checks all 1,545 inputs and outputs. Each Windows
 external program also passes a separate private four-CPU boot, its PID-bound
 output/process-exit predicate and the complete SMP verifier. The images remain
 unchanged. Earlier private launchers expose split serial terminal markers;
-serial record atomicity remains open. The corrected Windows audit passes all
-131 methods, with five unchanged files independently rechecked. Linux
-Make/runtime and its complete audit remain pending. The repository
+serial record atomicity remains open. The corrected complete audits pass all
+131 methods on each host, with five identical unchanged files independently
+rechecked. Linux Make/runtime acceptance remains pending. The repository
 [proof record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/USER-COMPILE-PROOF.md)
 retains exact identities and failed setup records.
 Ownership stays at 441 CupidBuild actions and eleven Python actions. The three
