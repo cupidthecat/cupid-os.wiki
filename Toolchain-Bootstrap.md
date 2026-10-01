@@ -1,5 +1,41 @@
 # Toolchain bootstrap
 
+## Qualified user linking through directory aliases, 2026-10-01
+
+Commit [`c05c287e`](https://github.com/cupidthecat/cupid-os/commit/c05c287ef2baa65750b107ade0fa146ba23d5d63) adds the alias-aware `cupidbuild link-user` command.
+Source-built CupidBuild resolves existing repository and parent aliases for the
+approved cat, hello and ls objects, retains the physical directory chain and
+freezes the object and six-tool cohort. Checked CupidLD and CupidDis, the loader
+validator and live identity checks must all pass before publication. Equal
+executable bytes preserve timestamps. Missing parents, escaping aliases and
+linked or nonregular leaves are rejected. Windows requires a drive-rooted
+canonical path; UNC roots remain unsupported.
+
+Both hosts complete the 477-method regressions and the native/checked resolver,
+operation and command tests. Independent qualification rereads 1,558 source
+inputs per host, sixteen exact artifacts and 431 matching link inputs. Both
+normal OS builds forbid host C/ASM tools and retain the preceding user binaries.
+Both hosts pass their platform ABI check, kernel/disassembler smoke and three
+separate external-program boots. All eight private four-CPU max/e1000 boots
+validate SMP runtime and preserve their base or staged images.
+
+The 66,594-byte manual is embedded in both 9,579,628-byte raw kernels. Both
+200 MiB images have SHA-256
+`a9c44748cff1c04339c4d2c6f62b117e404fb98874d4bfddd61a374e1f346ed4`.
+Linux passes both complete publications with 90 controls, 77 default or 78
+long-profile producer inputs, 22 artifacts and 67 matching pairs each. The
+source log retains failed fixtures, size-policy rejection and the first
+Windows kernel setup failure; the setup failure's cause remains unconfirmed.
+
+Installed seeds remain `78e71bd6`, with ownership at 444 CupidBuild/eight Python
+actions. The three normal user links still use Python. Committed producer proof,
+new seed carriage and recipe adoption remain separate acceptance steps. Serial
+record atomicity and full Doom runtime acceptance remain open.
+
+[Alias resolution](https://github.com/cupidthecat/cupid-os/blob/c05c287ef2baa65750b107ade0fa146ba23d5d63/docs/bootstrap/USER-LINK-ALIASES.md) and
+[the command record](https://github.com/cupidthecat/cupid-os/blob/c05c287ef2baa65750b107ade0fa146ba23d5d63/docs/bootstrap/USER-LINK-CLI.md) describe the implementation,
+limits and qualified evidence.
+
 ## Verified physical user-link source, 2026-10-01
 
 Commit [`77a114a0`](https://github.com/cupidthecat/cupid-os/commit/77a114a09c90fe2210f214984f18452771838e74) integrates the physical
