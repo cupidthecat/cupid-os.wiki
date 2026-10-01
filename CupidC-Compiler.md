@@ -1,25 +1,35 @@
 # CupidC Compiler
 
-## User compiler recipe candidate, 2026-10-01
+## Accepted user compiler recipes, 2026-10-01
 
-Both hosts pass the combined candidate's five recipe/ownership methods and
-complete generated audit check. The proposed seeds retain the committed
-77-input `78e71bd6` producer. The three user object recipes call `compile-user`,
-keep their two-record source/header bundles and fixed freestanding profile,
-and retain the existing syscall ABI scheduling edge. Proposed ownership is
-444 CupidBuild and eight Python actions. Both complete proposed-seed publications
-now pass independent verification, including 89 inputs, 77 producer inputs and
-22 matching artifacts. Both settled-manual replays close at the old size gate
-before image publication, producing the same 9,578,092-byte raw kernel.
-Independent verification matches all sixteen artifacts and 431 link inputs;
-the measured policy changes only the raw-size row by 340 bytes. Calibrated
-normal Linux Make and final ABI/artifact/private kernel/user checks pass.
-Independent verification rereads 1,547 inputs, sixteen artifacts, 431 link
-inputs and complete publication. Windows's calibrated build remains running;
-its image/runtime gates and the final paired reread remain required before
-active recipe adoption.
+Commit `1440d33f` installs the paired `78e71bd6` seeds and three user object
+recipes. `compile-user` keeps each source/header bundle, fixed freestanding
+profile, retained publication checks and syscall ABI scheduling edge.
+Production ownership is 444 CupidBuild and eight Python actions.
 
-## Hosted toolchain checkpoint, 2026-09-30
+The 77-input producer snapshot is unchanged. Native Linux and Windows proofs
+match 34 and 42 stage-three/four pairs; both long-profile consumers reproduce
+the proved tools. The complete default Windows bootstrap also passes its own
+76-input plan. Each proposed-seed regression root passes the 254-method
+selection, with sixteen Windows-only skips on Linux. Complete publications
+match 89 inputs, 77 producer inputs and 22 artifacts.
+
+Final paired acceptance verifies 1,547 captured inputs per host, sixteen
+artifacts and 431 link inputs. Both normal Make builds forbid host
+code-producing tools and produce matching images. User ABI and artifact gates,
+private four-CPU kernel/SMP checks and separate `cat`, `hello` and `ls` boots
+pass on both hosts. The three executables retain their bytes. Installed
+ownership tests and generated audit checks also pass on both hosts. The
+[handoff record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/USER-COMPILE-HANDOFF.md)
+records the manual size calibration and acceptance evidence.
+
+The three user links remain Python transactions. Filesystem alias handling and
+integration of the isolated native user-link foundation remain work for the
+next handoff. Serial record atomicity and long Windows child working directories
+remain open. Full Doom gameplay, audio quality, save/load, reboot and performance
+acceptance are still required.
+
+## Earlier hosted toolchain checkpoint, 2026-09-30
 
 Source-head CupidBuild now coordinates `compile-user` through checked CupidC.
 Each approved example captures exactly its source and `user/cupid.h`, retains

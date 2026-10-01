@@ -1,36 +1,39 @@
 # Toolchain bootstrap
 
-## Combined user compilation candidate, 2026-10-01
+## Accepted user compilation handoff, 2026-10-01
 
-An isolated candidate combines the reviewed `78e71bd6` seeds with the direct
-user compiler recipes and updated documentation. Its generated graph has
-444 CupidBuild and eight Python actions across 452 transforms. Both fresh
-hosts pass five focused recipe/ownership methods and the complete audit check.
-Seed verification confirms the same committed 77-input producer snapshot.
-The candidate captures 1,547 inputs; active seeds and recipes remain unchanged.
+Commit `1440d33f` installs the paired `78e71bd6` seeds and direct CupidBuild
+recipes for `cat`, `hello` and `ls` objects. Production ownership is 444
+CupidBuild and eight Python actions across 452 transforms. Both installed hosts
+pass the five focused ownership methods and complete generated audit check;
+the 77-input producer snapshot remains unchanged.
 
-Both complete proposed-seed publications now pass. Windows closes its build
-and native verification with status zero; the author and oracle agree on
-67 stage pairs. An independent paired reread verifies all 1,544 captured inputs
-per host, 89 publication inputs, 77 producer inputs and 22 matching artifacts.
-Both preliminary builds reject the old raw-kernel size before image publication.
-The settled 65,057-byte manual receives separate captures and paired replays;
-both produce the same 9,578,092-byte raw kernel and reject the preceding
-9,577,752-byte policy. Independent verification matches all sixteen artifacts
-and 431 link inputs. Only the manual object and two kernel ELFs differ from the
-preceding accepted link cohort. Calibration changes the raw-size row alone by
-340 bytes. Both verified publications are attached to the final roots.
-The calibrated Linux normal Make build and final ABI/artifact/private
-four-CPU kernel/user checks pass. Independent verification rereads 1,547 inputs,
-sixteen artifacts, 431 link inputs and complete publication. The 200 MiB image
-has SHA-256 `e1ea00d86c9aa3ab083931fc72ef2e6362c2f5445aaf6d379ac6280a93b0e56a`
-and remains unchanged through runtime. Windows's calibrated build is still
-running. Its image/runtime gates and the final paired reread remain required
-before adoption. The repository
-[proof record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/USER-COMPILE-PROOF.md)
-keeps completed controls separate from live builds and publication attempts.
+Linux and Windows pass final normal Make builds with host code-producing tools
+forbidden. Independent paired verification rereads 1,547 captured inputs per
+host, sixteen artifacts and 431 link inputs. Complete publications also match
+their 89 inputs, 77 producer inputs and 22 artifacts. Both hosts pass the user
+ABI and artifact gates, private four-CPU kernel/disassembly/shell/SMP checks,
+and separate boots for all three external programs with PID-bound output and
+process-exit checks. Both 200 MiB images have SHA-256
+`e1ea00d86c9aa3ab083931fc72ef2e6362c2f5445aaf6d379ac6280a93b0e56a`
+and remain unchanged through acceptance.
 
-## Native user compilation source checkpoint, 2026-09-30
+The settled manual is 65,057 bytes. Paired measurements establish the
+9,578,092-byte raw kernel before its policy row changes by 340 bytes.
+Earlier replays reject the old size before image publication. Only the manual
+object and two kernel ELFs differ from the preceding accepted link cohort;
+the other 428 link inputs retain their bytes. The
+[handoff record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/USER-COMPILE-HANDOFF.md)
+and [proof record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/USER-COMPILE-PROOF.md)
+retain the completed evidence and failed attempts.
+
+Python still coordinates three user links, two image publications, user syscall
+ABI and Toolchain manifest verification, and one Toolchain build/manifest
+publication. Full Doom gameplay, audio quality, save/load, reboot and performance
+acceptance remain open, along with serial record atomicity and long Windows
+child working directories. `TempleOS/` remains outside builds and metrics.
+
+## Earlier native user compilation source checkpoint, 2026-09-30
 
 Source-head `compile-user` captures each approved example with `user/cupid.h`
 in a closed two-record bundle. It retains the fixed freestanding profile,
