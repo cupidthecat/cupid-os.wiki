@@ -8,7 +8,9 @@ the fixed freestanding profile and configurable output parents, and publishes
 a validated object. Both hosts reproduce the three current objects with native
 and CupidC-built coordinators. The staged helper and parent-reader checks pass.
 The complete sixteen-method integrated caller suite passes on both hosts.
-The normal recipes await paired bootstrap, seed carriage and Make handoff;
+The committed paired native proof and final OS/user/boot replay also pass on
+both hosts. Proposed-seed self-consumption, default-profile compatibility,
+seed carriage and Make handoff remain required;
 the three user links remain separate. The repository
 [source record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/USER-COMPILE-SOURCE.md)
 retains exact evidence and limits.

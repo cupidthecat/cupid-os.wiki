@@ -19,11 +19,22 @@ The source step is committed as `78e71bd6`. Both normal OS kernel targets and
 images match, with sixteen artifacts, 431 link inputs and 1,544 source/control
 inputs rechecked. The 64,715-byte manual produces a 9,577,752-byte raw kernel;
 only that measured size row changes. Windows user and private four-CPU boot
-checks pass and preserve the image. Linux's updated publication and final
-user/boot replay remain running work.
+checks pass and preserve the image. Linux's updated publication, user ABI gate
+and final user/boot replay also pass. Both hosts retain identical images and
+unchanged user executables.
 
-The installed release and normal Make recipes remain unchanged. Paired bootstrap,
-seed carriage and ordinary/custom-directory Make handoff remain required.
+Fresh native proofs from committed producer `78e71bd6` pass with the same
+77-input snapshot. Linux matches 34 stage-three/four pairs and passes 55/7/62
+failure/help/success groups; Windows matches 42 pairs and passes 43/7/49.
+Independent verification checks all 1,544 root inputs and the committed
+producer. The nineteen-path release preview passes independent manifest and
+release author checks. Its seeds remain uninstalled while fresh long-profile
+self-consumption and the complete default Windows bootstrap run.
+
+The installed release and normal Make recipes remain unchanged. Seed carriage
+and ordinary/custom-directory Make handoff remain required. The repository
+[proof record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/USER-COMPILE-PROOF.md)
+retains exact identities and failed setup records.
 Ownership stays at 441 CupidBuild actions and eleven Python actions. The three
 user links and full Doom runtime gate remain separate work.
 [The source record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/USER-COMPILE-SOURCE.md)
