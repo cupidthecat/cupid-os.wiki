@@ -9,8 +9,12 @@ keep their two-record source/header bundles and fixed freestanding profile,
 and retain the existing syscall ABI scheduling edge. Proposed ownership is
 444 CupidBuild and eight Python actions. Both complete proposed-seed publications
 now pass independent verification, including 89 inputs, 77 producer inputs and
-22 matching artifacts. The final candidate's settled-manual image and runtime
-acceptance remain required before active recipe adoption.
+22 matching artifacts. Both settled-manual replays close at the old size gate
+before image publication, producing the same 9,578,092-byte raw kernel.
+Independent verification matches all sixteen artifacts and 431 link inputs;
+the measured policy changes only the raw-size row by 340 bytes. Calibrated
+normal Make builds are running. Final images and private kernel/user boots
+remain required before active recipe adoption.
 
 ## Hosted toolchain checkpoint, 2026-09-30
 

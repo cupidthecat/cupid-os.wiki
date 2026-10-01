@@ -13,10 +13,16 @@ Both complete proposed-seed publications now pass. Windows closes its build
 and native verification with status zero; the author and oracle agree on
 67 stage pairs. An independent paired reread verifies all 1,544 captured inputs
 per host, 89 publication inputs, 77 producer inputs and 22 matching artifacts.
-The preliminary Linux candidate build rejects its obsolete raw-kernel size row
-before image publication. Windows's candidate build remains running.
-Settled-manual replay, paired measurements, final images and private boot
-acceptance remain required before adoption. The repository
+Both preliminary builds reject the old raw-kernel size before image publication.
+The settled 65,057-byte manual receives separate captures and paired replays;
+both produce the same 9,578,092-byte raw kernel and reject the preceding
+9,577,752-byte policy. Independent verification matches all sixteen artifacts
+and 431 link inputs. Only the manual object and two kernel ELFs differ from the
+preceding accepted link cohort. Calibration changes the raw-size row alone by
+340 bytes. Both verified publications are attached to the final roots.
+Calibrated normal Make builds are running with host code-producing tools
+forbidden. Final images and private kernel/user boots remain required before
+adoption. The repository
 [proof record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/USER-COMPILE-PROOF.md)
 keeps completed controls separate from live builds and publication attempts.
 
