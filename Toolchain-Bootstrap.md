@@ -39,20 +39,31 @@ none. Independent rereads retain all 1,544 inputs in each root. Both fresh norma
 sixteen artifacts, 431 link inputs and images match the accepted source replay.
 New-seed publication, user ABI and runtime checks remain separate acceptance.
 
+Windows's native closed ABI gate, three unchanged executables, sixteen artifact
+checks and private four-CPU disassembly/shell/SMP replay now also pass. An
+independent reread verifies the captured inputs, link cohort and unchanged
+image. Full Windows publication remains a separate promotion gate.
+
 Both proposed contract publications exceed the unchanged 360-second stage-four
 frontend compiler deadline during concurrent build work. Single frontend
 replays pass in 329.777 seconds on Linux and 206.295 seconds on Windows; both
 produce the exact proved object with the unchanged compiler image. These
-failed publications remain recorded. The complete Linux retry is running with
-the original deadline; the Windows complete retry follows it. The proposed
-pair remains uninstalled.
+failed publications remain recorded. The complete Linux retry passes its
+checked-seed bootstrap and continues through contracts. The Windows complete
+retry is now running after the heavier self/OS builds finish. Both retain the
+original deadlines. The proposed pair remains uninstalled.
 
 The installed release and normal Make recipes remain unchanged. Seed carriage
 and paired Make handoff remain required. The isolated Windows handoff passes
 default, nested, lexical and accented directories, with all three objects and
 executables matching the Python wrappers and equal-object timestamps retained.
-Independent verification checks all 1,545 inputs and outputs. Linux Make,
-the corrected audit and runtime replay remain pending. The repository
+Independent verification checks all 1,545 inputs and outputs. Each Windows
+external program also passes a separate private four-CPU boot, its PID-bound
+output/process-exit predicate and the complete SMP verifier. The images remain
+unchanged. Earlier private launchers expose split serial terminal markers;
+serial record atomicity remains open. The corrected Windows audit passes all
+131 methods, with five unchanged files independently rechecked. Linux
+Make/runtime and its complete audit remain pending. The repository
 [proof record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/USER-COMPILE-PROOF.md)
 retains exact identities and failed setup records.
 Ownership stays at 441 CupidBuild actions and eleven Python actions. The three
