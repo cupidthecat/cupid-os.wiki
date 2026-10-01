@@ -1,5 +1,16 @@
 # CupidC Compiler
 
+## User compiler recipe candidate, 2026-10-01
+
+Both hosts pass the combined candidate's five recipe/ownership methods and
+complete generated audit check. The proposed seeds retain the committed
+77-input `78e71bd6` producer. The three user object recipes call `compile-user`,
+keep their two-record source/header bundles and fixed freestanding profile,
+and retain the existing syscall ABI scheduling edge. Proposed ownership is
+444 CupidBuild and eight Python actions. Fresh OS builds, full Windows
+publication and settled-manual image/runtime acceptance remain required
+before active recipe adoption.
+
 ## Hosted toolchain checkpoint, 2026-09-30
 
 Source-head CupidBuild now coordinates `compile-user` through checked CupidC.

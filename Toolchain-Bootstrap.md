@@ -1,5 +1,21 @@
 # Toolchain bootstrap
 
+## Combined user compilation candidate, 2026-10-01
+
+An isolated candidate combines the reviewed `78e71bd6` seeds with the direct
+user compiler recipes and updated documentation. Its generated graph has
+444 CupidBuild and eight Python actions across 452 transforms. Both fresh
+hosts pass five focused recipe/ownership methods and the complete audit check.
+Seed verification confirms the same committed 77-input producer snapshot.
+The candidate captures 1,547 inputs; active seeds and recipes remain unchanged.
+
+Fresh normal OS builds are running with host code-producing tools forbidden.
+Windows full publication has passed checked-seed bootstrap and reached
+stage-four contracts. Settled-manual build, paired measurements, final images
+and private boot acceptance remain required before adoption. The repository
+[proof record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/USER-COMPILE-PROOF.md)
+keeps completed controls separate from live builds and publication attempts.
+
 ## Native user compilation source checkpoint, 2026-09-30
 
 Source-head `compile-user` captures each approved example with `user/cupid.h`
