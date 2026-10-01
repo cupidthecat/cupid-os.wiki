@@ -1,5 +1,39 @@
 # Toolchain bootstrap
 
+## Verified physical user-link source, 2026-10-01
+
+Commit [`77a114a0`](https://github.com/cupidthecat/cupid-os/commit/77a114a09c90fe2210f214984f18452771838e74) integrates the physical
+`cupidbuild_link_user_object` API. It retains an existing output-parent chain,
+freezes the approved object and six-tool cohort, runs checked CupidLD and
+CupidDis, validates the user ELF and publishes through the guarded transaction.
+CupidLD accepts one caller-owned output flag; ordinary invocation retains its
+atomic publisher. Equal validated executable bytes preserve timestamps.
+
+Both hosts pass 172 native methods, fourteen checked link methods, 57 checked
+observer methods and sixteen user compiler methods. Corrected conditional
+audit fixtures pass their affected methods and all 39 native and 39 checked
+preprocessor methods. Both normal OS builds forbid host code-producing tools.
+Final independent verification rereads 1,549 inputs per host, sixteen artifacts,
+431 link inputs, unchanged user executables and eight private four-CPU boots.
+Both hosts pass the platform ABI, kernel/disassembly/shell/SMP smoke and separate
+`cat`, `hello` and `ls` boots. Base and staged images remain unchanged.
+
+The 65,853-byte manual is embedded in both kernels. Raw kernels are
+9,578,888 bytes; pass-one and final ELFs are 9,675,196 and 9,806,268 bytes.
+Both 200 MiB images have SHA-256
+`784d906d6a122e7a600a0a8a1fe0022e7cfa7a291f959605c0898f37d25a80db`.
+Linux passes complete default and long-profile publications with 89 control
+inputs, 76 or 77 producer inputs, 22 artifacts and 67 matching contract pairs.
+The source record retains the stale-fixture and evidence-wrapper failures.
+
+The installed seeds remain `78e71bd6`, and production ownership remains 444
+CupidBuild/eight Python actions. The three normal user links still use Python.
+Alias resolution, CLI exposure, new checked seeds and recipe adoption remain
+separate acceptance steps. Serial record atomicity and full Doom gameplay,
+audio, save/load, reboot and performance acceptance remain open.
+
+[The source record](https://github.com/cupidthecat/cupid-os/blob/77a114a09c90fe2210f214984f18452771838e74/docs/bootstrap/USER-LINK-SOURCE.md) binds the implementation and final evidence.
+
 ## Accepted user compilation handoff, 2026-10-01
 
 Commit `1440d33f` installs the paired `78e71bd6` seeds and direct CupidBuild
