@@ -9,10 +9,13 @@ a validated object. Both hosts reproduce the three current objects with native
 and CupidC-built coordinators. The staged helper and parent-reader checks pass.
 The complete sixteen-method integrated caller suite passes on both hosts.
 The committed paired native proof and final OS/user/boot replay also pass on
-both hosts. The proposed Linux seed also passes self-consumption and independent
-verification. Both proposed-seed roots pass the complete 254-test regression
-selection. Windows long/default compatibility, complete publication retries,
-seed carriage and Make handoff remain required;
+both hosts. Both proposed long-profile consumers and the complete default
+Windows bootstrap pass independent verification. Both proposed-seed roots pass
+the complete 254-test regression selection and fresh normal OS builds. The
+paired artifacts, link inputs and images match the accepted source replay.
+The isolated Windows Make handoff passes four output paths, oracle byte
+comparisons and equal-object timestamp checks. Complete publication retries,
+seed carriage, Linux Make and runtime replay remain required;
 the three user links remain separate. The repository
 [source record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/USER-COMPILE-SOURCE.md)
 retains exact evidence and limits.

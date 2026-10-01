@@ -28,22 +28,31 @@ Fresh native proofs from committed producer `78e71bd6` pass with the same
 failure/help/success groups; Windows matches 42 pairs and passes 43/7/49.
 Independent verification checks all 1,544 root inputs and the committed
 producer. The nineteen-path release preview passes independent manifest and
-release author checks. Linux long-profile self-consumption now passes, with
-independent verification of every stage, the committed inputs and agreement
-with the original proved tool images. The Windows long-profile and complete
-default-profile consumers remain pending. Both proposed-seed regression roots
+release author checks. Both long-profile consumers now pass, with independent
+verification of every stage, committed inputs and agreement with the original
+proved tool images. The complete default Windows consumer also passes its own
+76-input plan and 41 equal stage-three/four pairs. A combined independent reread
+checks all three consumers. Both proposed-seed regression roots
 pass all 254 methods; Linux skips sixteen Windows-only cases and Windows skips
-none. Independent rereads retain all 1,544 inputs in each root.
+none. Independent rereads retain all 1,544 inputs in each root. Both fresh normal
+`make -j4 all` builds pass with host code-producing tools forbidden. Their
+sixteen artifacts, 431 link inputs and images match the accepted source replay.
+New-seed publication, user ABI and runtime checks remain separate acceptance.
 
 Both proposed contract publications exceed the unchanged 360-second stage-four
-frontend compiler deadline during concurrent build work. A single Linux
-frontend replay passes in 329.777 seconds and produces the exact proved object.
-Its compiler image also matches the installed compiler. These failed
-publications remain recorded and need complete retries after the concurrent
-builds finish. The proposed pair remains uninstalled.
+frontend compiler deadline during concurrent build work. Single frontend
+replays pass in 329.777 seconds on Linux and 206.295 seconds on Windows; both
+produce the exact proved object with the unchanged compiler image. These
+failed publications remain recorded. The complete Linux retry is running with
+the original deadline; the Windows complete retry follows it. The proposed
+pair remains uninstalled.
 
 The installed release and normal Make recipes remain unchanged. Seed carriage
-and ordinary/custom-directory Make handoff remain required. The repository
+and paired Make handoff remain required. The isolated Windows handoff passes
+default, nested, lexical and accented directories, with all three objects and
+executables matching the Python wrappers and equal-object timestamps retained.
+Independent verification checks all 1,545 inputs and outputs. Linux Make,
+the corrected audit and runtime replay remain pending. The repository
 [proof record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/USER-COMPILE-PROOF.md)
 retains exact identities and failed setup records.
 Ownership stays at 441 CupidBuild actions and eleven Python actions. The three
