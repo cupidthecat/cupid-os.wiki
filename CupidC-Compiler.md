@@ -15,11 +15,13 @@ the complete 254-test regression selection and fresh normal OS builds. The
 paired artifacts, link inputs and images match the accepted source replay.
 The isolated Windows Make handoff passes four output paths, oracle byte
 comparisons and equal-object timestamp checks. Complete publication retries,
-seed carriage and Linux Make/runtime replay remain required. Windows's fresh
+seed carriage and active recipe adoption remain required. Windows's fresh
 native ABI/artifact/private-boot checks pass; its three external programs also
 pass separate four-CPU boots with their PID-bound runtime predicates and full
 SMP validation. Independent rereads verify both completed records. Split serial
-terminal markers remain an open logging issue;
+terminal markers remain an open logging issue. Linux's complete publication,
+normal OS/ABI acceptance, four-path user Make and three external runtime boots
+also pass. Paired verification matches the users, objects and images;
 the three user links remain separate. The repository
 [source record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/USER-COMPILE-SOURCE.md)
 retains exact evidence and limits.

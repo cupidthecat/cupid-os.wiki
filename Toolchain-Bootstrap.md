@@ -63,7 +63,15 @@ output/process-exit predicate and the complete SMP verifier. The images remain
 unchanged. Earlier private launchers expose split serial terminal markers;
 serial record atomicity remains open. The corrected complete audits pass all
 131 methods on each host, with five identical unchanged files independently
-rechecked. Linux Make/runtime acceptance remains pending. The repository
+rechecked. Linux's four-path Make handoff and all three private external runtime
+boots now also pass. Paired verification matches all user objects and
+executables, unchanged timestamps and staged/base image identities.
+The complete Linux publication retry passes build and verification with the
+original limits; independent verification checks 89 inputs, 77 producer inputs
+and 22 artifacts. Its completed publication supplies the Linux OS and handoff
+ABI checks. Both hosts' OS/artifact/private-boot records independently match.
+Windows full publication, seed installation, active recipe adoption and final
+embedded-manual replay remain required. The repository
 [proof record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/USER-COMPILE-PROOF.md)
 retains exact identities and failed setup records.
 Ownership stays at 441 CupidBuild actions and eleven Python actions. The three
