@@ -13,8 +13,11 @@ now pass independent verification, including 89 inputs, 77 producer inputs and
 before image publication, producing the same 9,578,092-byte raw kernel.
 Independent verification matches all sixteen artifacts and 431 link inputs;
 the measured policy changes only the raw-size row by 340 bytes. Calibrated
-normal Make builds are running. Final images and private kernel/user boots
-remain required before active recipe adoption.
+normal Linux Make and final ABI/artifact/private kernel/user checks pass.
+Independent verification rereads 1,547 inputs, sixteen artifacts, 431 link
+inputs and complete publication. Windows's calibrated build remains running;
+its image/runtime gates and the final paired reread remain required before
+active recipe adoption.
 
 ## Hosted toolchain checkpoint, 2026-09-30
 

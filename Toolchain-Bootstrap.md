@@ -20,9 +20,13 @@ both produce the same 9,578,092-byte raw kernel and reject the preceding
 and 431 link inputs. Only the manual object and two kernel ELFs differ from the
 preceding accepted link cohort. Calibration changes the raw-size row alone by
 340 bytes. Both verified publications are attached to the final roots.
-Calibrated normal Make builds are running with host code-producing tools
-forbidden. Final images and private kernel/user boots remain required before
-adoption. The repository
+The calibrated Linux normal Make build and final ABI/artifact/private
+four-CPU kernel/user checks pass. Independent verification rereads 1,547 inputs,
+sixteen artifacts, 431 link inputs and complete publication. The 200 MiB image
+has SHA-256 `e1ea00d86c9aa3ab083931fc72ef2e6362c2f5445aaf6d379ac6280a93b0e56a`
+and remains unchanged through runtime. Windows's calibrated build is still
+running. Its image/runtime gates and the final paired reread remain required
+before adoption. The repository
 [proof record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/USER-COMPILE-PROOF.md)
 keeps completed controls separate from live builds and publication attempts.
 
