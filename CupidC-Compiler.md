@@ -7,9 +7,10 @@ complete generated audit check. The proposed seeds retain the committed
 77-input `78e71bd6` producer. The three user object recipes call `compile-user`,
 keep their two-record source/header bundles and fixed freestanding profile,
 and retain the existing syscall ABI scheduling edge. Proposed ownership is
-444 CupidBuild and eight Python actions. Fresh OS builds, full Windows
-publication and settled-manual image/runtime acceptance remain required
-before active recipe adoption.
+444 CupidBuild and eight Python actions. Both complete proposed-seed publications
+now pass independent verification, including 89 inputs, 77 producer inputs and
+22 matching artifacts. The final candidate's settled-manual image and runtime
+acceptance remain required before active recipe adoption.
 
 ## Hosted toolchain checkpoint, 2026-09-30
 

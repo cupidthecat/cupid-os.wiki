@@ -9,10 +9,14 @@ hosts pass five focused recipe/ownership methods and the complete audit check.
 Seed verification confirms the same committed 77-input producer snapshot.
 The candidate captures 1,547 inputs; active seeds and recipes remain unchanged.
 
-Fresh normal OS builds are running with host code-producing tools forbidden.
-Windows full publication has passed checked-seed bootstrap and reached
-stage-four contracts. Settled-manual build, paired measurements, final images
-and private boot acceptance remain required before adoption. The repository
+Both complete proposed-seed publications now pass. Windows closes its build
+and native verification with status zero; the author and oracle agree on
+67 stage pairs. An independent paired reread verifies all 1,544 captured inputs
+per host, 89 publication inputs, 77 producer inputs and 22 matching artifacts.
+The preliminary Linux candidate build rejects its obsolete raw-kernel size row
+before image publication. Windows's candidate build remains running.
+Settled-manual replay, paired measurements, final images and private boot
+acceptance remain required before adoption. The repository
 [proof record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/USER-COMPILE-PROOF.md)
 keeps completed controls separate from live builds and publication attempts.
 
