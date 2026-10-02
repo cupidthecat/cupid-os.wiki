@@ -1,5 +1,38 @@
 # Toolchain bootstrap
 
+## Committed producer and new-parent preparation, 2026-10-02
+
+Commit [`06aafd8b`](https://github.com/cupidthecat/cupid-os/commit/06aafd8b) records the committed
+`cfd9f140` producer proofs and the remaining new-parent qualification. All four
+native/profile producer runs from that committed source pass with the installed
+`78e71bd6` parents. They retain all 1,564 captured source files and the 77-input
+default or 78-input long producer closure.
+
+The proposed `cfd9f140` parent pair has four complete staged preparations.
+Independent checks compare 76 default or 77 long final-stage pairs, and separate
+authors create twelve-tool release candidates from those exact bytes. These
+new-parent candidates remain unqualified; results obtained with the installed
+parents cannot establish their behavior.
+
+The private projected Make audit passes seventeen queries and ten contracts.
+Qualification preflights pass fifteen positives per host and 63 Windows or
+65 Linux rejections. The independent acceptance verifier passes ten metadata
+and inventory positives and 112 rejections. Its explicitly named metadata
+fixtures and older report summaries establish readiness only.
+
+The first fresh Linux default qualification fails at profile-behavior setup:
+the 100-control execution projection lacks the `drivers` include root. The
+closed failed run and its final diagnostic remain preserved. Complete behavior
+execution also requires the original kernel, driver and Doom source/header
+tree. Fresh complete roots and qualification runs are still required.
+
+Installed seeds remain `78e71bd6`. Ownership remains 444 CupidBuild actions and
+eight Python actions across 452 transforms, including three Python user links.
+Installation and recipe adoption require the canonical audit and normal Make,
+ABI, users, publication and OS/runtime checks. The
+[release-context guide](https://github.com/cupidthecat/cupid-os/blob/06aafd8b/docs/bootstrap/NEXT-SEED-RELEASE-CONTEXT.md#committed-producer-and-new-parent-consumption)
+separates the accepted evidence from those remaining steps.
+
 ## Explicit release context for new seed parents, 2026-10-02
 
 Commit [`cfd9f140`](https://github.com/cupidthecat/cupid-os/commit/cfd9f140fd295284372beaee48b85c9320f7d144) adds release-aware CupidBuild operations and
