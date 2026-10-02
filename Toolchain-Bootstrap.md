@@ -1,5 +1,51 @@
 # Toolchain bootstrap
 
+## Explicit release context for new seed parents, 2026-10-02
+
+Commit [`cfd9f140`](https://github.com/cupidthecat/cupid-os/commit/cfd9f140fd295284372beaee48b85c9320f7d144) adds release-aware CupidBuild operations and
+the `--seed-release` option. A caller-reviewed paired release lets a new
+producer validate its actual parent manifests without embedding the completed
+manifest hashes into its own source. Original C request layouts and strict
+entry points retain their historical rules. Transactions capture the release
+with bounded reads, reserve the complete input closure and recheck identities
+before publication. Linux rejects FIFO inputs without waiting for a writer.
+
+`python -m tools.bootstrap_stage_release` separates preparation, release
+authoring and full qualification. Preparation retains three stages and an
+explicitly unqualified receipt. Authoring checks both hosts' sources, plans,
+actual parents and twelve prepared tools. Qualification rebuilds every stage,
+matches all prepared objects and tools, then runs complete behavior checks.
+The release remains caller-selected review evidence.
+
+Both default and long-file profiles pass complete staged qualification on
+Windows and Linux. Independent checks cover 228 default or 231 long-profile
+artifacts, 76 or 77 matching final-stage pairs, and 7,300 behavior files per
+profile. The broader 580-method selection on each host executes 1,129 tests
+with 31 platform skips. Ordinary Linux publications and their native Windows
+consumption also pass.
+
+Both normal OS builds pass with host C/ASM tools forbidden. Paired independent
+checks cover 1,564 source inputs per host, 431 production ELF inputs and sixteen
+artifacts. The 68,681-byte manual is embedded in both 9,581,716-byte raw kernels;
+pass-one and final kernels are 9,679,292 and 9,810,364 bytes. Both 200 MiB images
+have SHA-256
+`f7fbd52ee59cb1b92914a55e745d22baface5dc723ab28d5974edffff88f8b91`.
+Complete user ABI checks and paired objects and executables pass. All eight
+private four-CPU max/e1000 boots pass the kernel/disassembly/shell/SMP checks
+and separate cat, hello and ls runs. Canonical audits and four conditional
+checks per host pass. The bootstrap log preserves failed collectors and setup
+attempts beside the separate acceptance records.
+
+Installed seeds remain `78e71bd6`. Production ownership remains 444 CupidBuild
+and eight Python actions, including three user links. Fresh producer proofs
+from this committed source are required before installing new seeds or
+adopting the link recipes. Checked deterministic release drift, serial record
+atomicity and full Doom gameplay, audio, save/load, reboot and performance
+acceptance remain open. `TempleOS/` remains reference material.
+
+[The release workflow](https://github.com/cupidthecat/cupid-os/blob/cfd9f140fd295284372beaee48b85c9320f7d144/docs/bootstrap/NEXT-SEED-RELEASE-CONTEXT.md) gives the preparation and qualification commands.
+[ADR 0411](https://github.com/cupidthecat/cupid-os/blob/cfd9f140fd295284372beaee48b85c9320f7d144/docs/adr/0411-validate-new-seed-parents-through-explicit-releases.md) records the release and transaction checks.
+
 ## Qualified user linking through directory aliases, 2026-10-01
 
 Commit [`c05c287e`](https://github.com/cupidthecat/cupid-os/commit/c05c287ef2baa65750b107ade0fa146ba23d5d63) adds the alias-aware `cupidbuild link-user` command.
