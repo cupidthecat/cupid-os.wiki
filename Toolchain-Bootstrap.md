@@ -1,5 +1,32 @@
 # Toolchain bootstrap
 
+## Windows host staging paths, 2026-10-04
+
+[e44c5eac](https://github.com/cupidthecat/cupid-os/commit/e44c5eac3f614d6875b460142eb309eb09b92021)
+preserves the drive colon in entries such as
+`C:/Cupid assets/freedoom1.wad:/wads/freedoom1.wad`. Both image and standalone
+staging use the corrected parser. Eight positive and negative methods include
+a real Unicode host source, independent FAT payload inspection and rejection
+before image writes. Both complete host-build selections pass 98 methods.
+A fresh absolute-path IWAD replay reproduces the entire accepted relative-path
+staged image.
+
+The corrected 154,880-byte embedded manual passes incremental Cupid-only build
+acceptance. Only its wrapped object changes among 429 objects. The raw kernel
+is 9,587,668 bytes; only that exact policy row changes. All sixteen artifact
+checks, the complete source audit and a private four-CPU `max`/e1000 boot with
+completed `ls` pass. Existing FAT contents are preserved, and the base image
+remains unchanged through the boot. This reuses the earlier complete C/assembly
+build and the older installed seeds.
+
+All four new-parent default/long consumption qualifications pass independent
+verification. Ordinary publication first reaches a frontend deadline, then its
+retry fails at checked-runner fixed-point provenance. Seed installation and
+the native ABI recipe remain pending at 447 CupidBuild and five Python actions.
+The separate Doom probe proves no rendered frame. See
+[the runtime evidence and limits](https://github.com/cupidthecat/cupid-os/blob/e44c5eac3f614d6875b460142eb309eb09b92021/docs/bootstrap/FREEDOOM-RUNTIME.md)
+and [the bootstrap log](https://github.com/cupidthecat/cupid-os/blob/e44c5eac3f614d6875b460142eb309eb09b92021/docs/bootstrap/LOG.md).
+
 ## Toolchain publication seed facts, 2026-10-04
 
 [9e566013](https://github.com/cupidthecat/cupid-os/commit/9e566013aac7772727a93e58029458b151226983)
