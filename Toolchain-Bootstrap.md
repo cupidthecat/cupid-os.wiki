@@ -1,5 +1,30 @@
 # Toolchain bootstrap
 
+## Authorized Linux behavior plans, 2026-10-04
+
+[f6a8b6dd](https://github.com/cupidthecat/cupid-os/commit/f6a8b6dda04b4ed242027ca0bca4752a4abfcbab)
+fixes Linux qualification fixtures that retained the 27-source parent plan
+while the ABI release required 29 sources. Authorization now retains immutable
+candidate-plan bytes. Materialization checks their release-bound digest before
+publication and preserves parent lineage, tool images and release payload.
+Windows execution manifests keep their existing layout.
+
+The actual prepared Linux tools reproduce the failure, pass after changing
+only the fixture plan, then pass the complete checked-runner helper with the
+fix. Both host release test selections and sixteen related behavior tests per
+host pass. Incremental installed-seed acceptance embeds the 153,587-byte manual,
+checks all sixteen exact artifacts, publishes the image and passes the private
+four-CPU `max`/e1000 smoke with completed `ls`. The raw kernel measures 9,586,372
+bytes. This reuses the earlier complete C/assembly build.
+
+Fresh committed captures contain 1,584 files per host and the unchanged
+82-input compiler snapshot. Independent source, plan, parent and artifact
+rereads permit reuse of the unqualified 819cb3d4 preparations: 243 stage files
+and 81 final-stage pairs. Fresh complete qualification is running on both
+hosts with a new caller-owned release record. Consumption, installation and
+the default native ABI Make handoff remain pending. Ownership stays at 447
+CupidBuild actions and five Python actions across 452 transforms.
+
 ## Artifact policy observations, 2026-10-04
 
 [819cb3d4](https://github.com/cupidthecat/cupid-os/commit/819cb3d4b13505da1e141aedc7828a0512d782d8)

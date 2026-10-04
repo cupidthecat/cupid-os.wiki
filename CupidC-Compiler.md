@@ -1,5 +1,20 @@
 # CupidC Compiler
 
+## Authorized Linux behavior plans, 2026-10-04
+
+The release coordinator now carries the candidate Linux build plan into
+behavior fixtures. Previously, the staged 29-source ABI tools were checked
+against their parent's 27-source plan, and the native manifest reader correctly
+rejected the mismatch. Authorization captures immutable plan bytes; a wrong
+release-bound digest fails before fixture publication. Windows manifest layout,
+compiler inputs and tool images remain unchanged.
+
+Actual prepared-tool replays and both host regression selections pass. Fresh
+committed complete qualification is running on both hosts. The unchanged
+82-input preparations remain unqualified until complete behavior and release
+consumption pass. The fix is
+[f6a8b6dd](https://github.com/cupidthecat/cupid-os/commit/f6a8b6dda04b4ed242027ca0bca4752a4abfcbab).
+
 ## Artifact policy observation API, 2026-10-04
 
 Source-head CupidBuild adds `artifact_size_policy_validate_observations` for
