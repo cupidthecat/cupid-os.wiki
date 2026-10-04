@@ -1,5 +1,14 @@
 # CupidC Compiler
 
+## Shared compiler block assertions
+
+The shared bootstrap frontend accepts C11 `_Static_assert` declarations inside
+function compounds, including nested blocks and declarations after `return`.
+It checks local typedefs, enum constants, and target layout at compile time.
+Successful assertions add no runtime code. This source-head capability is
+separate from the checked seed and private JIT/AOT parser.
+[ADR 0412](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0412-cupidc-block-static-assertions.md) records its tests and limits.
+
 ## Verified physical user-link source, 2026-10-01
 
 Commit [`77a114a0`](https://github.com/cupidthecat/cupid-os/commit/77a114a09c90fe2210f214984f18452771838e74) integrates the physical
