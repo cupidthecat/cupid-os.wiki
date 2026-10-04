@@ -21,9 +21,10 @@ The implementation is committed in
 [ADR 0414](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0414-qualify-native-abi-behavior-in-both-stage-matrices.md)
 keeps behavior fixtures separate from compiler producer snapshots. Installed
 seeds and the normal ABI recipe retain their current roles. Ownership remains
-447 CupidBuild actions and five Python actions across 452 transforms. The ABI
-prerequisite accounts for three user compilation dependencies; disk and ISO
-publication account for the other two.
+447 CupidBuild actions and five Python actions across 452 transforms. The five
+Python actions are the shared ABI gate, disk/ISO publication and the two hosted
+contract actions. Three user compilations depend on the one ABI gate; those
+edges are not separate actions.
 
 ## Native ABI command at toolchain head, 2026-10-03
 
