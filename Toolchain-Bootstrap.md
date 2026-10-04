@@ -1,5 +1,33 @@
 # Toolchain bootstrap
 
+## Toolchain publication seed facts, 2026-10-04
+
+[9e566013](https://github.com/cupidthecat/cupid-os/commit/9e566013aac7772727a93e58029458b151226983)
+adds CUPMAN5 author and CUPMAN6 verification requests after shared-reader
+validation of the selected Linux seed. The captured manifest, supported plan
+and six image identities remove historical release pins from the production
+policy path. CUPMAN4 and CUPMAN2 keep their historical checks. Publication
+schemas, inventories and all sixty-nine raw comparisons remain unchanged.
+See [ADR 0417](https://github.com/cupidthecat/cupid-os/blob/9e566013aac7772727a93e58029458b151226983/docs/adr/0417-pass-captured-seed-facts-to-toolchain-publication-policy.md).
+
+The source checkpoint passes 163 test methods per host, with three POSIX skips
+on Windows, and direct policy probes built with the qualified candidate tools.
+Incremental manual acceptance embeds 154,351 bytes, measures a 9,587,136-byte
+raw kernel, passes all sixteen artifact checks and publishes the image with
+host code producers forbidden. The strict private four-CPU max/e1000 smoke
+completes ls and leaves all artifacts and the base image unchanged. This
+acceptance reuses the earlier complete C/assembly build.
+
+Both complete f6a8b6dd producer qualifications and independent source/artifact
+rereads pass: 243 stage files, 81 final-stage pairs and the complete ABI behavior
+gate on each host. The new-parent default Windows preparation also passes.
+The first Windows long-path and both Linux preparations hit the unchanged
+360-second frontend timeout with four preparations and a kernel build active.
+Failures remain retained; reduced-concurrency diagnosis and retries are pending.
+Installed seeds and ownership remain 447 CupidBuild and five Python actions
+across 452 transforms. Release consumption, full hosted publication acceptance,
+installation and the native ABI recipe handoff remain required.
+
 ## Authorized Linux behavior plans, 2026-10-04
 
 [f6a8b6dd](https://github.com/cupidthecat/cupid-os/commit/f6a8b6dda04b4ed242027ca0bca4752a4abfcbab)

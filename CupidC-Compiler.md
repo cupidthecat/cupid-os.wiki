@@ -1,5 +1,27 @@
 # CupidC Compiler
 
+## Toolchain publication policy context, 2026-10-04
+
+The native publication policy accepts CUPMAN5 author and CUPMAN6 verification
+requests containing a captured manifest digest, supported plan and six ordered
+tool identities. The adapters validate the cohort through the shared seed reader
+and retain original observations through final checks. The native policy hashes
+the raw manifest, binds every seed observation and keeps all publication and
+raw-pair rules. Classic CUPMAN4/CUPMAN2 requests retain their historical checks.
+
+[9e566013](https://github.com/cupidthecat/cupid-os/commit/9e566013aac7772727a93e58029458b151226983)
+passes 163 source test methods per host, with three Windows POSIX skips. Checked
+Cupid tools build and run three verification profiles per host. Actual qualified
+candidate tools also build the author/check policy and pass valid, wrong-identity
+and recovery probes; other publication facts in those probes are unit fixtures.
+Kernel, artifact, image and strict private four-CPU boot acceptance pass.
+
+This contract is outside the compiler producer snapshots. All 82 compiler inputs
+remain byte-identical to the qualified f6a8b6dd sources. Complete producer
+qualification now passes on both hosts. New-parent consumption and full hosted
+publication acceptance remain separate from seed installation and the ABI Make
+handoff.
+
 ## Authorized Linux behavior plans, 2026-10-04
 
 The release coordinator now carries the candidate Linux build plan into
