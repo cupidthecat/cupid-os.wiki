@@ -1,5 +1,30 @@
 # CupidC Compiler
 
+## Artifact policy observation API, 2026-10-04
+
+Source-head CupidBuild adds `artifact_size_policy_validate_observations` for
+immutable CUPSIZE3 bytes. Its role-ordered facts contain six Linux sizes, six
+Windows size/digest pairs, six Windows image observations and sixteen artifact
+observations. It checks the complete policy, paths, owners, sizes and failure
+markers. It clears results on failure, bounds diagnostics and retains no input
+pointers or mutable global state. The caller validates the selected release,
+both manifests, actual images and observation lifetime. The original CUPSIZE2
+entry point retains its historical manifest and parent checks.
+
+CupidBuild uses the shared release-aware readers before constructing these
+facts. This supports the 82-input ABI profile and release-supplied parent
+tuples without embedding new parent hashes. Hosted policy-only contracts keep
+their dependency closure. Both host selections and fresh Cupid-built command
+checks pass, including truncation, allocation, input drift and recovery cases.
+
+The change is committed in
+[819cb3d4](https://github.com/cupidthecat/cupid-os/commit/819cb3d4b13505da1e141aedc7828a0512d782d8).
+[ADR 0415](https://github.com/cupidthecat/cupid-os/blob/819cb3d4b13505da1e141aedc7828a0512d782d8/docs/adr/0415-validate-artifact-policy-from-reviewed-seed-observations.md)
+records the boundary. Windows kernel, artifact, image publication and strict
+private four-CPU boot acceptance pass. Installed seeds remain on their prior
+implementation; fresh paired producer/consumption proofs and installation
+remain required.
+
 ## Native ABI bootstrap gates, 2026-10-04
 
 Both complete bootstrap matrices require the native `verify-user-abi --root

@@ -1,5 +1,38 @@
 # Toolchain bootstrap
 
+## Artifact policy observations, 2026-10-04
+
+[819cb3d4](https://github.com/cupidthecat/cupid-os/commit/819cb3d4b13505da1e141aedc7828a0512d782d8)
+separates artifact policy from an older manifest parser that stopped at 78
+inputs. CupidBuild validates the release-bound pair, supported plans and all
+twelve actual ELF32/PE32 images through the shared readers, then submits
+captured sizes and digests through CUPSIZE3. The policy checks all sixteen
+artifact paths, owners and exact sizes. CUPSIZE2 keeps its historical checks.
+New reviewed parent tuples require no added hashes in C source. The caller
+still owns release authority and observation lifetime.
+
+The source selections contain 96 methods per host. Windows executes 95 with
+one POSIX skip; Linux passes all 96 across closed groups and retries. Fresh
+Cupid-built dispatchers accept the 82-input fixtures and reject wrong release,
+plan, target and image claims. Synthetic claims are verifier fixtures.
+
+The fresh Windows kernel build passes with host code-producing tools forbidden.
+The embedded manual adds 1,008 raw-kernel bytes. Only the measured raw row
+changes to 9,586,032; all sixteen artifact checks then pass. Make image
+publication consumes the freshly built kernel/boot outputs through four
+explicit old-target options. A strict private four-CPU max/e1000 boot and
+completed `ls` check pass, with base image and artifacts unchanged afterward.
+See [the interface and acceptance scope](https://github.com/cupidthecat/cupid-os/blob/819cb3d4b13505da1e141aedc7828a0512d782d8/docs/bootstrap/ARTIFACT-OBSERVATIONS.md).
+
+Windows complete qualification passes the earlier frozen 30598dd1 ABI source
+with 60 success, 54 failure and seven help cases. Linux's unchanged-timeout
+retry remains in progress. Those sources do not qualify the changed policy
+bytes. Fresh committed paired producer and consumption proofs are required
+before installation. The explicit private ABI Make preview passes on both
+hosts and preserves all six accepted user outputs through rejection/recovery.
+Installed ownership remains 447 CupidBuild and five Python actions across
+452 transforms; the pending shared ABI handoff would leave 448 and four.
+
 ## Native ABI bootstrap gates, 2026-10-04
 
 Both complete bootstrap matrices require the native `verify-user-abi --root
