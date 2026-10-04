@@ -1,5 +1,75 @@
 # Toolchain bootstrap
 
+## Native ABI command at toolchain head, 2026-10-03
+
+Source-head CupidBuild provides `verify-user-abi --root ROOT`. It observes the
+six syscall ABI sources and their ancestors, validates the captured bytes,
+rechecks those observations, and closes them before emitting JSON. The
+standalone ABI contract uses the same semantic module. Both check version 5,
+103 fields, 412 table bytes, both VFS layouts, scalar and socket constants,
+and all 101 providers.
+
+The memory API borrows bounded UTF-8 spans without trailing NUL bytes. Calls
+share no mutable state; failures clear the report. The command creates no
+files, locks or child processes. POSIX roots accept dot and repeated slash
+components and reject parent components to preserve ancestor checks. Source
+rechecks are sequential, so they do not imply an atomic filesystem snapshot.
+Incomplete string and character literals fail, including an escaped final
+quote. Well-formed escaped literals remain valid.
+
+Fresh command builds use checked CupidC, CupidASM and CupidLD on Windows and
+Linux. Allocation, malformed-input, source-drift, close-failure and concurrent
+call tests cover the shared module and its filesystem coordinator.
+The final selection executes all 41 methods on Linux and 40 on Windows, with
+one POSIX-only Windows skip. The forced normal Windows user build also passes
+and retains the same complete ABI report.
+[ADR 0413](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0413-share-syscall-abi-validation-with-cupidbuild.md) records the ownership boundary.
+
+Checks across three staged CupidBuild executables per host pass all 66 ABI
+commands. Complete reports match the independent oracle; incomplete literals
+and a missing input fail without success output, and every repair succeeds.
+The original inputs and staged executable bytes stay unchanged.
+
+Windows long/alias preparation passes with 82 captured sources, 135 staged
+artifacts and 45 equal final-stage pairs. Its actual staged CupidBuild rejects
+the changed parent through the original provenance check. This preparation
+remains unqualified and contains no complete bootstrap report.
+
+The complete Linux bootstrap passes with 29 C objects, one startup object and
+six tools in each of three stages. All 36 final-stage pairs match, and both
+final generations pass 62 success, 55 failure and seven help cases plus the
+Windows runtime bridge checks. Independent verification rehashes all 81
+compiler inputs and 108 stage artifacts. This uses the installed Linux seed;
+a paired release remains required for promotion.
+
+Removing one extra blank line at the validator's end of file preserves its
+recorded 79,452-byte object with all eight installed and staged compilers.
+The frozen bootstrap reports retain their earlier input hashes. Seed promotion
+still requires fresh qualification from the committed source.
+
+The source audit records both native fault probes as host test fixtures.
+Its active inventory stays at 770 sources and 452 transforms; the unreachable
+inventory contains 43 files. The probes do not count as production migration.
+
+The candidate has 29 C objects and four exact UTF-8 Windows profiles with
+80, 81 or 82 source inputs. Installed seeds and the normal Python ABI gate
+retain their current roles. Ownership remains 447 CupidBuild actions and
+five Python actions across 452 transforms. A paired release and the Make
+recipe handoff remain required.
+
+The normal Windows OS replay passes with host C/ASM tools forbidden and all
+sixteen exact artifact checks satisfied. Its complete embedded manual is
+152,237 bytes; the measured raw kernel is 9,585,024 bytes. Only the three
+changed kernel size-policy rows are updated.
+
+A strict private-image max/e1000 four-CPU boot passes the SMP, FPU, RDRAND,
+62-check crypto and DHCP contract, reaches the desktop and Terminal, and
+completes `ls`. The original 200 MiB image stays unchanged, with SHA-256
+`738742dc1060dff777f36f3cc4dc43e6c092a5ceaa47d1737cb299c460c79e87`.
+The normal image replay preserves existing FAT data. This result covers the
+Windows normal build and boot; paired Linux OS and full Doom runtime acceptance
+remain separate qualifications.
+
 ## Block static assertions at compiler head, 2026-10-03
 
 Shared CupidC accepts C11 `_Static_assert` declarations in function compounds.
