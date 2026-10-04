@@ -1,5 +1,40 @@
 # Toolchain bootstrap
 
+## Reviewed seed behavior authority, 2026-10-04
+
+[ed8eed3b](https://github.com/cupidthecat/cupid-os/commit/ed8eed3bfde5b11d804afab51cbb0531f53f0066)
+adds a bounded coordinator request for reusing an explicitly selected seed
+release. It validates the complete record against independent reviewed pins
+and requires both staged Linux tool sets to match the six reviewed images
+exactly. Wrong tools, plans, membership, selection, format or live release
+bytes fail before fixture materialization. The existing runner carries and
+rechecks the release through real child execution.
+
+The ordinary publication's provenance rejection is reproduced in the unchanged
+SDK helper in 0.397 seconds. Supplying the reviewed release makes the real
+helper pass. The new boundary selection passes 37 methods per host, with two
+declared POSIX skips on Windows. Real unchanged helper probes pass through the
+new API on both hosts and reject a changed staged tool. They preserve the
+actual 81-input source inventory alongside the reviewed 82-input seed
+provenance; these fixtures reuse qualified images rather than proving fresh
+SDK-generated stages.
+
+The updated 155,616-byte manual passes an incremental Cupid-only kernel/image
+build, all sixteen artifact checks, the complete three-root audit and a strict
+private four-CPU max/e1000 boot with completed ls. Only its wrapped object
+changes among 429 objects. The raw kernel measures 9,588,404 bytes; only that
+exact policy row changes. Compiler inputs, installed seeds and FAT contents
+stay unchanged. Failed collectors and independent recovery remain documented
+in the bootstrap log.
+
+The SDK production path still needs explicit release propagation, capture of
+the coordinator and pin-validator dependencies, and observations retained
+through final publication. Its current 92-input inventory and native stage
+comparisons remain unchanged. Public ownership stays 447 CupidBuild and five
+Python actions; ordinary publication, seed installation and the native ABI
+recipe handoff remain pending. See
+[ADR 0418](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0418-reuse-reviewed-seed-tools-for-sdk-behavior.md).
+
 ## Windows host staging paths, 2026-10-04
 
 [e44c5eac](https://github.com/cupidthecat/cupid-os/commit/e44c5eac3f614d6875b460142eb309eb09b92021)
