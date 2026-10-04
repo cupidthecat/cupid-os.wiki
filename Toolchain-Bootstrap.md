@@ -1,5 +1,30 @@
 # Toolchain bootstrap
 
+## Native ABI bootstrap gates, 2026-10-04
+
+Both complete bootstrap matrices require the native `verify-user-abi --root
+ROOT` command in stage three and stage four. Each generation runs eleven
+positive and eleven negative cases. The gate compares the complete independent
+oracle report, tests Unicode paths and escaped literals, rejects semantic and
+input drift, checks invalid arguments, and requires recovery after failures.
+It retains the six declaration identities, executable hashes and case results,
+and checks that each command preserves its input tree.
+
+The Linux matrix requires 73 success, 66 failure and seven help cases. Native
+Windows requires 60 success, 54 failure and seven help cases. Fresh command
+builds pass on both hosts, as do all 262 fixed-point audit mutation cases.
+Supplemental checks on retained final-stage tools pass all 44 ABI calls per
+host. These checks do not replace a fresh complete paired release qualification.
+
+The implementation is committed in
+[30598dd1](https://github.com/cupidthecat/cupid-os/commit/30598dd15bd02183d8e1bf57f1eb9a38af3a1871).
+[ADR 0414](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0414-qualify-native-abi-behavior-in-both-stage-matrices.md)
+keeps behavior fixtures separate from compiler producer snapshots. Installed
+seeds and the normal ABI recipe retain their current roles. Ownership remains
+447 CupidBuild actions and five Python actions across 452 transforms. The ABI
+prerequisite accounts for three user compilation dependencies; disk and ISO
+publication account for the other two.
+
 ## Native ABI command at toolchain head, 2026-10-03
 
 Source-head CupidBuild provides `verify-user-abi --root ROOT`. It observes the
