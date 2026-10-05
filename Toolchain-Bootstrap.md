@@ -1,5 +1,41 @@
 # Toolchain bootstrap
 
+## FAT16 allocation scan, 2026-10-05
+
+[8f885f02](https://github.com/cupidthecat/cupid-os/commit/8f885f02ccc828b232d5a4f95a3e18d82b6fb15d) keeps lowest-free-cluster allocation while reading each examined
+FAT sector once per scan. A controlled 317-cluster HomeFS replacement uses
+9,708 reads instead of 2,284,936 and preserves both FAT copies byte for byte.
+Invalid geometry and scan-read failures stop before marking an entry. Existing
+FAT-copy marking and durable HomeFS publication ordering remain intact.
+
+Thirteen methods run with native and Cupid-built callers on both hosts,
+including twelve invalid geometries and storage failures. All 52 case
+executions pass. Complete FAT compilation through both normal Make paths
+produces identical 65,672-byte objects. The 37-method kernel/storage regression
+also passes on each host.
+
+The complete checked-seed frontier compiles all 156 sources twice, with no
+boundaries. Independent checking validates each i386 object and matches both
+copies to the qualified OS cohort, totaling 4,421,572 bytes. The final canonical
+audit and check pass with unchanged build ownership.
+
+The new embedded manual and FAT source pass independent checks of all 429
+objects, sixteen artifacts and strict private four-CPU max/e1000 boot with
+completed ls. Only FAT, the manual wrapper and generated symbols change. The
+raw kernel is 9,590,484 bytes, and the 200 MiB image preserves the accepted FAT
+data.
+
+The 180-second IWAD observation reaches five game tics and renderer frame count
+one, with OPL audio generation active. No completed draw call is observed.
+The separate full-audio demo1 replay also fails its existing 1,200-second
+completion deadline and retains a later EHCI async-schedule error.
+Gameplay, timedemo, audio quality and save/load acceptance remain open. The
+allocator measurement is not a whole-game performance comparison. Normal
+ownership remains 447 CupidBuild and five Python actions, with installed seeds
+unchanged. See
+[ADR 0425](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0425-scan-fat16-free-clusters-by-sector.md)
+and [the runtime record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/FREEDOOM-RUNTIME.md).
+
 ## Reviewed seed behavior authority, 2026-10-04
 
 [ed8eed3b](https://github.com/cupidthecat/cupid-os/commit/ed8eed3bfde5b11d804afab51cbb0531f53f0066)

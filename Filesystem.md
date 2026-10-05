@@ -1,5 +1,20 @@
 # Filesystem
 
+## FAT16 free-cluster allocation, 2026-10-05
+
+`kernel/fs/fat16.cc` allocates the lowest free data cluster by reading each
+examined FAT sector once and inspecting its little-endian entries in memory.
+Reserved entries and unused tail padding are excluded. Invalid geometry or a
+failed scan read returns allocation failure before marking an entry. The
+existing marking helper updates each FAT copy and reports copy-write failures.
+
+HomeFS still reserves its container, writes and syncs a replacement chain,
+publishes the directory entry, then releases the old chain. Sector scanning
+reduces read calls during this replacement without adding an allocation hint
+or shared cache. Native and Cupid-built tests cover ordinary allocation,
+storage faults and invalid geometry on both hosts. See
+[ADR 0425](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0425-scan-fat16-free-clusters-by-sector.md).
+
 cupid-os implements a Linux-style **Virtual File System (VFS)** that provides a unified file API across multiple filesystem types. The VFS enables a hierarchical directory structure (`/home`, `/dev`, `/tmp`, `/bin`) with three backend drivers: RamFS for in-memory storage, DevFS for device files, and a FAT16 wrapper for persistent disk storage.
 
 ---
