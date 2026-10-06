@@ -1,5 +1,51 @@
 # Toolchain bootstrap
 
+## Complete native ISO source contracts, 2026-10-05
+
+[13f19582](https://github.com/cupidthecat/cupid-os/commit/13f19582e30800066eb92a3e880edf219a42cf5c)
+adds native inventory validation, retained file/directory observation, complete
+input capture, independent image checking and bounded `CUPISO1` transport.
+The source preserves all 512 fixture entries, 127-byte names, eight directory
+levels, empty files/directories and exact membership. A real full Windows
+request now uses 310 UTF-16 command units instead of the rejected 182,582-unit
+launch. Both checked CupidObj producers emit the same independently verified
+1,224,704-byte image.
+
+The shared reader recognizes the complete codec plan and all five current
+Windows profiles through an explicit release record. It keeps the original
+strict entry point and separate parent authority. Native and Cupid-built
+manifest/profile selections execute 162 methods across both hosts without
+skips, with matching reader/caller objects. Transactions now retain 528 inputs,
+enough for a full file fixture, its manifest and fifteen cohort files. All 32
+new capacity executions pass; existing observer tests bring that selection to
+248 executions and ten platform skips.
+
+Both complete 129-method graph suites pass. The combined FAT16/native ISO
+stale-source and negative-gate selection also passes, for 259 independently
+reread graph methods without skips. The canonical audit and its check record
+775 active sources, 53 sources outside supported roots and unchanged ownership
+of 447 CupidBuild and five Python actions across 452 transforms.
+
+The combined 160,376-byte embedded manual passes installed-seed kernel, image
+and strict private four-CPU max/e1000 boot with completed ls and SMP checks.
+Independent verification rereads 1,589 source controls, all 429 objects and
+sixteen artifacts. Only the manual wrapper changes from the accepted FAT16
+control, and the 200 MiB image preserves existing FAT data. Raw, final and
+pass-one kernels measure 9,594,508, 9,822,652 and 9,691,580 bytes.
+
+Windows rebuilt working-source qualification passes seven help, sixty success
+and fifty-four failure groups in both final stages. Independent rereading
+checks 138 stage artifacts and 100 matching behavior product pairs. Linux
+retry four completes stages two and three, then times out on the stage-four
+frontend under the unchanged 360-second bound. All 92 retained Linux artifacts
+match preparation; no Linux behavior acceptance follows that failure.
+
+Seed installation, committed-source qualification and guarded ISO publication
+remain open. Python still coordinates the normal complete ISO publication.
+New sources use `.cc`, and TempleOS remains read-only reference material outside
+the audit. See [the handoff](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/NATIVE-ISO-HANDOFF.md)
+and [ADR 0427](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0427-retain-complete-iso-transaction-inputs.md).
+
 ## FAT16 allocation scan, 2026-10-05
 
 [8f885f02](https://github.com/cupidthecat/cupid-os/commit/8f885f02ccc828b232d5a4f95a3e18d82b6fb15d) keeps lowest-free-cluster allocation while reading each examined
