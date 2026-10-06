@@ -1,5 +1,41 @@
 # Toolchain bootstrap
 
+## Complete guarded ISO command, 2026-10-06
+
+Commit [344a9eee](https://github.com/cupidthecat/cupid-os/commit/344a9eeec2bbdf2fdc28e4d425139ff77f08a792)
+adds the source CupidBuild command `publish-iso-fixture`. It freezes complete
+fixture inputs, both six-tool seed cohorts and the selected release, launches
+the host's frozen CupidObj and independently checks every candidate image byte
+before publication. Retained observations stay bound through the final rename
+checks. Equal output keeps its timestamp; ordinary rejection restores verified
+prior bytes or absence.
+
+Native and Cupid-built API and command checks pass on Windows and Linux. The
+composed matrix has 343 executions and three platform skips. Four complete
+512-entry requests produce the same 66,342,912-byte image from 67,176,834 input
+bytes, SHA-256
+`44f47e3463e4a7f046b7d52034b7fcf411b799b9d1ecbf71a316bf7f8378ebe1`.
+Seven checked object pairs match. The publisher is 22,200 bytes, SHA-256
+`94695810e4e385bfb78724a34307455cc215cbd93e202595560846d61e44761c`.
+The production author deadline remains sixty seconds.
+
+Native Make and both producer plans carry the codec and all four ISO modules.
+The Linux plan has 34 C sources; five new Windows profiles bind source counts
+85, 90, 91, 91 and 92 to both plan digests. Historical supported plans remain.
+Both complete preprocessing suites and seven-tool source-link/runtime parity
+checks pass. The graph has 780 active inputs and 452 transforms, with 447
+CupidBuild and five Python actions.
+
+The 162,971-byte manual passes installed-seed OS/image checks and strict private
+four-CPU max/e1000 boot with completed `ls` and SMP verification. Independent
+rereading checks all 429 objects and sixteen artifacts. Its 200 MiB image has
+SHA-256 `f30afc3b7e591146e1457d5aa65e7447454df5f1a5eeee98915080b258d150e5`.
+Complete new source-cohort bootstrap qualification, seed installation, normal
+ISO regeneration and feature 17 remain open. The installed normal ISO recipe
+retains its accepted cohort and Python coordinator. See
+[ADR 0430](https://github.com/cupidthecat/cupid-os/blob/344a9eeec2bbdf2fdc28e4d425139ff77f08a792/docs/adr/0430-publish-complete-iso-images-through-retained-transactions.md).
+
+
 ## Complete private ISO bundle capacity, 2026-10-05
 
 Commit [564ec4f2](https://github.com/cupidthecat/cupid-os/commit/564ec4f27d4f0d223afadc9d1d426ab68bf4cf54)
