@@ -1,5 +1,47 @@
 # Toolchain bootstrap
 
+## Qualified native ISO and ABI handoff, 2026-10-06
+
+Commit [51f3c9ee](https://github.com/cupidthecat/cupid-os/commit/51f3c9eefd1403559b3f28c5b2cc66a31abc1427)
+installs the qualified paired tool cohort from committed producer `344a9eee`.
+The complete 92-input source snapshot is
+`829f923bdfefcfab5d1d9b2caacb466853a1c21ca1537a6517ddf83e1a6f7d4d`.
+Linux retains 34 C sources and one startup object; Windows retains 39 C sources
+and five startup objects. Both six-tool cohorts and their reviewed release
+keep the exact independently checked identities.
+
+Normal ISO fixture publication now runs CupidBuild's retained
+`publish-iso-fixture` transaction. Every fixture member and all fifteen paired
+seed/release files are content inputs. Normal user Make directly invokes the
+read-only native `verify-user-abi` command with the absolute repository root,
+six declarations and selected complete seed trust unit. Ten actual ISO Make
+commands and ten user Make commands pass across both hosts, including equal
+timestamp reuse, same-size drift rejection and recovery.
+
+The hosted SDK carries explicit reviewed behavior authority through capture,
+bootstrap, cache reuse and final publication. It captures 101 inputs and retains
+all 74 native stage comparisons. Both actual default and long-profile
+publications pass on both hosts, with original stage deadlines and full behavior
+fixtures. Independent checking rereads their raw stage pairs, 22 ELF products
+and native-authored manifests. Both hosts also verify the actual installed fifteen-file seed pair and
+read-only native ABI command against the complete independent report.
+
+Fresh paired OS/user acceptance checks all 429 objects, sixteen artifacts and
+six user products. Four strict private four-CPU max/e1000 sessions pass completed
+ls/SMP and feature 17 ISO tests. The 164,380-byte manual appears once in all
+three kernel outputs. Both hosts produce the same preserved 200 MiB image,
+SHA-256 `eb9c8531022cd5fdb3dd5450aabd7c5bb86968205f05ecca53049339133ccde9`.
+The complete frontier input lock records 474 files; all 156 production objects
+retain their identities and 4,421,572-byte total.
+
+The normal graph has 449 CupidBuild and three Python actions across 452
+transforms. Python still owns disk-image publication, hosted SDK publication
+and hosted SDK verification. Optional staging and developer harnesses remain
+separate work. `TempleOS/` remains read-only reference material and is excluded.
+See [ADR 0431](https://github.com/cupidthecat/cupid-os/blob/51f3c9eefd1403559b3f28c5b2cc66a31abc1427/docs/adr/0431-carry-reviewed-releases-through-sdk-publication.md)
+and [ADR 0432](https://github.com/cupidthecat/cupid-os/blob/51f3c9eefd1403559b3f28c5b2cc66a31abc1427/docs/adr/0432-hand-off-qualified-iso-and-abi-recipes.md).
+
+
 ## Complete guarded ISO command, 2026-10-06
 
 Commit [344a9eee](https://github.com/cupidthecat/cupid-os/commit/344a9eeec2bbdf2fdc28e4d425139ff77f08a792)

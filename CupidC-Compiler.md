@@ -1,5 +1,21 @@
 # CupidC Compiler
 
+## Qualified normal tools and SDK
+
+The paired `344a9eee` producer is qualified and its reviewed cohort is installed
+by [51f3c9ee](https://github.com/cupidthecat/cupid-os/commit/51f3c9eefd1403559b3f28c5b2cc66a31abc1427).
+Normal user Make uses native ABI verification directly. The complete version-5
+i386 service table has 103 fields, 412 bytes and 101 providers. User objects,
+executables and independent ABI reports match on Windows and Linux.
+
+The hosted SDK captures 101 inputs and all 74 native stage comparisons. Explicit
+reviewed behavior authority remains checked through bootstrap, cache reuse and
+the final publication boundary. Both default and long-profile publications pass
+on both hosts without changing stage deadlines or fixture requirements. See
+[the release context](https://github.com/cupidthecat/cupid-os/blob/51f3c9eefd1403559b3f28c5b2cc66a31abc1427/docs/bootstrap/NEXT-SEED-RELEASE-CONTEXT.md)
+and [ELF programs](ELF-Programs).
+
+
 ## Toolchain publication policy context, 2026-10-04
 
 The native publication policy accepts CUPMAN5 author and CUPMAN6 verification

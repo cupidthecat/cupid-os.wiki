@@ -12,12 +12,12 @@ When you type a command the shell doesn't recognize as a built-in, it searches t
 |:---:|------|------|---------|
 | 1 | `/bin/<cmd>` | ELF/CUPD binary | ramfs (memory) |
 | 2 | `/bin/<cmd>.cc` | CupidC source | ramfs (memory) |
-| 3 | `/home/bin/<cmd>` | ELF/CUPD binary | FAT16 (disk) |
-| 4 | `/home/bin/<cmd>.cc` | CupidC source | FAT16 (disk) |
+| 3 | `/home/bin/<cmd>` | ELF/CUPD binary | HomeFS (persistent) |
+| 4 | `/home/bin/<cmd>.cc` | CupidC source | HomeFS (persistent) |
 
 CupidC `.cc` files are JIT-compiled and run instantly. ELF binaries are loaded and executed as kernel threads.
 
-Programs in `/bin/` (ramfs) are baked into the OS image at build time. Programs in `/home/bin/` (FAT16 disk) can be created, edited, and deployed at runtime - no reboot needed.
+Programs in `/bin/` (ramfs) are baked into the OS image at build time. Programs in `/home/bin/` (HomeFS) can be created, edited, and deployed at runtime - no reboot needed.
 
 ---
 
@@ -38,7 +38,7 @@ void main() {
 
 **Option A: Build-time (ramfs)**
 
-Place the file in the `bin/` directory in the source tree. The Makefile auto-discovers all `bin/*.cc` files, embeds them into the kernel image via `objcopy`, and generates the installation code automatically. When the OS boots, your program appears at `/bin/hello.cc`. Type `hello` in the shell and it runs.
+Place the file in the `bin/` directory in the source tree. The Makefile auto-discovers all `bin/*.cc` files, packs their source into the kernel through checked CupidObj and CupidBuild, and generates the installation code automatically. When the OS boots, your program appears at `/bin/hello.cc`. Type `hello` in the shell and it runs.
 
 To add a new build-time program:
 1. Create `bin/<name>.cc`
@@ -949,7 +949,7 @@ See also: [Ed Editor](Ed-Editor)
 - **Test with `cupidc`.** Run `cupidc /bin/yourprog.cc` to JIT-compile and test before deploying.
 - **Use `println` for errors.** There's no stderr - just print error messages and `return`.
 - **Structs are supported.** Define structs for structured data (max 32 structs, 16 fields each).
-- **Programs in `/home/bin/` persist across reboots** since they're on the FAT16 disk. Programs in `/bin/` are in ramfs and rebuilt from source each boot.
+- **Programs in `/home/bin/` persist across reboots** through the HomeFS container stored on FAT16. Programs in `/bin/` are in ramfs and rebuilt from source each boot.
 
 ---
 

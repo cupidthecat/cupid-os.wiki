@@ -1,6 +1,6 @@
 # Getting Started
 
-This guide walks you through building cupid-os from source and running it in QEMU.
+This guide walks you through building Cupid OS from source and running it in QEMU.
 
 ---
 
@@ -50,7 +50,7 @@ make
 This produces:
 - `boot/boot.bin` - 2,560-byte bootloader with its second stage
 - `kernel/kernel.bin` - Flat binary kernel
-- `cupidos.img` - Bootable IDE HDD image (default 200MB) with embedded FAT16 partition
+- `cupidos.img` - Bootable IDE HDD image (default 200 MiB) with embedded FAT16 partition
 
 ### Choose HDD Size
 
@@ -92,32 +92,29 @@ All serial output (debug logs, kernel messages) saved to `debug.log`.
 
 ---
 
-## HDD Image Notes
+## HDD image and persistent files
 
-`make` now creates a single HDD image (`cupidos.img`) that already contains:
-- MBR boot sector + Stage 2 + kernel area
-- FAT16 partition mounted as `/home`
+`cupidos.img` contains the bootloader, kernel prefix and a FAT16 partition.
+The default FAT start is LBA 20480, byte offset `10485760`. Cupid OS mounts
+raw FAT at `/disk`. Persistent `/home` files use HomeFS, whose `HOMEFS.SYS`
+container is stored on FAT16.
 
-By default, FAT starts at LBA 4096 (offset `2097152` bytes).
+## Stage host files
 
-You no longer need a separate `test-disk.img`.
-
----
-
-## Copy Host Files Into `/home`
-
-Use `mtools` against the FAT partition inside `cupidos.img`:
+Use the image publisher after building the image:
 
 ```bash
-# Host file -> OS /home/cupid.bmp
-mcopy -o -i cupidos.img@@2097152 cupid.bmp ::/cupid.bmp
-
-# Verify (FAT root == OS /home)
-mdir -i cupidos.img@@2097152 ::/
+python3 tools/hostbuild.py stage --image cupidos.img --fat-start-lba 20480 cupid.bmp:/cupid.bmp
 ```
 
-If `FAT_START_LBA` changes, recompute offset:
-`offset_bytes = FAT_START_LBA * 512`.
+On Windows, use the configured Python executable. The staged file is available
+as `/disk/cupid.bmp`. A fresh first boot imports staged files into HomeFS;
+an existing image can copy a new file with `cp /disk/cupid.bmp /home/cupid.bmp`
+in the guest. Staging requires no external `mcopy` utility.
+
+`make sync-user` builds and stages the three validated ELF examples. See
+[ELF programs](ELF-Programs) for their entry contract and guest commands.
+If `FAT_START_LBA` changes, the byte offset is `FAT_START_LBA * 512`.
 
 ---
 
