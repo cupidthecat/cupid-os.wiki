@@ -1,5 +1,26 @@
 # Toolchain bootstrap
 
+## FAT16 reserved cluster acceptance, 2026-10-06
+
+Commit [a2e97f97](https://github.com/cupidthecat/cupid-os/commit/a2e97f9746d722c72581b569f82950db01979fe8) caps allocation before reserved FAT16 cluster
+`0xfff0`, while retaining `0xffef` as the last usable cluster. All fifteen
+allocator methods pass through native and Cupid-built callers on both hosts.
+The full 156-source frontier compiles every source twice within its original
+deadline, and all nineteen post-build assertions pass with measured locks.
+
+Both normal Make derivatives pass with conventional producers forbidden.
+Independent comparison verifies all 429 production objects, sixteen artifacts,
+six unchanged user products and the complete ABI. Every frontier object
+matches both production cohorts. Only FAT, the embedded manual wrapper and
+generated symbols change. Both hosts produce the same 9,599,128-byte raw kernel
+and preserved 200 MiB image, SHA-256
+`cf5f4ded28e6c14fa3a6e896ff96c39eed00f7ad96ba48c13232fb3938248e3f`.
+The 164,948-byte manual appears once in all three kernel outputs. All four
+strict private four-CPU max/e1000 sessions pass completed ls/SMP and feature 17
+ISO checks. The normal graph retains 449 CupidBuild actions and three Python
+actions; the qualified fifteen-file seed cohort stays unchanged.
+See [the complete FAT16 record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/FAT16-RESERVED-CLUSTERS.md).
+
 ## Qualified native ISO and ABI handoff, 2026-10-06
 
 Commit [51f3c9ee](https://github.com/cupidthecat/cupid-os/commit/51f3c9eefd1403559b3f28c5b2cc66a31abc1427)

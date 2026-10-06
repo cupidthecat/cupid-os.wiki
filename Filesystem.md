@@ -1,5 +1,24 @@
 # Filesystem
 
+## FAT16 reserved cluster boundary, 2026-10-06
+
+The allocator's exclusive limit is the smaller of the represented data extent
+and `0xfff0`. Cluster `0xffef` remains usable; reserved numbers cannot satisfy
+an exhausted volume. Lowest-free selection, one read per scanned FAT sector
+and updating every FAT copy remain the allocation contract.
+
+The maximum-volume regression occupies every usable entry and leaves reserved
+entries free. The allocator reports exhaustion after 256 reads and no writes;
+allocating the final usable cluster takes 258 reads and two writes. All fifteen
+methods pass through native and Cupid-built callers on Windows and Linux.
+The controlled HomeFS replacement retains its exact FAT bytes and makes
+9,708 reads and 634 writes.
+
+[Commit a2e97f97](https://github.com/cupidthecat/cupid-os/commit/a2e97f9746d722c72581b569f82950db01979fe8) includes the source change, tests and embedded
+manual. Both normal build derivatives produce identical complete 200 MiB
+images and pass four strict four-CPU ls/SMP and feature 17 ISO sessions.
+See [the evidence and retained failures](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/FAT16-RESERVED-CLUSTERS.md).
+
 ## FAT16 free-cluster allocation, 2026-10-05
 
 `kernel/fs/fat16.cc` allocates the lowest free data cluster by reading each
