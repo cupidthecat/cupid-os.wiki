@@ -1,5 +1,33 @@
 # Toolchain bootstrap
 
+## Retained observers at publication boundaries, 2026-10-05
+
+Commit [2d47b100](https://github.com/cupidthecat/cupid-os/commit/2d47b10033cdcfd5b12a5fdf9158d8600af68fab)
+binds one retained observer to a transaction with the same root identity before
+any publication attempt. Every publication boundary rechecks captured payloads,
+metadata, ancestors and exact memberships, including after candidate installation.
+Binding after changed publication or equal-output reuse fails. Source observation
+drift can still restore verified old output through the existing recovery checks.
+
+Ten binding methods pass with native and Cupid-built callers on Windows and Linux.
+Eight injected rename-boundary faults preserve prior bytes and timestamp or
+absence, clean state and permit recovery. The complete observer and 528-input
+regressions pass: 292 executions and ten platform skips. Fresh preprocessing and
+conditional-inventory checks add 82 passing executions without skips. The graph
+still records 775 active sources, 452 transforms and 447 CupidBuild/five Python
+actions.
+
+The 161,127-byte manual passes installed-seed kernel/image checks and a strict
+private four-CPU max/e1000 boot with completed ls and SMP verification. Independent
+rereading checks all 429 objects and sixteen artifacts; only its wrapper changes,
+and FAT data stays intact. The raw kernel measures 9,595,256 bytes. The 200 MiB
+image has SHA-256
+`4250559828b4a1553b1d32bcbe042c91ed20662a3a5287f7d571273d45a192f4`.
+Complete guarded ISO publication, committed-source seed qualification and normal
+recipe handoff remain open. See
+[ADR 0428](https://github.com/cupidthecat/cupid-os/blob/2d47b10033cdcfd5b12a5fdf9158d8600af68fab/docs/adr/0428-bind-retained-observers-to-publication-boundaries.md).
+
+
 ## Complete native ISO source contracts, 2026-10-05
 
 [13f19582](https://github.com/cupidthecat/cupid-os/commit/13f19582e30800066eb92a3e880edf219a42cf5c)
