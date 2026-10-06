@@ -1,5 +1,34 @@
 # Toolchain bootstrap
 
+## Complete private ISO bundle capacity, 2026-10-05
+
+Commit [564ec4f2](https://github.com/cupidthecat/cupid-os/commit/564ec4f27d4f0d223afadc9d1d426ab68bf4cf54)
+lets a private checked input retain its explicit capacity through capture,
+revalidation and tool launches. The complete ISO request can use 68,165,648 bytes,
+matching CupidObj's existing payload allowance plus bounded metadata. Existing
+candidate and public-image bounds remain 64 MiB.
+
+A valid 512-entry, eight-level bundle measures 67,176,834 bytes while its image
+is 66,342,912 bytes. Native and Cupid-built producers on both hosts emit the
+same retained image; the independent Python oracle and native checker agree.
+All nine new methods pass through both host adapters and toolchains. Complete
+observer and 528-input regressions and eight injected rename-boundary faults
+also pass. Independent evidence verifies 328 executions and ten platform skips,
+with matching 40,128-byte caller objects. Conditional-inventory and unknown-token
+checks add four passing executions. The graph still records 775 active sources,
+452 transforms and 447 CupidBuild/five Python actions.
+
+The 161,772-byte manual passes installed-seed kernel/image checks and strict
+private four-CPU max/e1000 boot with completed ls and SMP verification. Independent
+rereading checks all 429 objects and sixteen artifacts; only its wrapper changes,
+and FAT data stays intact. The raw kernel measures 9,595,904 bytes. The 200 MiB
+image has SHA-256
+`89b1fe8694fd8fa99a53b5b29fea6977743237baed895a1de22285980552e25a`.
+Complete guarded ISO publication, committed-source seed qualification and normal
+recipe handoff remain open. See
+[ADR 0429](https://github.com/cupidthecat/cupid-os/blob/564ec4f27d4f0d223afadc9d1d426ab68bf4cf54/docs/adr/0429-retain-explicit-private-input-capacity.md).
+
+
 ## Retained observers at publication boundaries, 2026-10-05
 
 Commit [2d47b100](https://github.com/cupidthecat/cupid-os/commit/2d47b10033cdcfd5b12a5fdf9158d8600af68fab)
