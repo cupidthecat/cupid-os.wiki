@@ -79,8 +79,23 @@ Evidence is `result-integration-candidate2-paired-independent.json`.
 Both retained-copy API callers also build through the complete new stage-four
 cohort on each host. Independent checks verify all sixteen compile, strict
 disassembly and link phases, including the exact fixed-point host API objects.
-Evidence is `result-fullcohort-api-build1-paired-independent.json`. Fresh complete
-object callers and complete retained-copy runtime remain under verification.
+Evidence is `result-fullcohort-api-build1-paired-independent.json`.
+
+Both retained-copy APIs now pass complete runtime with that cohort: 57
+previous-output cases and 31 frozen-input cases, with 68 complete exported copies
+and twelve expected capacity or ordinary-input rejection exits. Both Linux
+complete 200 MiB controls pass under a 32 MiB address-space limit. Every original
+600-second process bound and semantic predicate remains. Evidence is
+`result-fullcohort-api2-previous-runtime-paired-independent.json` and
+`result-fullcohort-api1-frozen-runtime-paired-independent.json`.
+
+Windows blocks the attempted live-output write; Linux permits it and rejects
+the changed observation. Both preserve the complete previous copy. The first
+new checker incorrectly requires universal cross-host output equality after
+all original per-host checks pass. Its failed source and result remain retained.
+The corrected checker preserves every per-host predicate and checks both exact
+outcomes. Runtime cases, programs, source and bounds remain unchanged. Fresh
+complete object callers remain under verification.
 The derivative caller passes all 62 original modes on Windows. Linux passes
 61, then times out on `self-host-link-tools` at the original 1,800-second limit.
 No diagnostic or final tool executable is produced; the earlier linked adapter
