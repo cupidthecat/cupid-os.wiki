@@ -1,5 +1,40 @@
 # Toolchain bootstrap
 
+## Complete result-transfer cohort and source integration, 2026-10-07
+
+Both complete new-cohort Cupid callers pass all 62 original ordinary and
+self-host modes per host. Independent rereading checks all 138 build/mode phases,
+complete sources, linked components, commands and original limits. All eight
+linked products match the accepted native products and each other. The final
+seven-tool links take 1,748.247 seconds on Windows and 1,751.607 on Linux, within
+the original 1,800-second limit. Both actual i386 adapters and complete hosted
+runtimes also pass four executions with their original ten- and sixty-second
+bounds and exact expected bytes. Evidence is
+`result-fullcohort-controls2-paired-independent.json` and
+`result-cupid-linked-runtime-fullcohort2-paired-independent.json`.
+
+The original Linux derivative timeout remains failed. The first independent
+checker also retains its incorrect copied-host-object assumption. Its replacement
+checks the unchanged actual link inventory and retained stage input; no source,
+runtime predicate or deadline changes.
+
+The reviewed bounded input, previous-output and further result-transfer source
+is now integrated privately through thirteen exact implementation, test and
+ownership paths. Its 99 producer inputs match the checked preparations. Current
+public controls, installed seeds and policy remain preserved. The revised
+175,777-byte manual remains pending image and runtime acceptance. New producer
+qualification, replacement seed adoption, normal OS/runtime acceptance and
+native disk recipe ownership remain open.
+
+The earlier qualified scalar-seed carriage and public-bootstrap context step is
+committed and pushed as
+[`261a4221`](https://github.com/cupidthecat/cupid-os/commit/261a4221430d41b42bbc8774d849a2489983fb76)
+on `bootstrap/cupid-self-hosting`. Its 33 files carry the qualified `2d04ff25`
+tools, reviewed locks, public entry-point fixes and accepted 174,193-byte manual.
+All 99 producer inputs stay unchanged. Fresh complete context, stage-release and
+manifest modules add 140 passing executions and four declared platform skips.
+The separate new API/emitter integration is not included in that commit.
+
 ## Private qualified scalar emitter, 2026-10-07
 
 The committed `2d04ff25` producer passes complete Linux and native Windows
@@ -95,7 +130,7 @@ new checker incorrectly requires universal cross-host output equality after
 all original per-host checks pass. Its failed source and result remain retained.
 The corrected checker preserves every per-host predicate and checks both exact
 outcomes. Runtime cases, programs, source and bounds remain unchanged. Fresh
-complete object callers remain under verification.
+complete object callers and their actual linked runtimes now pass independently.
 The derivative caller passes all 62 original modes on Windows. Linux passes
 61, then times out on `self-host-link-tools` at the original 1,800-second limit.
 No diagnostic or final tool executable is produced; the earlier linked adapter
