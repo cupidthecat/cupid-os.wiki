@@ -1,5 +1,64 @@
 # Toolchain bootstrap
 
+## Published retained-copy source step, 2026-10-07
+
+The 24-file source step is committed and pushed as
+[`3072bc4f`](https://github.com/cupidthecat/cupid-os/commit/3072bc4fb85cf1e32b685dbf7c9c53d8d48fe56d)
+on `bootstrap/cupid-self-hosting`. All 99 committed producer blobs match the
+reviewed preparations. The accepted embedded manual and installed seeds keep
+their exact bytes; the final log addition records completed controls.
+
+All six complete public modules select 139 methods per host. Their 272 passing
+executions retain six declared skips. Both full 156-source kernel cohorts
+compile twice within 2,340 seconds, with every installed-seed object lock
+preserved. Independent checks reread 112 native API invocations and 84 complete
+exported copies. Both Linux large-copy controls retain the 32 MiB memory limit.
+All twenty strict build contracts and 26 ownership methods also pass, including
+the negative cases. Both review axes report zero findings.
+
+The older complete preparations retain their actual `76914250` parents and
+remain unqualified. The current committed verifier correctly rejects that
+older parent selection. Fresh preparations now use the published source and
+the currently qualified `2d04ff25` parents. Qualification, seed adoption and
+subsequent OS/runtime acceptance through the new tools remain required.
+
+## Cold source/manual builds and native extent limits, 2026-10-07
+
+Both fresh normal OS builds start with 1,704 source inputs and zero copied
+objects, with twelve conventional code producers blocked. Independent paired
+checks cover all 429 objects, sixteen artifacts, six user products, the complete
+ABI and the preserved FAT suffix. All four original strict four-CPU ls/SMP and
+feature 17 boots pass within 150 seconds. The complete 175,777-byte manual occurs
+once in each kernel output. Every other object, including generated symbol data,
+matches the accepted installed-seed baseline.
+
+Both complete 200 MiB images have SHA-256
+`b018117c0cb21a677ce55a341dd1cdde5092a51ec73537988e1e0c9465015db8`.
+The measured kernel sizes are 9,293,908 raw bytes, 9,523,644 final ELF bytes and
+9,392,572 pass-one ELF bytes. Only those three policy rows change. The 478-input
+kernel fingerprint matches all four accepted complete frontier captures; every
+kernel source and object lock remains unchanged. Evidence is
+`result-source-os1-paired-independent.json` and
+`result-source-kernel-snapshot1-independent.json`.
+
+The canonical LF frozen-input fixture compiles through both complete prepared
+Cupid compiler cohorts. Its whole object and linked executable match the
+previously accepted CRLF caller exactly. This binds the staged source bytes to
+the retained complete runtime evidence; it does not claim another execution.
+Both complete native retained-API modules also pass all 31 selected methods per
+host, preserving the two declared Windows memory-control skips.
+
+The existing geometry chooser accepts the measured 2,048, 2,050 and 4,096 MiB
+cases, which exceed the native bounded transaction's 2,147,483,647-byte limit.
+These are geometry checks without allocated images. Native publication still
+needs owned I/O with 64-bit offsets and snapshots, complete identity checks,
+flush and rollback. The old bounded APIs and their useful negatives remain.
+
+The installed `2d04ff25` seeds supply the source/manual consumer gate.
+Committed qualification, adoption and OS acceptance through the further
+result-transfer compiler remain separate. Native disk/SDK recipe ownership,
+the original EHCI failure and full Doom gameplay/timedemo acceptance stay open.
+
 ## Complete result-transfer cohort and source integration, 2026-10-07
 
 Both complete new-cohort Cupid callers pass all 62 original ordinary and
@@ -19,12 +78,13 @@ checks the unchanged actual link inventory and retained stage input; no source,
 runtime predicate or deadline changes.
 
 The reviewed bounded input, previous-output and further result-transfer source
-is now integrated privately through thirteen exact implementation, test and
-ownership paths. Its 99 producer inputs match the checked preparations. Current
-public controls, installed seeds and policy remain preserved. The revised
-175,777-byte manual remains pending image and runtime acceptance. New producer
-qualification, replacement seed adoption, normal OS/runtime acceptance and
-native disk recipe ownership remain open.
+entered integration through thirteen implementation, test and ownership
+paths. Its 99 producer inputs match the checked preparations. Installed seeds
+retain their separate qualification. The revised 175,777-byte manual passes
+paired cold OS builds and all four strict boots through those installed tools.
+Only the measured kernel fingerprint and three kernel-size policy rows change.
+New producer qualification, replacement adoption, OS acceptance through the new
+tools and native disk recipe ownership remain open.
 
 The earlier qualified scalar-seed carriage and public-bootstrap context step is
 committed and pushed as
