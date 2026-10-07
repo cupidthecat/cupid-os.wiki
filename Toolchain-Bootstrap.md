@@ -63,11 +63,27 @@ Actual i386 adapter execution and the complete hosted runtime contract pass on
 both hosts under their original bounds. Initial failed inventory controls remain
 retained.
 
-Fresh complete Cupid-built callers and three-stage preparations are under
-verification from the sealed corrected source. Full source qualification,
-normal OS/runtime acceptance and production adoption remain required. The normal
-graph retains its three Python actions; full disk publication and self-hosting
-remain open.
+Both complete three-stage preparations now pass. Independent checks reread
+198 producer source copies, 291 staged artifacts and 97 fixed-point pairs.
+Every stage-three/four product agrees within its host profile. The preparations
+retain their actual parents and remain uncommitted and unqualified. Evidence is
+`result-full-preparations1-paired-independent.json`.
+
+A separate 1,704-input integration candidate preserves current public bootstrap
+controls, installed seeds, Python expectations, policy and embedded manual.
+Its 99 producer inputs exactly match the preparations. Both hosts pass all
+twenty strict audit contracts, twenty-six ownership methods and forty-six native
+capability methods in total. Both review axes report zero new findings.
+Evidence is `result-integration-candidate2-paired-independent.json`.
+
+Both retained-copy API callers also build through the complete new stage-four
+cohort on each host. Independent checks verify all sixteen compile, strict
+disassembly and link phases, including the exact fixed-point host API objects.
+Evidence is `result-fullcohort-api-build1-paired-independent.json`. Fresh complete
+object callers and complete retained-copy runtime remain under verification.
+Full source qualification, normal OS/runtime acceptance and production adoption
+remain required. The normal graph retains its three Python actions; full disk
+publication and self-hosting remain open.
 
 ## FAT16 reserved cluster acceptance, 2026-10-06
 
