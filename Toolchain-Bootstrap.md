@@ -81,6 +81,13 @@ cohort on each host. Independent checks verify all sixteen compile, strict
 disassembly and link phases, including the exact fixed-point host API objects.
 Evidence is `result-fullcohort-api-build1-paired-independent.json`. Fresh complete
 object callers and complete retained-copy runtime remain under verification.
+The derivative caller passes all 62 original modes on Windows. Linux passes
+61, then times out on `self-host-link-tools` at the original 1,800-second limit.
+No diagnostic or final tool executable is produced; the earlier linked adapter
+remains retained. Independent checks record 123 passes and one failed mode in
+`result-complete-controls6-measured-independent.json`. This result is not paired
+acceptance. Separate complete-cohort callers retain every original mode and bound.
+
 Full source qualification, normal OS/runtime acceptance and production adoption
 remain required. The normal graph retains its three Python actions; full disk
 publication and self-hosting remain open.
