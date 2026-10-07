@@ -6,7 +6,7 @@ The committed `2d04ff25` producer passes complete Linux and native Windows
 qualification with conventional host producers forbidden. Its source snapshot
 contains 99 inputs. Independent paired checks reread all 291 staged products
 and 7,761 published files. The exact fifteen-file seed and release cohort is
-carried privately while the remaining consumer gates run.
+carried privately while Windows external-user acceptance remains open.
 
 Public bootstrap commands accept an explicit reviewed behavior release. Both
 staged tool sets must match that cohort exactly; an earlier release cannot
@@ -17,11 +17,11 @@ including the full 156-source cohort compiled twice with sixty reviewed locks.
 Both fresh normal OS builds pass independent review of all 429 objects,
 sixteen artifacts, six user products, full ABI and preserved FAT data. Four
 strict four-CPU max/e1000 boots pass completed ls/SMP and feature 17 ISO checks.
-The final corrected 173,733-byte embedded manual also passes paired controlled
+The revised 174,193-byte embedded manual also passes paired controlled
 link refreshes, complete payload and symbol reconstruction, and four strict
 boots. Its complete images agree: 209,715,200 bytes with SHA-256
-`579332992ef91cdc1f21ccc320c4d4cbd7a791dd290d08b8698909bff0293ab4`.
-Only the raw-kernel size changes to 9,291,864 bytes; fifteen other policy rows
+`774925f38151973ce91ed4fd4103c4cf28e985264723ada750a3500b06f89781`.
+Only the raw-kernel size changes to 9,292,324 bytes; fifteen other policy rows
 and all producer inputs remain unchanged.
 
 Linux external hello, ls and cat pass independent FAT payload and PID-bound
@@ -30,20 +30,27 @@ ls attempt retains an EHCI DMA-revocation panic before program execution.
 Two traced replays, an untraced replay and a fixed six-case diagnostic cohort
 do not reproduce it. Those results establish neither its cause nor resolution.
 
-Ordinary Linux SDK publication passes independent review of 104 inputs,
-77 complete stage pairs, 22 strict ELF artifacts and its manifest. Ordinary
-Windows and both explicit long-path profiles remain under verification. The
-initial concurrent Windows proof collector fails during directory publication;
+Ordinary and explicit long-path SDK publication pass on both hosts. Each of
+the four profiles passes independent review of 104 inputs, 77 complete stage
+pairs, 22 strict ELF artifacts and its manifest. The initial concurrent Windows
+proof collector fails during directory publication;
 a direct publisher control reproduces WinError 5 with a held file reader.
 The replacement collector runs after the SDK body and before normal cleanup.
 Production sources, guards and deadlines stay unchanged.
 
 The streamed previous-output API and further result-transfer emitter remain
-separate prototypes. Their four i386 callers pass complete 200 MiB runtime
-controls, both Linux 32 MiB controls, ordinary publication regressions and
-ownership audits. Complete object review, source qualification and production
-adoption remain required. The normal graph still retains its three Python
-actions; full disk publication and self-hosting remain open.
+separate prototypes. Their retained four i386 callers pass complete 200 MiB
+runtime controls, both Linux 32 MiB controls, ordinary publication regressions
+and ownership audits. The corrected enum-transfer emitter separately passes
+23 capability methods through each of four producers. Both native callers pass
+all 58 ordinary modes; all 307 complete outputs agree with the reviewed corpus.
+Its 162 changed objects contain 1,325 same-address register transfers, while
+145 objects are unchanged. Removing only the conversion branch-entry guard makes
+both strict disassemblers reject a branch into the middle of an instruction.
+Actual Cupid-built ordinary callers, updated kernel review, full source
+qualification and production adoption remain required. The normal graph still
+retains its three Python actions; full disk publication and self-hosting remain
+open.
 
 ## FAT16 reserved cluster acceptance, 2026-10-06
 
