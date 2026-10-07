@@ -47,10 +47,27 @@ all 58 ordinary modes; all 307 complete outputs agree with the reviewed corpus.
 Its 162 changed objects contain 1,325 same-address register transfers, while
 145 objects are unchanged. Removing only the conversion branch-entry guard makes
 both strict disassemblers reject a branch into the middle of an instruction.
-Actual Cupid-built ordinary callers, updated kernel review, full source
-qualification and production adoption remain required. The normal graph still
-retains its three Python actions; full disk publication and self-hosting remain
-open.
+Both actual corrected Cupid-built ordinary callers now pass all 58 original
+modes. All 156 kernel sources compile twice through each of four producers,
+for 1,248 complete compilations with matching whole objects. Strict review
+permits 15,303 same-address register transfers across 153 changed objects;
+three objects remain identical.
+
+The full self-host corpus also receives complete paired review of 115 current-source
+objects: 114 contain 32,357 same-address register transfers and one is unchanged.
+Sixteen exact encoding locks change while all function counts, synthetic
+inventory counts, 10,268 original strings, semantic oracles, negative controls
+and deadlines remain. Both native callers then pass all 62 ordinary and self-host
+modes. All 422 reviewed objects and eight linked products agree across hosts.
+Actual i386 adapter execution and the complete hosted runtime contract pass on
+both hosts under their original bounds. Initial failed inventory controls remain
+retained.
+
+Fresh complete Cupid-built callers and three-stage preparations are under
+verification from the sealed corrected source. Full source qualification,
+normal OS/runtime acceptance and production adoption remain required. The normal
+graph retains its three Python actions; full disk publication and self-hosting
+remain open.
 
 ## FAT16 reserved cluster acceptance, 2026-10-06
 
