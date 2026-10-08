@@ -8,7 +8,7 @@ Both methods pass through native and Cupid-built callers on both hosts, for eigh
 executions. They check all 768 signed arguments, exact byte returns, complete
 output, read-only errors and preservation of the original file and timestamp.
 
-The committed 178,330-byte manual passes fresh normal kernel, image and user builds
+The preceding committed 178,330-byte manual passes fresh normal kernel, image and user builds
 on both hosts with conventional producers forbidden. Complete paired comparison
 checks all 429 objects, sixteen artifacts, six user products and the full
 103-field/101-provider syscall ABI. Only the manual wrapper changes. Both complete
@@ -29,35 +29,62 @@ earlier qualified identities. The
 [runtime record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/HOSTED-PUTCHAR.md)
 gives the commands, source controls and retained failed recipes.
 
-The current uncommitted bootstrap source also supplies `strtoull`, `fgets`,
-`feof` and `clearerr`. All 34 conversion, line/state and putchar methods pass
-through native and Cupid-built callers on both hosts, for 136 fresh executions
-without skips. Independent checking separately verifies the 128 conversion and
-line/state executions, 103 source controls, 99 producer inputs and 5,856
-conversion inputs. Both full preparations pass with 291 products and 97 complete
-fixed-point pairs. Qualification against a source commit and seed adoption remain
-open. Both normal kernel rebuilds are running with conventional producers
-forbidden and the complete 179,862-byte manual.
+[`84ae3852`](https://github.com/cupidthecat/cupid-os/commit/84ae3852923a18dd6dab3f2a659f1f1d8ef684c0)
+adds hosted `strtoull`, `fgets`, `feof` and `clearerr`. All 34 conversion,
+line/state and putchar methods pass through native and Cupid-built callers on
+both hosts, for 136 fresh executions without skips. Independent checking
+separately verifies the 128 conversion and line/state executions, 103 source
+controls, 99 producer inputs and 5,856 conversion inputs.
 
-The separate optional publisher passes all 236 publisher executions with complete
-independent image and FAT checking. Its broader matrix retains one Windows
-standalone cleanup failure; the cause remains unproven after passing replays.
+The committed 179,862-byte manual passes both normal kernel/image builds, fresh
+user checks and all four strict private four-CPU max/E1000 boots. Independent
+checking compares every byte of all 429 objects, sixteen artifacts, six user
+products, the 103-field/101-provider ABI and both complete 200 MiB images.
+Both images have SHA-256
+`beb2df2cd69eb2290486564a598fe8bfb6f4acfb52f0f0c5882ca14a25736b79`,
+with the baseline FAT suffix preserved. The raw kernel measures 9,297,992 bytes;
+only the manual wrapper changes from the preceding image.
+
+Both complete preparations pass with 291 products and 97 complete fixed-point
+pairs. Independent checking binds all 99 producer files to exact committed Git
+blobs and both retained preparations. The paired release record is written,
+and full library qualification is running on both hosts. Qualification and seed
+carriage remain open; the fifteen installed files still belong to the accepted
+`a1cc8f3a` cohort. The
+[library record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/HOSTED-UNSIGNED-LINE-INPUT.md)
+retains commands, source controls and failed attempts.
+
+The separate optional publisher retains its 236 passing executions and one
+broader Windows standalone cleanup failure whose cause remains unproven.
 A separate external-root observer passes 72 cases. The private external frozen
-input API passes 200 selections across four callers, with 196 executions and
-four platform skips. Independent checking binds 117 source controls, 106
-private producer paths, complete frozen outputs and the original bounds,
-including 200 MiB transfers with 32 MiB on Linux.
+input API passes 200 selections, with 196 executions and four platform skips.
+Independent checking binds 117 source controls, 106 private producer paths,
+complete frozen outputs and the original bounds, including 200 MiB transfers
+with 32 MiB on Linux. External stage capture then passes 220 selections, with
+212 executions and eight platform skips, across 119 captured controls.
 
-The next private staging source borrows an explicitly authorized external
-observer for an optional disk stage. Its external and repository regressions
-pass all 220 selections across four callers, with 212 executions and eight
-platform skips. Independent checking binds 119 source controls, 106 producer
-paths, retained files and preservation facts. These fixtures publish small
-replacement outputs; they do not establish external staging into a complete FAT
-image. Publisher integration, the normal command and recipe adoption remain
-open. The
-[optional-stage record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/OPTIONAL-DISK-STAGES.md)
-keeps these distinct evidence scopes. The normal disk recipe and two SDK
+The next private external publisher stages authorized external payloads into
+complete eight-MiB FAT images. Four native and Cupid callers pass 176 selections,
+with 172 executions and four platform skips. Independent checking reconstructs
+complete images, reads final FAT payloads and verifies prior bytes/timestamps,
+external archives, all 188 source controls, 106 producer inputs and actual
+objects and callers. Each invocation retains 180 seconds and each Linux caller
+retains its 32 MiB limit. Required and optional callers pass another 106
+executions without skips; independent checking of that additional scope remains
+open.
+
+Both initial qualified-parent builds expose the ordinary mixed width compound
+assignment in CupidBuild. The recorded private compiler extension builds all
+three publication callers on each host, while the other five tools remain
+qualified. The extension also passes fresh native tests in separate copies of
+the normal 99-input source: twenty execution methods and twelve IR/object
+contracts across both hosts. Independent checking binds all 422 controls,
+actual native programs and complete saved outputs. Both complete stage
+preparations are running from those copies. The compiler remains unqualified
+and uninstalled. Large geometry, normal CLI handoff, source integration,
+qualification and recipe adoption remain open. The
+[external publisher record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/EXTERNAL-DISK-PUBLISH.md)
+keeps these scopes and failed copies. The normal disk recipe and two SDK
 coordinators still use Python.
 
 ## Qualified hosted wide-offset seed pair, 2026-10-07
