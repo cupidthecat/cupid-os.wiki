@@ -1,5 +1,58 @@
 # Toolchain bootstrap
 
+## Qualified hosted wide-offset seed pair, 2026-10-07
+
+Both complete qualifications pass for committed `a1cc8f3a` and its 99-input
+producer snapshot. Independent checks cover 291 staged products, 97 complete
+fixed-point pairs, 7,761 published regular files and fifteen unchanged parent
+files. Windows takes 2,439.406 seconds and Linux 2,221.945, with the original
+producer bounds and complete behavior cases.
+
+The bootstrap branch adopts the twelve exact tools, two manifests
+and reviewed release after complete paired consumer checks. The Windows manifest binds the actual replacement Linux
+manifest. Both complete manifest verifiers and the installed pair check pass.
+Both normal OS and user builds and all four strict boots pass through the new
+seeds. Independent comparisons cover all 429 objects, sixteen artifacts, six
+user products, the complete ABI and both complete images with preserved FAT data.
+All four ordinary/long SDK profiles pass complete independent review of 104
+inputs, 77 stage pairs and 22 published ELF images each. Corrected complete
+Linux public methods and the actual Linux Make bootstrap also pass. Independent
+public checking covers all 99 committed inputs, 132 staged products and 132
+complete behavior artifact pairs. Both complete Windows public methods also
+pass in 2,672.293 seconds. Independent rereading checks all 4,351 retained files,
+99 committed inputs, 132 staged products and 132 complete behavior pairs.
+The actual Windows Make bootstrap also passes in 1,988.571 seconds.
+The current 177,436-byte manual
+passes both normal image builds and all four strict boots. Both complete
+209,715,200-byte images have SHA-256
+`10f5995aa214346c34fe4c45e4ca3c278f145266f8e7fc08f4d8b84a7388829b`;
+every object, user product, artifact and baseline FAT byte passes paired review.
+The
+[qualified seed record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/QUALIFIED-WIDE-POINTER-SEEDS.md)
+contains the identities, retained projection rejection and remaining work.
+The normal disk publisher and two SDK coordinators still belong to Python.
+
+## Separate native required-file disk pipeline, 2026-10-08
+
+The prototype connects retained paired-tool capture, required files, checked
+template production, native composition, sequential FAT16 staging, independent
+validation and guarded publication. All 132 current small-image executions and
+24 publication-boundary cases pass complete independent checks. Fresh native
+and Cupid-built callers on both hosts also publish the complete 200 MiB oracle.
+Matched publication and cleanup take 576.097 seconds on Windows and 576.810
+on Linux, within the original 600-second bound; Linux also keeps 32 MiB.
+Independent checking reconstructs every complete image and separately reads
+FAT mirrors, payload chains and padding. All four strict four-CPU boots pass.
+
+The original failed full-image cohorts remain recorded. Instrumented copies
+measure about 11 to 12 GB of digest input per 200 MiB operation; their timing
+does not replace ordinary acceptance. The observed 105-input source remains a
+separate unqualified prototype. Optional discovery, the normal command,
+complete large-geometry templates, integration and qualification remain open.
+The normal disk recipe still uses Python. The
+[publisher record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/CHECKED-DISK-PUBLISH.md)
+binds the commands, original bounds, archives and independent evidence.
+
 ## Hosted wide pointer offsets, 2026-10-07
 
 [`a1cc8f3a`](https://github.com/cupidthecat/cupid-os/commit/a1cc8f3abc7e3d988f1285220deaf05798c30034)
