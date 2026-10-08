@@ -1,5 +1,42 @@
 # Toolchain bootstrap
 
+## Hosted putchar and current consumer acceptance, 2026-10-08
+
+[`b64dd829`](https://github.com/cupidthecat/cupid-os/commit/b64dd8292bed14208699afe7025ecd01da153c02)
+provides standard hosted `putchar` through `fputc` and the current stdout stream.
+Both methods pass through native and Cupid-built callers on both hosts, for eight
+executions. They check all 768 signed arguments, exact byte returns, complete
+output, read-only errors and preservation of the original file and timestamp.
+
+The current 178,330-byte manual passes fresh normal kernel, image and user builds
+on both hosts with conventional producers forbidden. Complete paired comparison
+checks all 429 objects, sixteen artifacts, six user products and the full
+103-field/101-provider syscall ABI. Only the manual wrapper changes. Both complete
+200 MiB images have SHA-256
+`301da60d5ec6166a3740dbd57d4bf8ee0e0957d9120e5d47be3172917b92ea2f`,
+with every baseline FAT suffix byte preserved. The measured raw kernel is
+9,296,460 bytes. All four strict four-CPU max/e1000 ls/SMP and ISO boots pass
+at the original 150-second bounds.
+
+Both full preparations pass for the new 99-input producer snapshot
+`682eb4d8c80fb348280e42db3e6a43f0292258c137017265b39d9741797a0be2`.
+Full paired qualification is running against committed source and retained
+preparations. Seed carriage remains open; installed seeds retain their earlier
+qualified identities. The
+[runtime record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/HOSTED-PUTCHAR.md)
+gives the commands, source controls and retained failed recipes.
+
+The separate optional publisher passes all 236 publisher executions with complete
+independent image and FAT checking. Its broader matrix retains one Windows
+standalone cleanup failure; the cause remains unproven after passing replays.
+A separate external-root observer passes 72 cases. The private external frozen
+input API passes both native 32-method selections, including complete 200 MiB
+transfers with 32 MiB on Linux. Its Cupid runtime acceptance, publisher integration
+and normal recipe adoption remain open. The
+[optional-stage record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/OPTIONAL-DISK-STAGES.md)
+keeps these distinct evidence scopes. The normal disk recipe and two SDK
+coordinators still use Python.
+
 ## Qualified hosted wide-offset seed pair, 2026-10-07
 
 Both complete qualifications pass for committed `a1cc8f3a` and its 99-input
@@ -22,7 +59,7 @@ complete behavior artifact pairs. Both complete Windows public methods also
 pass in 2,672.293 seconds. Independent rereading checks all 4,351 retained files,
 99 committed inputs, 132 staged products and 132 complete behavior pairs.
 The actual Windows Make bootstrap also passes in 1,988.571 seconds.
-The current 177,436-byte manual
+The preceding 177,436-byte manual
 passes both normal image builds and all four strict boots. Both complete
 209,715,200-byte images have SHA-256
 `10f5995aa214346c34fe4c45e4ca3c278f145266f8e7fc08f4d8b84a7388829b`;
