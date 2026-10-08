@@ -1,5 +1,26 @@
 # Toolchain bootstrap
 
+## Hosted wide pointer offsets, 2026-10-07
+
+[`a1cc8f3a`](https://github.com/cupidthecat/cupid-os/commit/a1cc8f3abc7e3d988f1285220deaf05798c30034)
+adds signed and unsigned eight-byte integer offsets to CupidC pointer
+arithmetic, subscripts and compound assignment. i386 emission preserves element
+stride and single operand evaluation. The hosted Windows seek declaration now
+uses `LONG *` for its high word. The
+[implementation record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/WIDE-POINTER-OFFSETS.md)
+records the compiler, runtime and build evidence.
+
+Both source/manual consumer cohorts pass: 429 matching objects, sixteen exact
+artifacts, identical complete images and all four strict boots. Only the manual
+wrapper changes from the accepted baseline. Both prepared stage-four compilers
+pass all four pointer/header methods. Matched hosted runtimes pass all seventeen
+sparse-file methods, including operations above four GiB.
+
+All 99 prepared producer inputs match the committed source. Complete Linux and
+Windows qualification is running against that commit and the `2d04ff25` parents.
+Installed seeds keep their qualified checkpoint. Wider disk transactions and
+producer adoption remain separate gates.
+
 ## Published retained-copy source step, 2026-10-07
 
 The 24-file source step is committed and pushed as
