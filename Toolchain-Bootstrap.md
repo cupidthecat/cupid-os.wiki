@@ -1,6 +1,6 @@
 # Toolchain bootstrap
 
-## Hosted putchar and current consumer acceptance, 2026-10-08
+## Hosted library runtime and retained external stages, 2026-10-08
 
 [`b64dd829`](https://github.com/cupidthecat/cupid-os/commit/b64dd8292bed14208699afe7025ecd01da153c02)
 provides standard hosted `putchar` through `fputc` and the current stdout stream.
@@ -8,7 +8,7 @@ Both methods pass through native and Cupid-built callers on both hosts, for eigh
 executions. They check all 768 signed arguments, exact byte returns, complete
 output, read-only errors and preservation of the original file and timestamp.
 
-The current 178,330-byte manual passes fresh normal kernel, image and user builds
+The committed 178,330-byte manual passes fresh normal kernel, image and user builds
 on both hosts with conventional producers forbidden. Complete paired comparison
 checks all 429 objects, sixteen artifacts, six user products and the full
 103-field/101-provider syscall ABI. Only the manual wrapper changes. Both complete
@@ -20,19 +20,42 @@ at the original 150-second bounds.
 
 Both full preparations pass for the new 99-input producer snapshot
 `682eb4d8c80fb348280e42db3e6a43f0292258c137017265b39d9741797a0be2`.
-Full paired qualification is running against committed source and retained
-preparations. Seed carriage remains open; installed seeds retain their earlier
-qualified identities. The
+Both complete qualifications pass against that committed source and the retained
+preparations. Windows takes 2,464.580 seconds and Linux 2,756.732. Independent
+checks cover all 291 staged products, 97 complete fixed-point pairs, 7,761
+published regular files, 99 committed producer inputs and fifteen unchanged
+installed parent files. Seed carriage remains open; installed seeds retain their
+earlier qualified identities. The
 [runtime record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/HOSTED-PUTCHAR.md)
 gives the commands, source controls and retained failed recipes.
+
+The current uncommitted bootstrap source also supplies `strtoull`, `fgets`,
+`feof` and `clearerr`. All 34 conversion, line/state and putchar methods pass
+through native and Cupid-built callers on both hosts, for 136 fresh executions
+without skips. Independent checking separately verifies the 128 conversion and
+line/state executions, 103 source controls, 99 producer inputs and 5,856
+conversion inputs. Both full preparations pass with 291 products and 97 complete
+fixed-point pairs. Qualification against a source commit and seed adoption remain
+open. Both normal kernel rebuilds are running with conventional producers
+forbidden and the complete 179,862-byte manual.
 
 The separate optional publisher passes all 236 publisher executions with complete
 independent image and FAT checking. Its broader matrix retains one Windows
 standalone cleanup failure; the cause remains unproven after passing replays.
 A separate external-root observer passes 72 cases. The private external frozen
-input API passes both native 32-method selections, including complete 200 MiB
-transfers with 32 MiB on Linux. Its Cupid runtime acceptance, publisher integration
-and normal recipe adoption remain open. The
+input API passes 200 selections across four callers, with 196 executions and
+four platform skips. Independent checking binds 117 source controls, 106
+private producer paths, complete frozen outputs and the original bounds,
+including 200 MiB transfers with 32 MiB on Linux.
+
+The next private staging source borrows an explicitly authorized external
+observer for an optional disk stage. Its external and repository regressions
+pass all 220 selections across four callers, with 212 executions and eight
+platform skips. Independent checking binds 119 source controls, 106 producer
+paths, retained files and preservation facts. These fixtures publish small
+replacement outputs; they do not establish external staging into a complete FAT
+image. Publisher integration, the normal command and recipe adoption remain
+open. The
 [optional-stage record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/OPTIONAL-DISK-STAGES.md)
 keeps these distinct evidence scopes. The normal disk recipe and two SDK
 coordinators still use Python.
