@@ -84,20 +84,62 @@ image, FAT mirrors/chains/padding and all previous regular files on reuse. The
 check binds 190 controls, 106 producer inputs, actual compilers and receipts,
 external archives and unchanged installed files. Each invocation retains the
 full-image 600-second limit and Linux 32 MiB bound; the small cases retain
-180 seconds. These payloads do not establish guest or Doom runtime acceptance.
+180 seconds. Six strict private four-CPU boots pass for these accepted
+images: fresh/reused ls/SMP and reused ISO completion on both hosts, under the
+original 150-second bound. Independent review verifies actual commands, serial
+contracts, driver sources and complete preserved images. These images carry
+the preceding 179,862-byte manual and kernel. Synthetic WAD payloads do not prove
+Doom runtime acceptance.
 
-Both initial qualified-parent builds expose the ordinary mixed width compound
-assignment in CupidBuild. The recorded private compiler extension builds all
-three publication callers on each host, while the other five tools remain
-qualified. The extension passes fresh native tests in separate copies of
-the normal 99-input source: twenty execution methods and twelve IR/object
-contracts across both hosts. Both complete preparations also pass, with 291
-products and 97 fixed-point pairs independently checked. Their new stage-four
-Cupid compilers pass another twenty methods. Independent checking verifies all
-forty native/Cupid combinations, complete emitted objects and same-host linked
-products. The compiler remains unqualified and uninstalled. Other accepted
-large geometries, normal CLI handoff, source integration, qualification and
-recipe adoption remain open. The
+[Commit acbbd834](https://github.com/cupidthecat/cupid-os/commit/acbbd8342d8901169c5484742b168277ce9bbdd1)
+accepts wide integer compound calculations before converting and storing narrow
+destinations. The original publisher expression is preserved. All ten operators,
+narrow widths/enums, wide divisors/remainders, single operand evaluation,
+chained results, volatile exact stores and adjacent bit fields pass execution
+checks. Atomic/boolean mutation, wide counts and partial volatile bit fields
+retain their useful rejections and preserve prior output. Exactly two normal
+producer files change; private host and publisher extensions remain separate.
+
+Both complete preparations pass with 291 products and 97 fixed-point pairs.
+Native and new Cupid callers pass all forty methods and twelve native IR/object
+contracts; fresh bootstrap-worktree checks repeat that complete selection.
+Independent checking compares complete emitted objects and same-host linked
+products. All 99 producer files match exact committed Git blobs and both
+retained preparations. The paired release candidate is written and complete
+behavior qualification is running on Windows and Linux with conventional
+producers blocked, two workers and the original bounds. Qualification and seed
+carriage remain open; all fifteen installed files retain the qualified
+`a1cc8f3a` identities.
+
+The new normal-source compilers build all four private publisher programs per
+host. Every actual object and eight complete same-host program pairs match
+the preceding accepted builds byte for byte. Their preceding checked execution
+scope covers 198 selections, 196 executions and two platform skips; this byte
+comparison adds no fresh runtime count. Independent review binds 190 caller
+controls, 106 private producer inputs and the actual normal-source compilers.
+
+The complete committed 181,453-byte manual passes both normal kernel/image
+builds, fresh normal user checks and all four strict private four-CPU max/e1000
+ls/SMP and ISO boots under the original 150-second bounds. Complete independent
+comparison checks all 429 objects, sixteen artifacts, six user products, fifteen
+seed files, the 103-field/101-provider ABI and both 200 MiB images. Their SHA-256
+is `8869c891beafa901eeb9b9adae791831659de0b16e22683deb812a2fdce9d158`,
+with the baseline FAT suffix preserved. Only the manual object changes; the raw
+kernel measures 9,299,584 bytes, and only that measured policy row changes.
+Canonical ownership generation/checking and useful policy regressions pass
+after four exact fixture entries are added; no source is removed.
+
+Separate native stage interpretation passes 32 methods and 464 actual
+invocations through four callers, preserving the existing Python drive-colon
+and WAD alias behavior. Retained physical-root comparison selects 56 methods,
+executes 52 and skips four Windows-only cases on Linux. Its negative cases
+retain metadata, streamed-payload and absence checks. Complete independent
+review verifies both scopes, actual tools, source copies and result bytes.
+Full option parsing, path discovery, observer lifetimes, Windows UNC root
+support, the other accepted large geometries and normal recipe adoption remain
+open. The [mutation record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/MIXED-WIDE-MUTATION.md)
+and [native disk handoff](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/NATIVE-DISK-HANDOFF.md)
+retain the exact acceptance boundaries. The
 [external publisher record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/EXTERNAL-DISK-PUBLISH.md)
 keeps these scopes and failed copies. The normal disk recipe and two SDK
 coordinators still use Python.
