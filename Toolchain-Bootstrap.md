@@ -135,9 +135,27 @@ and WAD alias behavior. Retained physical-root comparison selects 56 methods,
 executes 52 and skips four Windows-only cases on Linux. Its negative cases
 retain metadata, streamed-payload and absence checks. Complete independent
 review verifies both scopes, actual tools, source copies and result bytes.
-Full option parsing, path discovery, observer lifetimes, Windows UNC root
-support, the other accepted large geometries and normal recipe adoption remain
-open. The [mutation record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/MIXED-WIDE-MUTATION.md)
+A subsequent private observer copy now opens ordinary Windows UNC share
+anchors while retaining the existing no-reparse descendant walk and complete
+metadata, streamed-payload and absence checks. Native and Cupid Windows callers
+pass all 24 UNC methods each, for 48 method executions and 54 actual invocations.
+Real local shares cover long Unicode paths, share-only anchors, drive/share and
+server aliases, and useful file/junction/device/unavailable-root rejections.
+The ordinary four-caller selection also passes all 52 executions with four
+expected platform skips. Independent checking verifies all 193 controls, actual
+compiler preparations, exact profiles, complete results and original bounds.
+Every Linux checked object and the complete program match the preceding accepted
+comparison build byte for byte. All 99 normal producer inputs and fifteen
+installed seed files remain unchanged. The first junction fixture resolves the
+path before invocation; preserving its absolute spelling repairs the test
+without changing C/header bytes. Failed source copies and receipts remain
+retained. [ADR 0454](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0454-open-retained-windows-unc-share-roots.md)
+and [the UNC observer record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/OBSERVER-UNC-ROOTS.md)
+describe this separate implementation and its acceptance.
+
+Full option parsing, path discovery, observer lifetime and whole-publisher
+integration, the other accepted large geometries, committed qualification of
+the changed host copy and normal recipe adoption remain open. The [mutation record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/MIXED-WIDE-MUTATION.md)
 and [native disk handoff](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/NATIVE-DISK-HANDOFF.md)
 retain the exact acceptance boundaries. The
 [external publisher record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/EXTERNAL-DISK-PUBLISH.md)
