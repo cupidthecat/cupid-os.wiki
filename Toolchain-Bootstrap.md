@@ -138,7 +138,7 @@ preserved. [The seed candidate record](https://github.com/cupidthecat/cupid-os/b
 binds the exact private projection, complete source observations and remaining
 consumer checks. The earlier committed manual retains its acceptance below.
 
-The separate native image-option owner passes all 25 methods through four
+The first separate native image-option owner passes all 25 methods through four
 native/Cupid callers, for 100 executions and 780 actual invocations. Complete
 independent rereading checks 113 source/support controls, all output sequences
 and four whole checked object pairs. Native and Cupid output bytes agree on
@@ -149,6 +149,18 @@ closure while the consumer queue runs. Complete CLI compatibility, path
 discovery, observer lifetimes and publisher integration remain open; the normal
 image recipe still uses Python. [The native option record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/NATIVE-IMAGE-OPTIONS.md)
 keeps the exact evidence and both retained fixture corrections.
+
+A subsequent private option copy preserves unknown/help order, short help
+clusters, option-like paths with spaces and both installed commands' ambiguity
+timing. Its grammar profile is independent of basename rules. All four callers
+pass the complete expanded 30-method suite, for 120 executions and 1,032 actual
+invocations. Independent review checks 168 complete original-help oracle
+records, all 113 controls, every repeated output sequence and four whole checked
+object pairs. Native and Cupid bytes agree on each host; twelve shared
+cross-host argument keys also agree. The preceding source and its complete
+780-call acceptance remain preserved. [Commit 594980f2](https://github.com/cupidthecat/cupid-os/commit/594980f2cbb39a4a9200240c56b3306cc89718cf)
+records that evidence while the normal producer snapshot and installed seeds
+remain unchanged. Native discovery and whole publication still remain open.
 
 The new normal-source compilers build all four private publisher programs per
 host. Every actual object and eight complete same-host program pairs match
