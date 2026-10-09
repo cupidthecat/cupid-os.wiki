@@ -1,5 +1,56 @@
 # Toolchain bootstrap
 
+## Qualified mixed width seed installation, 2026-10-09
+
+The exact qualified `acbbd834` seed cohort is installed and pushed in
+commit `cf5976b8`. All fifteen files bind the twelve qualified tools, both
+manifests and reviewed release to the unchanged 99 committed producer inputs.
+The tools carry hosted byte output, unsigned conversion, line/EOF state and
+wide computation before narrow compound-assignment stores. Private host,
+observer, heap and publisher follow-ups remain outside this installed cohort.
+
+All four ordinary/long-path SDK profiles, complete public bootstrap methods
+and both actual Make bootstraps pass their complete original independent checks.
+Qualification retains 291 staged products, 97 whole fixed-point pairs and
+7,761 published files. The final adoption audit rereads 1,757 source/control
+files per host and verifies exact root seed bytes, reader pins and the measured
+native runtime fixture.
+
+The revised 181,994-byte manual passes fresh current normal image and user
+builds on Windows and Linux. All four ls/SMP and feature 17 ISO boots pass with
+four max-model CPUs, e1000, private images, required completion and the original
+150-second limit. Independent comparison checks all 429 objects, 431 inspection
+inputs, sixteen artifacts, six user products, the 103-field/101-provider ABI and
+the complete paired images. The raw kernel measures 9,300,124 bytes.
+
+Both complete 200 MiB images have SHA-256
+`3ad5400a92a761e5a654c8f0dc1cff2dfb15d872e366a5bff73d667d4c61d3da`.
+The entire baseline FAT suffix remains preserved. Both actual Make negative
+gates reject the earlier kernel length before the new measured policy is
+applied. Original policy fields and producer bounds remain intact. Earlier
+cold acceptance remains separate from the current accepted-object refresh.
+
+The deliberate private combination of required-file capture and POSIX discovery
+passes all twelve actual native/Cupid builders. Its complete discovery and
+legacy observer review accepts 270 discovery executions, 476 discovery calls,
+128 identity comparisons and all 100 legacy executions with 106 calls.
+Twenty actual full eight-MiB path-case images are independently reconstructed
+from raw inputs. The empty-script false pass and the verifier's corrected
+publication-count predicate remain explicitly recorded. Complete combined
+handoff regressions and their original independent verifier are still queued.
+
+The original required-file large cohort and six guest boots continue with the
+original eight cases, 600-second limits and Linux 32 MiB bound. The separate
+external-seed capture source is prepared with all original same-root tests
+retained; its four actual caller profiles and independent acceptance are pending.
+These private results do not qualify or install a native image command.
+
+The normal graph remains 449 CupidBuild operations and three Python coordinators
+across 452 transforms. Full native image ownership, both SDK coordinator
+retirements, all remaining C migrations, Doom/vendor runtime and in-OS tools
+remain in scope. TempleOS stays read-only and excluded. PR 33 remains open as
+a draft; the bootstrap branch is not merged into main.
+
 ## Hosted heap proofs and completed consumer checks, 2026-10-09
 
 The private hosted heap now shares Windows allocation regions and searches free
