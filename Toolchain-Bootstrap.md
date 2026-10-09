@@ -70,8 +70,9 @@ complete images, reads final FAT payloads and verifies prior bytes/timestamps,
 external archives, all 188 source controls, 106 producer inputs and actual
 objects and callers. Each invocation retains 180 seconds and each Linux caller
 retains its 32 MiB limit. Required and optional callers pass another 106
-executions without skips; independent checking of that additional scope remains
-open.
+executions without skips. Independent checking reconstructs their complete
+positive images, reads FAT payloads and verifies preservation facts, actual
+standalone programs, source/compiler bindings and unchanged installed seeds.
 
 Both initial qualified-parent builds expose the ordinary mixed width compound
 assignment in CupidBuild. The recorded private compiler extension builds all
