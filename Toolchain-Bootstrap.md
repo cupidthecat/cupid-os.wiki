@@ -1,5 +1,50 @@
 # Toolchain bootstrap
 
+## Frozen-input validation and entry guards, 2026-10-09
+
+Commit `8163b77a` records the frozen-input work counts and compiler entry-guard
+controls in [ADR 0459](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0459-coalesce-required-frozen-input-revalidation.md)
+and the [required-file handoff record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/REQUIRED-DISK-HANDOFF.md).
+
+The clean source-four copies pass all four five-program builds and both complete
+native regression selections. Windows closes in 323.663 seconds and Linux in
+270.108 seconds. Both checked selections, complete independent acceptance,
+all eight clean-source large cases and strict guest boots remain required.
+The source-three acceptance still retains all 664 selections and 652 calls.
+
+One live-input validation now walks the entire required frozen set once after
+ordinary observations. The actual FAT-reuse feedback rejects duplicate or
+missing passes. Its checked Linux diagnostic reduces whole 200 MiB digest
+passes from 49 to 44 and closes in 542.555 seconds under the original
+600-second and 32 MiB limits, with the same complete image. Instrumented timing
+does not establish a stable ratio or accept the original failed large cohort.
+
+The separate literal-transfer prototype passes 32 regular controls through
+native and Cupid-built callers. A legal caller-saved ECX clobber exposes both
+isolated entry-guard mutants as wrong runtime results on both hosts. Their
+unaffected modes and malformed-IR rejection remain exact; strict disassembly
+accepts both wrong programs. Independent rereading checks all 32 verdicts,
+four wrong-runtime cases and complete object comparisons. Full compiler
+qualification and normal source integration remain open.
+
+The first clean Windows runtime stops on explicit disk-full errors; its fresh
+complete retry passes. The original Windows long-path SDK attempt stops on a
+compiler output I/O error and retains its partial workspace. Its fresh retry
+preserves the three independently accepted SDK profiles and original bounds.
+The checked regressions and SDK retry are running; public methods and actual
+Make bootstraps retain their place in the original consumer queue.
+
+Nine explicitly selected closed large fixtures are compressed without deletion.
+Complete hashes, lengths and modification times remain unchanged. Concurrent
+filesystem activity means the volume-space change is not exact recovered storage.
+
+All 99 normal producer inputs still match committed `acbbd834` and the fifteen
+installed seed files retain parent revision `a1cc8f3a`. Ownership remains
+449 CupidBuild and three Python actions across 452 transforms. Root seed and
+manual adoption await complete replacement-tool consumers. Full command
+ownership, qualification, coordinator retirement, Doom/runtime acceptance and
+in-OS tools remain open. TempleOS stays read-only and excluded.
+
 ## Required-file handoff and byte input, 2026-10-09
 
 The private required-file handoff now carries selected external bootloader and
