@@ -160,7 +160,35 @@ object pairs. Native and Cupid bytes agree on each host; twelve shared
 cross-host argument keys also agree. The preceding source and its complete
 780-call acceptance remain preserved. [Commit 594980f2](https://github.com/cupidthecat/cupid-os/commit/594980f2cbb39a4a9200240c56b3306cc89718cf)
 records that evidence while the normal producer snapshot and installed seeds
-remain unchanged. Native discovery and whole publication still remain open.
+remain unchanged. Full native command and whole publication still remain open.
+
+The separate native input-discovery owner now retains required and optional
+paths, physical roots, original parent bindings and owned strings after the
+options/argv storage is released. Four native/Cupid callers select forty methods
+each, execute 148 and retain twelve platform skips. All 236 actual calls pass,
+including 48 direct file-identity calls. Those comparisons reject unobserved
+files, invalid paths, null arguments, metadata drift and streamed digest drift.
+Complete independent review checks 206 source/support controls, every result
+and five whole checked object pairs. The changed host also passes all 100
+ordinary/UNC regression executions and 106 actual calls. The preceding complete
+188-call acceptance stays preserved. [Commit 2d4a8e54](https://github.com/cupidthecat/cupid-os/commit/2d4a8e5489c8e26bb8fe9a294e480c726c8c7f11)
+and [the discovery record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/NATIVE-INPUT-DISCOVERY.md)
+retain exact source, tools, profiles, failed fixtures and checker corrections.
+All 99 normal producer inputs and fifteen installed seeds remain unchanged.
+Complete seed/output authority, external required-file freezing, output-parent
+preparation, unique-input capacity, full CLI compatibility and whole publisher
+handoff remain open. The 4,096-stage case repeats one source; it does not claim
+4,096 distinct retained observations. Source integration and qualification still
+precede normal recipe adoption.
+
+The replacement-seed Linux default SDK consumer passes in 4,588.616 seconds.
+Its original independent review passes in 63.093 seconds and checks all 104 SDK
+inputs, 98 bootstrap inputs, 77 complete stage pairs and 22 published images.
+The Linux long-path SDK profile has started; the two Windows SDK profiles,
+complete public methods and actual Make bootstraps remain in their serial queue.
+Root seed adoption and the pending manual commit still await those remaining
+consumer gates. The full self-hosting mission and its runtime requirements
+remain open.
 
 The new normal-source compilers build all four private publisher programs per
 host. Every actual object and eight complete same-host program pairs match
