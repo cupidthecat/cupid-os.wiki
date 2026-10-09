@@ -47,10 +47,12 @@ only the manual wrapper changes from the preceding image.
 
 Both complete preparations pass with 291 products and 97 complete fixed-point
 pairs. Independent checking binds all 99 producer files to exact committed Git
-blobs and both retained preparations. The paired release record is written,
-and full library qualification is running on both hosts. Qualification and seed
-carriage remain open; the fifteen installed files still belong to the accepted
-`a1cc8f3a` cohort. The
+blobs and both retained preparations. Both complete library qualifications now pass,
+in 2,413.305 seconds on Windows and 2,580.462 on Linux. Independent checking
+verifies 291 staged products, 97 complete fixed-point pairs, 7,761 published
+files and all 99 raw committed inputs. Seed carriage and acceptance through
+replacement tools remain open; the fifteen installed files still belong to
+the accepted `a1cc8f3a` cohort. The
 [library record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/HOSTED-UNSIGNED-LINE-INPUT.md)
 retains commands, source controls and failed attempts.
 
@@ -74,16 +76,28 @@ executions without skips. Independent checking reconstructs their complete
 positive images, reads FAT payloads and verifies preservation facts, actual
 standalone programs, source/compiler bindings and unchanged installed seeds.
 
+All four native and Cupid external publisher callers now also pass both
+normal-geometry methods, for eight complete 200 MiB publications without skips.
+They use actual accepted OS bootloader/kernel bytes and external synthetic
+eight-MiB WAD-shaped payloads. Independent reconstruction verifies every whole
+image, FAT mirrors/chains/padding and all previous regular files on reuse. The
+check binds 190 controls, 106 producer inputs, actual compilers and receipts,
+external archives and unchanged installed files. Each invocation retains the
+full-image 600-second limit and Linux 32 MiB bound; the small cases retain
+180 seconds. These payloads do not establish guest or Doom runtime acceptance.
+
 Both initial qualified-parent builds expose the ordinary mixed width compound
 assignment in CupidBuild. The recorded private compiler extension builds all
 three publication callers on each host, while the other five tools remain
-qualified. The extension also passes fresh native tests in separate copies of
+qualified. The extension passes fresh native tests in separate copies of
 the normal 99-input source: twenty execution methods and twelve IR/object
-contracts across both hosts. Independent checking binds all 422 controls,
-actual native programs and complete saved outputs. Both complete stage
-preparations are running from those copies. The compiler remains unqualified
-and uninstalled. Large geometry, normal CLI handoff, source integration,
-qualification and recipe adoption remain open. The
+contracts across both hosts. Both complete preparations also pass, with 291
+products and 97 fixed-point pairs independently checked. Their new stage-four
+Cupid compilers pass another twenty methods. Independent checking verifies all
+forty native/Cupid combinations, complete emitted objects and same-host linked
+products. The compiler remains unqualified and uninstalled. Other accepted
+large geometries, normal CLI handoff, source integration, qualification and
+recipe adoption remain open. The
 [external publisher record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/EXTERNAL-DISK-PUBLISH.md)
 keeps these scopes and failed copies. The normal disk recipe and two SDK
 coordinators still use Python.
