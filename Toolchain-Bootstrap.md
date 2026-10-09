@@ -1,5 +1,47 @@
 # Toolchain bootstrap
 
+## Hosted heap proofs and completed consumer checks, 2026-10-09
+
+The private hosted heap now shares Windows allocation regions and searches free
+blocks on both hosts. The original Windows allocator exhausts address placement
+near 32,500 live requests; Linux's old search inspects 523,776 allocated blocks
+for 1,024 live requests. Actual process maps and Cupid-built work counters retain
+those causes. The new runtime accepts 65,536 one-byte and 64-byte allocations,
+alignment/reuse checks, useful failure cases and both complete original runtime
+contracts. The implementation and regression fixture are retained as an
+unapplied prototype in ADR 0461 and `docs/bootstrap/HOSTED-HEAP.md`.
+
+Guarded cohort ten passes all four complete discovery selections with the
+original sixty-second runtime limits, Linux 32 MiB bound, two-worker checked
+builds and nine forbidden host producers. Paired independent review accepts
+256 selected methods, 242 executions, fourteen declared skips and 410 discovery
+calls. It rereads 206 controls, 109 private inputs, five whole object pairs,
+128 direct identity comparisons and all 100 legacy observer executions with
+106 calls. Every checked object except the runtime retains its source-seven
+bytes on each host. Initial missed sentinels, allocator failures, nested timeout
+and corrected checker assumptions remain preserved. Named-commit qualification
+and normal CLI integration remain open.
+
+The original Linux Make bootstrap and both native Windows public methods pass
+complete current independent review. Linux Make retains 132 staged products,
+4,338 files and 1,867 complete generation pairs. Windows public review retains
+4,351 files, 132 stage products, 132 behavior pairs and its separate native
+boundary with three complete PE relinks. The final original Windows Make build
+passes in 1,974.688 seconds; its current independent review accepts 159 staged
+artifacts, 3,423 files and 1,419 generation pairs in 153.300 seconds. All four
+SDK profiles, complete public selections and both actual Make consumers are now
+accepted. Linux retains its declared Windows-method skip. Earlier-cohort checker
+validation is kept separate from these current results.
+
+All 99 normal producer inputs still match committed `acbbd834`. The fifteen
+installed seed files still match that committed parent release, whose producer
+revision is `a1cc8f3a`. Seed and manual adoption require their separate audit.
+The separate 200 MiB checked Linux reuse failure, complete required-file image
+acceptance and strict boots remain open. All three Python coordinators, full
+Doom/vendor work, in-OS tools and remaining C migrations stay in the mission.
+TempleOS remains read-only and excluded. The bootstrap branch is pushed; PR 33
+stays open as a draft and is not merged.
+
 ## Distinct-input limits and completed SDK checks, 2026-10-09
 
 The coalesced required-file handoff passes all four complete native/Cupid runtime
