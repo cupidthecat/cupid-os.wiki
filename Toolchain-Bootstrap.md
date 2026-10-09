@@ -105,11 +105,23 @@ Native and new Cupid callers pass all forty methods and twelve native IR/object
 contracts; fresh bootstrap-worktree checks repeat that complete selection.
 Independent checking compares complete emitted objects and same-host linked
 products. All 99 producer files match exact committed Git blobs and both
-retained preparations. The paired release candidate is written and complete
-behavior qualification is running on Windows and Linux with conventional
-producers blocked, two workers and the original bounds. Qualification and seed
-carriage remain open; all fifteen installed files retain the qualified
-`a1cc8f3a` identities.
+retained preparations. Both complete qualifications now pass for committed
+`acbbd834`, in 2,158.125 seconds on Windows and 2,252.197 on Linux. Conventional
+producers remain blocked, with two workers and the original bounds. Independent
+rereading verifies all 291 staged products, 97 complete fixed-point pairs,
+7,761 published files, 99 exact committed inputs and twelve reviewed final
+tool identities. Both behavior generations pass their original success,
+rejection and help groups.
+
+The qualified fifteen-file replacement is projected into two fresh private OS
+consumers. Each starts with 1,743 complete source/control files, zero objects
+and the complete accepted 200 MiB image. Both installed-pair verifiers pass;
+the Windows plan binding names the actual replacement Linux manifest while
+retaining its qualified parent lineage. Cold kernel builds are running through
+these replacement tools. Their complete OS/image, user, strict boot, SDK and
+public-bootstrap acceptance remains open. The ordinary installed fifteen files
+still retain the qualified `a1cc8f3a` identities, and all earlier accepted
+consumer files remain preserved.
 
 The new normal-source compilers build all four private publisher programs per
 host. Every actual object and eight complete same-host program pairs match
