@@ -117,15 +117,38 @@ The qualified fifteen-file replacement is projected into two fresh private OS
 consumers. Each starts with 1,743 complete source/control files, zero objects
 and the complete accepted 200 MiB image. Both installed-pair verifiers pass;
 the Windows plan binding names the actual replacement Linux manifest while
-retaining its qualified parent lineage. Cold kernel builds are running through
-these replacement tools. Their complete OS/image, user, strict boot, SDK and
-public-bootstrap acceptance remains open. The ordinary installed fifteen files
-still retain the qualified `a1cc8f3a` identities, and all earlier accepted
-consumer files remain preserved.
-[The seed candidate record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/QUALIFIED-MIXED-WIDE-SEEDS.md)
+retaining its qualified parent lineage.
+
+Both 277-method compatibility selections pass, with 534 executions and twenty
+expected platform skips. Both cold kernels, complete image builds and fresh
+user checks pass through the replacement tools. Independent rereading compares
+all 429 objects, sixteen artifacts, six user products, fifteen candidate files,
+the complete 103-field/101-provider syscall ABI and both complete 200 MiB images.
+Both images have SHA-256
+`e549ca8a89e1c5edb95e91888aee03fa2bc17b3094752ea4699cc468436bb754`,
+with every baseline FAT suffix byte preserved. The complete pending 181,631-byte
+manual occurs once as nonexecuting data. All four strict private four-CPU
+max/e1000 ls/SMP and ISO boots pass under their original 150-second bounds.
+
+The four SDK profiles, complete public-bootstrap methods and actual Make
+bootstraps remain in their serial queue. Root seed adoption and the manual
+commit await those checks; the ordinary installed fifteen files retain the
+qualified `a1cc8f3a` identities. All earlier accepted consumer files remain
+preserved. [The seed candidate record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/QUALIFIED-MIXED-WIDE-SEEDS.md)
 binds the exact private projection, complete source observations and remaining
-consumer gates. The revised manual is part of the pending replacement-tool
-acceptance; its earlier committed payload retains the acceptance recorded below.
+consumer checks. The earlier committed manual retains its acceptance below.
+
+The separate native image-option owner passes all 25 methods through four
+native/Cupid callers, for 100 executions and 780 actual invocations. Complete
+independent rereading checks 113 source/support controls, all output sequences
+and four whole checked object pairs. Native and Cupid output bytes agree on
+each host. Required values, repeated options, explicit stages before the final
+WAD group, both basename profiles, Unicode decimal input and the full 4,096-stage
+capacity are covered. The new source stays outside the normal 99-input producer
+closure while the consumer queue runs. Complete CLI compatibility, path
+discovery, observer lifetimes and publisher integration remain open; the normal
+image recipe still uses Python. [The native option record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/NATIVE-IMAGE-OPTIONS.md)
+keeps the exact evidence and both retained fixture corrections.
 
 The new normal-source compilers build all four private publisher programs per
 host. Every actual object and eight complete same-host program pairs match
