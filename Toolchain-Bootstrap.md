@@ -1,5 +1,42 @@
 # Toolchain bootstrap
 
+## Distinct-input limits and completed SDK checks, 2026-10-09
+
+The coalesced required-file handoff passes all four complete native/Cupid runtime
+selections. Independent checking accepts all 664 selections, 652 calls and
+23 complete checked object pairs, including full image/FAT reconstruction and
+preserved negative bytes, timestamps and namespaces. Seven of eight original
+200 MiB cases pass. Checked Linux reuse still times out at 600 seconds with
+32 MiB, so complete large-image, independent boot and adoption acceptance stays
+open. The original failed attempts remain preserved.
+
+The separate distinct-input prototype adds explicit observer quotas, retained-file
+streaming and complete validation before discovery exposes a view. Both native
+callers pass all 64 methods, including 4,096 distinct present, missing and nested
+inputs. All four builders and all 100 ordinary/UNC observer regression executions
+pass. Construction-time kernel and parent-binding changes reject before return.
+Checked Windows still rejects four capacity cases during allocation; checked Linux
+still exceeds its original bound in four cases. The unchanged Windows missing-stage
+replay passes at 3,607 inputs and rejects at 3,608. Full paired acceptance remains
+open without reducing input capacity, deadlines or memory limits.
+
+All four original replacement-seed SDK profiles now pass complete independent
+review of 104 SDK inputs, 77 whole stage pairs and 22 published images per profile.
+The original Linux public bootstrap selection also passes with its Windows skip.
+Independent rereading accepts all 4,338 retained files, 99 committed inputs,
+132 stage products, 44 final-stage pairs and 132 complete behavior pairs. The original actual Linux Make
+bootstrap is running, followed by the native Windows public and Make consumers.
+Separate predecessor validations accept the new public-boundary and Make checkers;
+those records do not accept the pending current consumers. Their unretained
+producer-command, private-kernel-output and internal-timestamp limits stay explicit.
+
+Commit `43459f3a` records the evidence and retained failures in seven documents,
+including ADR 0460; `fd1a1873` records independent Linux public acceptance.
+All 99 normal producer inputs, fifteen installed parent files
+and the held manual remain unchanged. Root seed/manual adoption, native image
+command ownership and retirement of the three Python coordinators remain open.
+TempleOS stays read-only and excluded.
+
 ## Frozen-input validation and entry guards, 2026-10-09
 
 Commit `8163b77a` records the frozen-input work counts and compiler entry-guard
