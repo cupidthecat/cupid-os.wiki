@@ -122,6 +122,10 @@ these replacement tools. Their complete OS/image, user, strict boot, SDK and
 public-bootstrap acceptance remains open. The ordinary installed fifteen files
 still retain the qualified `a1cc8f3a` identities, and all earlier accepted
 consumer files remain preserved.
+[The seed candidate record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/QUALIFIED-MIXED-WIDE-SEEDS.md)
+binds the exact private projection, complete source observations and remaining
+consumer gates. The revised manual is part of the pending replacement-tool
+acceptance; its earlier committed payload retains the acceptance recorded below.
 
 The new normal-source compilers build all four private publisher programs per
 host. Every actual object and eight complete same-host program pairs match
