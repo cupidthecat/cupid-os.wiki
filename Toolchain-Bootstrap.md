@@ -1,5 +1,50 @@
 # Toolchain bootstrap
 
+## Required-file handoff and byte input, 2026-10-09
+
+The private required-file handoff now carries selected external bootloader and
+kernel files through retained observers, checked template production and one
+guarded publication transaction. Complete small-image and legacy acceptance
+passes on Windows and Linux. This work is recorded in
+[7e80ba98](https://github.com/cupidthecat/cupid-os/commit/7e80ba98b152b483f0326eb4dd2385c658b2118b);
+the normal command, source integration and producer qualification remain open.
+
+Independent review checks all 664 selections, 646 executions, eighteen platform
+skips and 652 actual calls across four native/Cupid callers. It rereads 209
+source/support controls, 109 private producer inputs and 23 complete checked
+object pairs. Every positive eight-MiB image is reconstructed independently;
+raw FAT memberships, mirrors, chains and padding, negative prior bytes,
+timestamps and cleanup are checked. Existing template, external publisher and
+ordinary/UNC observer regressions remain included. The
+[handoff record](https://github.com/cupidthecat/cupid-os/blob/7e80ba98b152b483f0326eb4dd2385c658b2118b/docs/bootstrap/REQUIRED-DISK-HANDOFF.md)
+keeps exact source, caller and authority bindings.
+
+The same private shared runtime supplies standard `fgetc` and `getchar` through
+the existing stream state. All four callers pass byte values including 255,
+EOF, rewind, indicator reset and write-only read errors. Both runtime objects
+pass strict disassembly. The
+[byte-input record](https://github.com/cupidthecat/cupid-os/blob/7e80ba98b152b483f0326eb4dd2385c658b2118b/docs/bootstrap/HOSTED-BYTE-INPUT.md)
+retains the specific native Windows errno difference.
+
+All four native 200 MiB fresh/reuse cases and both checked fresh cases pass.
+Both checked reuse cases still time out at the original 600-second limit;
+Linux retains 32 MiB of address space. Separate unchanged-library traces reach
+close after publication returns. A literal-transfer compiler experiment reaches
+a limited emitter fixed point on both hosts and passes its capability controls.
+Its single-object Windows diagnostic reuse closes in 589.996 seconds, while
+Linux still times out. Complete branch-entry controls, producer qualification,
+large-image acceptance and subsequent strict guest boots remain open.
+
+Both Linux replacement-seed SDK profiles and the Windows default profile now
+pass independent review: 104 SDK inputs, 77 complete stage pairs and all 22
+published artifacts per profile. The default profiles retain 98 bootstrap
+inputs; Linux long-path publication retains 99. Windows long-path SDK, full
+public methods and actual Make bootstraps continue in the original serial queue.
+All 99 normal producer inputs and fifteen installed parent seed files remain
+unchanged. Root seed/manual adoption awaits the remaining consumer checks.
+Ownership stays at 449 CupidBuild and three Python actions across 452 measured
+transformations. TempleOS remains read-only and excluded.
+
 ## Hosted library runtime and retained external stages, 2026-10-08
 
 [`b64dd829`](https://github.com/cupidthecat/cupid-os/commit/b64dd8292bed14208699afe7025ecd01da153c02)
