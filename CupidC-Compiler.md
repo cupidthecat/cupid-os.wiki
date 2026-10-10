@@ -14,6 +14,10 @@ committed `1d852023`, with all 99 producer inputs bound to their Git blobs.
 Seed adoption still requires replacement-tool consumer acceptance. See the
 [heap record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/HOSTED-HEAP.md).
 
+The qualified replacement tools pass a cold Windows normal OS build and both
+strict boots. All 429 object bytes and the complete image match the
+source-accepted products. Full paired consumer acceptance remains open.
+
 ## Qualified normal tools and SDK
 
 The paired `344a9eee` producer is qualified and its reviewed cohort is installed
