@@ -1,5 +1,32 @@
 # Toolchain bootstrap
 
+## Optional source-file owners, 2026-10-10
+
+The held source-file owner selects regular inputs or retains their first
+absence beneath the nearest existing parent. It keeps original parent
+bindings, copied requests and complete logical suffixes. Optional views
+permit uncaptured sibling changes in that parent; required-file metadata
+checks and captured membership remain strict. The existing five-field
+view remains unchanged.
+
+Four native/Cupid callers pass 382 new contracts: 170 successes and 212
+rejections, with 294 actual Python oracles. Both fresh repository replays
+preserve all 1,742 current API calls, 340 legacy passes with twelve declared
+skips and 48 alias methods. All 37 distinct whole checked objects and twenty
+programs equal their originals; thirteen whole shared object pairs agree.
+All 59 strict checks and the original runtime bounds remain.
+
+Original UNC oracle, host-profile, capacity-timeout and Python boundary
+failures remain archived. The full UNC retry and all four unchanged-capacity
+controls pass; the first timeout's cause is unproven. Python treats broken
+parent children as missing on both hosts and file-parent children as missing
+on Windows. The held owner rejects those parent forms. Those compatibility
+differences and complete native image integration remain open. The 99-input
+normal cohort and three Python coordinators remain unchanged. The
+[implementation record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/NATIVE-SOURCE-OPTIONAL.md) retains complete
+source, original and replay evidence. Earlier held replays retain their
+`ffdbc419` checkpoint; this combined packet uses the adopted heap seeds.
+
 ## Hosted heap seed adoption, 2026-10-10
 
 The shared runtime for Cupid-built host commands now searches free blocks by

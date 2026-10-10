@@ -33,10 +33,10 @@ contains 449 CupidBuild actions and three Python coordinators across 452
 transforms. The installed `1d852023` seed pair carries the shared hosted heap
 after paired cold builds, complete product comparisons and strict boots.
 Normal-root build, seed-reader/release-operation and strict boot checks also
-pass. The held required source-file owner passes both complete
-repository replays, with 232 new contracts and every preceding observer result
-preserved. Optional missing-path selection, complete image discovery and native
-image publication remain open. [The bootstrap record](Toolchain-Bootstrap)
+pass. The held optional source-file owner passes both complete repository
+replays, with 382 new contracts and all 1,742 current API calls preserved.
+Python parent-path compatibility, complete image discovery and native image
+publication remain open. [The bootstrap record](Toolchain-Bootstrap)
 contains reproduction commands, whole-product comparisons and remaining work.
 TempleOS remains read-only reference material and is excluded from progress counts.
 
