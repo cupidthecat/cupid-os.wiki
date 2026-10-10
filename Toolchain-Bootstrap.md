@@ -1,5 +1,24 @@
 # Toolchain bootstrap
 
+## OS manual acceptance for retained source files, 2026-10-10
+
+The installed manual records the held required/optional source-file APIs,
+original parent bindings, borrowed lifetimes and retained-stream payload
+checks. It keeps the unresolved Python parent-path differences explicit.
+Both host builds pass users/ABI, all sixteen artifact gates and four strict
+boots. All 429 whole object pairs, four linked products, six user products
+and every byte of both 200 MiB images agree. Fresh normal-root build and
+both strict boots also pass with the same whole products.
+
+The manual grows to 73,031 bytes and the raw kernel to 9,302,276 bytes.
+Both kernel ELFs grow by one page. Three measured kernel policy rows
+change; the thirteen other rows remain exact. Original failed harness
+receipts, ELF measurements and complete corrected commands remain in the
+[manual acceptance record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/SOURCE-OWNER-MANUAL.md). Optional replays
+retain their `76f345f9` checkpoint; earlier packets retain `ffdbc419`.
+Installed tools, all 99 producer inputs and the three Python coordinators
+remain unchanged.
+
 ## Optional source-file owners, 2026-10-10
 
 The held source-file owner selects regular inputs or retains their first
@@ -25,7 +44,15 @@ differences and complete native image integration remain open. The 99-input
 normal cohort and three Python coordinators remain unchanged. The
 [implementation record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/NATIVE-SOURCE-OPTIONAL.md) retains complete
 source, original and replay evidence. Earlier held replays retain their
-`ffdbc419` checkpoint; this combined packet uses the adopted heap seeds.
+`ffdbc419` checkpoint. This combined packet uses the adopted heap seeds
+at `76f345f9`, before the later manual/policy refresh.
+
+The later [missing-path diagnostic](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/evidence/native-source-missing-revalidation-20261010.json)
+compares twenty unchanged native/Cupid calls. Python permits missing
+ancestors to appear while the leaf stays absent; the held owner rejects
+that change. Eight calls differ and twelve controls agree. These calls
+evaluate the publication predicate without authoring a complete image.
+The existing first-absence contract remains unchanged.
 
 ## Hosted heap seed adoption, 2026-10-10
 
