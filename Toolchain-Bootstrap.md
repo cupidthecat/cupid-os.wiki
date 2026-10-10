@@ -28,13 +28,14 @@ object pairs, six user pairs and the complete 200 MiB image pair against the
 source-accepted products. Both full compatibility selections pass all 367 methods
 per host: 341 passes and 26 declared skips on Linux, 364 passes and three skips
 on Windows. Independent checks reread every outcome, all 99 committed inputs,
-the complete candidate pair and unchanged installed seeds. Both original Linux
-SDK profiles and Windows default also pass complete publication and independent
-77-pair audits, with 22 programs and 104 SDK inputs each. Paired rereading verifies all 308 raw
-stage files and 44 published programs; every complete stream agrees. Both
-default hosts also agree on all 308 complete stage files and 44 published
-program streams. Windows long-path SDK, original public methods and both Make
-bootstraps continue.
+the complete candidate pair and unchanged installed seeds. All four original
+SDK profiles pass complete publication and independent 77-pair audits, with 22
+programs and 104 SDK inputs each. A
+[four-profile comparison](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/evidence/hosted-heap-all-four-sdk-20261010.json)
+rereads all 616 raw stage files and 88 published programs; every complete stream
+agrees across Linux and Windows, with both default and long-path profiles.
+Original public methods and both actual Make bootstraps continue before
+installed-seed adoption.
 The existing historical release
 fixtures keep their recognized pre-ISO no-context contract; all sixteen unchanged
 methods pass on each host.

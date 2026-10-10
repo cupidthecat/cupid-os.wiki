@@ -19,12 +19,13 @@ boots on both hosts. All 429 complete object pairs and the complete image pair
 match the source-accepted products. Both full compatibility selections pass all
 367 methods per host, with 705 passes and 29 declared platform skips in total.
 Independent review rechecks all outcomes, 99 committed inputs and unchanged
-installed seeds. Both original Linux SDK profiles and Windows default also pass
-full publication; independent review accepts 22 programs, 104 SDK inputs and all 77 complete
-stage pairs per profile. Paired rereading verifies every complete stage file
-and published program across the Linux profiles and both default hosts.
-Windows long-path SDK, original public methods and both Make bootstraps remain
-in progress.
+installed seeds. All four original SDK profiles pass full publication;
+independent review accepts 22 programs, 104 SDK inputs and all 77 complete stage
+pairs per profile. A
+[four-profile comparison](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/evidence/hosted-heap-all-four-sdk-20261010.json)
+rereads all 616 stage files and 88 published programs; every complete stream
+agrees across both hosts and profiles. Original public methods and both actual
+Make bootstraps remain in progress before installed-seed adoption.
 
 The [native image argument owner](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/NATIVE-IMAGE-ARGUMENT-OWNER.md)
 is retained as an unapplied C patch with complete actual-host oracles and a
