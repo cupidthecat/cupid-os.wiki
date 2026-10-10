@@ -41,10 +41,17 @@ skip. Independent review accepts all 4,338 published files, 132 stage files,
 passes both methods without skips after correcting two stale runtime-image byte
 locks. Independent review accepts all 4,351 published files, the same 44 complete
 fixed-point pairs, thirteen native objects and three matching full PE relinks.
-The original failures and complete audits are retained. Linux's actual Make
-bootstrap and independent audit pass. Windows's complete Make replay passes
-after the first run loses a private seed executable; its native-schema audit
-is being checked. Installed-seed adoption remains pending.
+Both [actual Make consumers](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/HOSTED-HEAP-MAKE.md)
+and complete independent audits now pass. Linux checks 4,338 published files,
+132 staged products, 44 whole fixed-point pairs and 1,823 behavior pairs.
+Native Windows checks 3,423 files, 159 products, 53 whole pairs and 1,366
+behavior pairs. The unchanged Windows diagnostic replay passes after the first
+run loses its private CupidDis copy; that disappearance has no established
+cause. A separate audit selects the native Windows report schema and preserves
+every other predicate. Both failures and complete read/cleanup traces are
+retained in commit `d833e690`. Fresh seed/manual copies now run paired cold OS
+builds from zero objects. Root installation still requires their measured
+policy, user/ABI, complete image and four strict boot checks.
 The existing historical release
 fixtures keep their recognized pre-ISO no-context contract; all sixteen unchanged
 methods pass on each host.
