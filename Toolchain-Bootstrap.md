@@ -34,8 +34,10 @@ programs and 104 SDK inputs each. A
 [four-profile comparison](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/evidence/hosted-heap-all-four-sdk-20261010.json)
 rereads all 616 raw stage files and 88 published programs; every complete stream
 agrees across Linux and Windows, with both default and long-path profiles.
-Original public methods and both actual Make bootstraps continue before
-installed-seed adoption.
+The original Linux public selection also passes with its Windows-only boundary
+skip. Independent review accepts all 4,338 published files, 132 stage files,
+44 fixed-point pairs and 1,823 complete named behavior pairs. Windows public
+methods and both actual Make bootstraps continue before installed-seed adoption.
 The existing historical release
 fixtures keep their recognized pre-ISO no-context contract; all sixteen unchanged
 methods pass on each host.

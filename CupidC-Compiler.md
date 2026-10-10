@@ -24,8 +24,10 @@ independent review accepts 22 programs, 104 SDK inputs and all 77 complete stage
 pairs per profile. A
 [four-profile comparison](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/evidence/hosted-heap-all-four-sdk-20261010.json)
 rereads all 616 stage files and 88 published programs; every complete stream
-agrees across both hosts and profiles. Original public methods and both actual
-Make bootstraps remain in progress before installed-seed adoption.
+agrees across both hosts and profiles. The original Linux public selection also
+passes with its Windows-only boundary skip and complete independent review.
+Windows public methods and both actual Make bootstraps remain in progress before
+installed-seed adoption.
 
 The [native image argument owner](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/NATIVE-IMAGE-ARGUMENT-OWNER.md)
 is retained as an unapplied C patch with complete actual-host oracles and a
