@@ -41,11 +41,30 @@ skip. Independent review accepts all 4,338 published files, 132 stage files,
 passes both methods without skips after correcting two stale runtime-image byte
 locks. Independent review accepts all 4,351 published files, the same 44 complete
 fixed-point pairs, thirteen native objects and three matching full PE relinks.
-The original failures and complete audits are retained. Both actual Make
-bootstraps continue before installed-seed adoption.
+The original failures and complete audits are retained. Linux's actual Make
+bootstrap and independent audit pass. Windows's complete Make replay passes
+after the first run loses a private seed executable; its native-schema audit
+is being checked. Installed-seed adoption remains pending.
 The existing historical release
 fixtures keep their recognized pre-ISO no-context contract; all sixteen unchanged
 methods pass on each host.
+
+## Source observer name profiles, 2026-10-10
+
+The [held source observer](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/NATIVE-SOURCE-OBSERVER.md)
+accepts literal POSIX colon and backslash input names through file, retained
+stream, membership and revalidation checks. Windows keeps its preceding name
+policy; ordinary observers and output-name rules remain unchanged. Four
+native/Cupid callers pass 564 new calls and every original observer selection.
+Seven complete shared object pairs agree and all forty strict checks pass.
+Both complete repository replays reproduce every result. Independent review
+compares all 26 whole checked objects and fourteen complete programs with their
+original builds. The exact patch, nine public scripts and full compressed
+receipts are committed at `9c75676b` on the bootstrap branch.
+
+Physical selection, original-request custody and complete image ownership remain
+open. All 99 normal producer inputs and fifteen installed seeds are unchanged;
+normal ownership remains 449 CupidBuild actions and three Python coordinators.
 
 ## Native image source spellings, 2026-10-10
 
