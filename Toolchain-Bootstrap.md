@@ -49,12 +49,32 @@ behavior pairs. The unchanged Windows diagnostic replay passes after the first
 run loses its private CupidDis copy; that disappearance has no established
 cause. A separate audit selects the native Windows report schema and preserves
 every other predicate. Both failures and complete read/cleanup traces are
-retained in commit `d833e690`. Fresh seed/manual copies now run paired cold OS
-builds from zero objects. Root installation still requires their measured
-policy, user/ABI, complete image and four strict boot checks.
+retained in commit `d833e690`. Both fresh seed/manual cold consumers now pass
+independent audits of all 1,764 controls, 429 objects, six user products, sixteen
+artifact gates and two strict boots per host. The final 72,415-byte manual
+revision is undergoing its paired normal build and boot checks. Root installation
+and complete final image comparison remain pending.
 The existing historical release
 fixtures keep their recognized pre-ISO no-context contract; all sixteen unchanged
 methods pass on each host.
+
+## Retained original source roots, 2026-10-10
+
+The [held source-root constructor](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/NATIVE-SOURCE-ROOT.md)
+keeps the first directory resolution handle through observer construction,
+copies the original absolute request and physical name, then rechecks that
+request during complete validation and borrowed publication. Four native/Cupid
+callers pass 176 new calls, including retargeted aliases whose first physical
+payload remains intact. All 952 preceding API calls, 340 legacy methods with
+twelve declared skips and 48 alias methods also pass. Eight whole shared object
+pairs agree; all 44 strict checks pass.
+
+Both full repository replays repeat every outcome. Independent review accepts
+all 28 whole checked objects and sixteen complete programs against the original
+products. The patch, ten public scripts and complete compressed receipts are
+committed at `6b5174b9` on the bootstrap branch. Per-file original requests,
+optional missing-parent selection and complete image discovery remain open.
+The 99-input producer cohort and normal recipe ownership are unchanged.
 
 ## Source observer name profiles, 2026-10-10
 
