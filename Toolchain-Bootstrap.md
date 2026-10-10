@@ -42,6 +42,19 @@ The existing historical release
 fixtures keep their recognized pre-ISO no-context contract; all sixteen unchanged
 methods pass on each host.
 
+## Native image source spellings, 2026-10-10
+
+The [held C spelling component](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/NATIVE-SOURCE-PATHS.md)
+preserves the image command's lexical host paths before filesystem aliases are
+resolved. Four native/Cupid callers pass 354 calls covering actual Python
+spellings and useful C failures. Three complete shared object pairs agree, and
+all eight strict checks pass. Both complete repository replays repeat every
+case; their six checked objects and two complete programs equal the originals.
+The unapplied patch, actual host oracles, failed source generations and full
+receipt archives are retained. Physical pathname selection and complete native
+image discovery remain open. The 99-input cohort, installed seeds and three
+Python coordinators are unchanged.
+
 ## Optional input observations and UNC roots, 2026-10-10
 
 The [held observer extension](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/NATIVE-OBSERVER-PATHS.md)
@@ -72,7 +85,7 @@ their actual host's complete original parser output. Allocation probes verify
 failure unwinding and borrowed pathname/owned destination lifetimes.
 
 The source remains an unapplied patch outside the normal 99-input cohort. Native
-path normalization, discovery, observers, complete diagnostics and publication
+physical pathname selection, discovery, observers, complete diagnostics and publication
 still precede normal recipe adoption. The Linux fixture's mounted-filesystem
 timeout is repaired with 64 KiB I/O buffers under the original bounds; failed
 receipts and the filesystem diagnostic remain recorded. Three normal Python
