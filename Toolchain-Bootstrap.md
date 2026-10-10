@@ -58,6 +58,24 @@ The existing historical release
 fixtures keep their recognized pre-ISO no-context contract; all sixteen unchanged
 methods pass on each host.
 
+## Required source-file owners, 2026-10-10
+
+The [required source-file owner](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/NATIVE-SOURCE-FILE.md) retains a
+lexical request, original parent binding, physical parent and regular leaf.
+Views revalidate before exposing borrowed strings and an observer. Retained
+streams add payload custody; metadata alone accepts restored-time edits.
+Four native/Cupid callers pass 232 new contracts: 102 successes and 130 useful
+rejections. Both complete repository replays preserve all 1,360 current API
+outcomes, 340 original legacy methods with twelve declared skips and 48 alias
+methods. All 35 whole checked objects and eighteen programs equal their originals;
+twelve whole cross-host object pairs agree. The first Windows sparse-file timeout
+has no established cause; its unchanged controls and the fresh complete prerequisite
+pass. The first Linux prerequisite passes before an incorrect outer source-copy
+directory rejects. The corrected runner copies the complete product-source
+directory and validates any reused prerequisite run. All first failures and exact
+corrections remain archived. Optional missing-parent selection, complete discovery
+and native image publication remain open; three Python coordinators remain.
+
 ## Retained original source roots, 2026-10-10
 
 The [held source-root constructor](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/NATIVE-SOURCE-ROOT.md)

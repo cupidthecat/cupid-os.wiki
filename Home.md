@@ -8,6 +8,7 @@ Welcome to the **cupid-os** wiki! cupid-os is a modern, 32-bit operating system 
 
 | Page | Description |
 |------|-------------|
+| [Toolchain Bootstrap](Toolchain-Bootstrap) | Cupid tool ownership, checked seeds, tests and remaining self-hosting work |
 | [Getting Started](Getting-Started) | Build requirements, compiling, booting in QEMU |
 | [Architecture](Architecture) | System overview, memory layout, boot sequence, component diagram |
 | [Shell Commands](Shell-Commands) | Full reference for all 24 built-in shell commands |
@@ -24,6 +25,17 @@ Welcome to the **cupid-os** wiki! cupid-os is a modern, 32-bit operating system 
 | [Debugging](Debugging) | Serial console, memory safety, crash testing, assertions |
 
 ---
+
+## Toolchain bootstrap
+
+Cupid OS builds its active source with checked Cupid tools. The normal graph
+contains 449 CupidBuild actions and three Python coordinators across 452
+transforms. The held required source-file owner now passes both complete
+repository replays, with 232 new contracts and every preceding observer result
+preserved. Optional missing-path selection, complete image discovery and native
+image publication remain open. [The bootstrap record](Toolchain-Bootstrap)
+contains reproduction commands, whole-product comparisons and remaining work.
+TempleOS remains read-only reference material and is excluded from progress counts.
 
 ## System at a Glance
 
