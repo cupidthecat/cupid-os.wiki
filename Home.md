@@ -30,7 +30,10 @@ Welcome to the **cupid-os** wiki! cupid-os is a modern, 32-bit operating system 
 
 Cupid OS builds its active source with checked Cupid tools. The normal graph
 contains 449 CupidBuild actions and three Python coordinators across 452
-transforms. The held required source-file owner now passes both complete
+transforms. The installed `1d852023` seed pair carries the shared hosted heap
+after paired cold builds, complete product comparisons and strict boots.
+Normal-root build, seed-reader/release-operation and strict boot checks also
+pass. The held required source-file owner passes both complete
 repository replays, with 232 new contracts and every preceding observer result
 preserved. Optional missing-path selection, complete image discovery and native
 image publication remain open. [The bootstrap record](Toolchain-Bootstrap)

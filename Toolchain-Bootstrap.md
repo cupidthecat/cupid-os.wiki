@@ -1,6 +1,6 @@
 # Toolchain bootstrap
 
-## Hosted heap source, 2026-10-10
+## Hosted heap seed adoption, 2026-10-10
 
 The shared runtime for Cupid-built host commands now searches free blocks by
 size on Linux and Windows. Small Windows allocations share regions of at least
@@ -15,9 +15,9 @@ Run `python -m unittest -v tests.test_hosted_heap` to reproduce the current-host
 checks. Both complete source qualifications pass for committed `1d852023`.
 Independent checks reread 291 staged files, 97 complete final-generation pairs,
 7,761 published files and all 99 committed inputs. Both private candidate pairs
-verify and start from zero production objects. Installed seeds retain the
-preceding runtime while replacement-tool acceptance runs. Three normal Python
-coordinators remain. The
+verify and start from zero production objects. The installed pair now carries
+the qualified heap after complete consumer and normal-root acceptance. Three
+normal Python coordinators remain. The
 [heap record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/HOSTED-HEAP.md)
 contains the implementation and verification scope.
 
@@ -52,8 +52,17 @@ every other predicate. Both failures and complete read/cleanup traces are
 retained in commit `d833e690`. Both fresh seed/manual cold consumers now pass
 independent audits of all 1,764 controls, 429 objects, six user products, sixteen
 artifact gates and two strict boots per host. The final 72,415-byte manual
-revision is undergoing its paired normal build and boot checks. Root installation
-and complete final image comparison remain pending.
+passes complete paired builds and boots. All 429 whole objects, four linked
+outputs, six user products and the complete 209,715,200-byte image agree across
+the pair. The twenty-file root projection is installed. Normal-root build,
+user/ABI, artifact checks, all 170 unchanged seed-reader/release-operation
+methods and both strict boots also pass. Exact method-name review combines
+153 retained seed-reader passes with seventeen native comparison passes after
+correcting their inherited producer sentinels. Every complete product equals the
+accepted pair. The raw kernel is 9,301,660 bytes. The
+[adoption record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/HOSTED-HEAP-ADOPTION.md) retains paired and root receipts.
+Earlier held observer and source-owner replays retain their `ffdbc419`
+checkpoint and original seed/reader guards.
 The existing historical release
 fixtures keep their recognized pre-ISO no-context contract; all sixteen unchanged
 methods pass on each host.
@@ -179,6 +188,9 @@ discovery, observer lifetimes and publication still precede the normal image
 recipe handoff. Three Python coordinators remain.
 
 ## Qualified mixed width seed installation, 2026-10-09
+
+This section records the preceding installed cohort. The 2026-10-10 heap
+adoption above carries its successors.
 
 The exact qualified `acbbd834` seed cohort is installed and pushed in
 commit `cf5976b8`. All fifteen files bind the twelve qualified tools, both
