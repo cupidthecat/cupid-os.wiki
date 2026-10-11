@@ -1,5 +1,31 @@
 # Toolchain bootstrap
 
+## Retained file stream groups, 2026-10-11
+
+The held host API captures retained regular files as one serialized group.
+Complete observer validation runs before and after capture; every file keeps
+its immediate parent, no-follow leaf, metadata and digest checks. Callback bytes
+remain provisional until success. Failure clears results and poisons the
+observer. Active capture rejects revalidation, closure, recursion and transaction
+borrowing, including validation through an existing borrower. Owners must
+outlive their borrowing transactions.
+
+Both complete Windows and Linux repository replays pass 144 new cases and all
+2,916 preceding API outcomes, with 340 legacy passes, twelve declared skips,
+48 alias methods and 87 strict checks. Independent review rereads every whole
+product and complete runtime result; twenty whole object pairs agree. Four
+unchanged-copy controls pass, forty altered-evidence controls reject, and seven
+malformed-patch or invalid-output preflights reject before compilation.
+
+The combined patch includes 35 logical sources and 26 helpers. Its fresh
+complete-owner probe still exceeds sixty seconds on both Windows UNC callers;
+that owner remains outside acceptance. Normal ownership remains 449 CupidBuild
+actions and three Python coordinators, with the same 99 producer inputs and
+fifteen installed seed files. Group replay uses `c2eabb95` and its original
+74,594-byte manual and exact kernel policy.
+[The implementation record](https://github.com/cupidthecat/cupid-os/blob/c2eabb95a088f938a66ec779fc4e94b1ce04844d/docs/bootstrap/NATIVE-RETAINED-STREAM-GROUP.md) carries source, complete receipts and
+reproduction commands.
+
 ## Source selection manual acceptance, 2026-10-11
 
 The current OS manual records temporary source selection, captured file and

@@ -28,6 +28,14 @@ Welcome to the **cupid-os** wiki! cupid-os is a modern, 32-bit operating system 
 
 ## Toolchain bootstrap
 
+The held retained-file group API passes both complete repository replays,
+3,060 API outcomes and 87 strict checks. Group capture preserves per-file
+parent, metadata and payload checks, with complete observer validation at both
+boundaries. Callback bytes remain provisional until success. The fresh complete
+input owner still exceeds sixty seconds on both Windows UNC callers and remains
+outside acceptance. [The group record](https://github.com/cupidthecat/cupid-os/blob/c2eabb95a088f938a66ec779fc4e94b1ce04844d/docs/bootstrap/NATIVE-RETAINED-STREAM-GROUP.md) includes complete evidence and
+replay instructions at `c2eabb95`.
+
 Cupid OS builds its active source with checked Cupid tools. The normal graph
 contains 449 CupidBuild actions and three Python coordinators across 452
 transforms. The installed `1d852023` seed pair carries the shared hosted heap
