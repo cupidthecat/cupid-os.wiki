@@ -1,5 +1,31 @@
 # Toolchain bootstrap
 
+## Shared source selection and bindings, 2026-10-10
+
+The held source-selection APIs retain an original request, selected parent
+and regular leaf without repeating full physical ancestor capture. They
+permanently reject publication borrowing. Complete retained observers still
+own root, metadata and payload validation. Captured file/parent comparisons
+and fresh request checks add no observations. Indexed lookup preserves
+older observations for full validation; checked Windows resolution reuses
+the existing wide calls with strict UTF-8 and normalized physical names.
+
+Both complete repository replays pass 862 new calls and all 2,054 preceding
+outcomes, for 2,916 current API calls. They preserve 340 legacy passes,
+twelve declared skips and 48 alias methods. All 83 strict checks pass.
+Independent review rereads 28 whole checked objects on Windows, 23 on Linux
+and sixteen checked programs per host. Nineteen whole object pairs agree.
+Complete runtime output, streams and case plans pass independent review;
+all twenty altered-product, stream, case, deadline and scope controls reject.
+
+The complete private input owner remains unqualified. Thirty Linux capacity
+calls and 222 owner-allocation failure checks pass, but both final Windows
+4,096-input UNC phase processes exceed sixty seconds. The accepted shared
+patch excludes that owner. All 99 producer inputs, fifteen installed seed
+files and the three Python coordinators retain their existing ownership.
+[The selection record](https://github.com/cupidthecat/cupid-os/blob/4dab700cb9f75ffbaabbe152d7a6aeb617683347/docs/bootstrap/NATIVE-SOURCE-SELECTION.md) keeps the complete
+patch, original receipts, fresh replays and failed investigation.
+
 ## Image-stage manual acceptance, 2026-10-10
 
 The installed manual now documents the held image-stage owner, its complete

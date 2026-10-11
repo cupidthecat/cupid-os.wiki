@@ -34,7 +34,12 @@ transforms. The installed `1d852023` seed pair carries the shared hosted heap
 after paired cold builds, complete product comparisons and strict boots.
 Normal-root build, seed-reader/release-operation and strict boot checks also
 pass. The held optional source-file owner passes both complete repository
-replays, with 382 new contracts and all 1,742 current API calls preserved.
+replays, preserving 382 new contracts and that packet's 1,742 API outcomes.
+The held shared-selection packet passes both complete repository replays,
+preserving all 2,916 current API outcomes and 83 strict checks. Temporary
+selectors reject publication borrowing; complete retained observers own
+custody. Full input-owner acceptance remains open after the final Windows
+UNC phase timeouts.
 The installed 73,655-byte manual documents the held file and image-stage
 APIs after paired and normal-root builds and six strict boots. The raw
 kernel is 9,302,900 bytes; only its exact policy row changes.
