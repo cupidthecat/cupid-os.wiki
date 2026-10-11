@@ -40,9 +40,11 @@ preserving all 2,916 current API outcomes and 83 strict checks. Temporary
 selectors reject publication borrowing; complete retained observers own
 custody. Full input-owner acceptance remains open after the final Windows
 UNC phase timeouts.
-The installed 73,655-byte manual documents the held file and image-stage
-APIs after paired and normal-root builds and six strict boots. The raw
-kernel is 9,302,900 bytes; only its exact policy row changes.
+The current 74,594-byte manual documents the held file, image-stage and
+source selection interfaces after paired and normal-root builds and six strict
+boots. The raw kernel is 9,303,840 bytes; only its exact policy row changes.
+The 939-byte manual growth adds 940 raw-kernel bytes after layout alignment.
+Source selection replays retain `4dab700c` for their original manual/policy guards.
 The separate image-stage owner preserves the command's complete missing-path
 rules and passes all 312 new calls plus both full repository replays. Complete
 image discovery, retained root sharing and native publication remain open.

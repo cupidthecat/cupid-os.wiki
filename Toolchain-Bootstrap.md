@@ -1,5 +1,28 @@
 # Toolchain bootstrap
 
+## Source selection manual acceptance, 2026-10-11
+
+The current OS manual records temporary source selection, captured file and
+parent comparisons, first-view construction and fresh original-request checks.
+Complete publication custody remains with retained observers. The complete
+input owner remains unqualified on Windows.
+
+Both complete host builds and normal-root acceptance pass. Independent review
+compares all 429 whole object pairs, four linked products, six user products and
+all 209,715,200 image bytes. All six strict boots, sixteen exact artifact gates
+per build and seventeen root policy methods pass. Only the embedded manual
+object changes; the other 428 objects retain their preceding bytes.
+
+The manual grows by 939 bytes to 74,594 bytes. The raw kernel grows by 940 bytes
+to 9,303,840 bytes, including one byte of layout alignment. Both ELF sizes stay
+unchanged. Only the raw-kernel policy row changes. The complete archives retain
+the failed execute-mode and alignment assumptions, twelve successful original
+measurement commands, corrections and full continued acceptance. Shared
+selection replays retain `4dab700c` for their original manual/policy guards.
+All 99 producer inputs, fifteen installed seed files and the three Python
+coordinators retain their accepted ownership.
+[The manual acceptance](https://github.com/cupidthecat/cupid-os/blob/9c4105c68f9823f76ac103757dbf70287ea881d5/docs/bootstrap/SOURCE-SELECTION-MANUAL.md) carries complete evidence.
+
 ## Shared source selection and bindings, 2026-10-10
 
 The held source-selection APIs retain an original request, selected parent
