@@ -37,8 +37,10 @@ pass. The held optional source-file owner passes both complete repository
 replays, with 382 new contracts and all 1,742 current API calls preserved.
 The installed 73,031-byte manual documents those held APIs after paired
 and normal-root builds and strict boots; the raw kernel is 9,302,276 bytes.
-Python parent-path compatibility, complete image discovery and native image
-publication remain open. [The bootstrap record](Toolchain-Bootstrap)
+The separate image-stage owner preserves the command's complete missing-path
+rules and passes all 312 new calls plus both full repository replays. Complete
+image discovery, retained root sharing and native publication remain open.
+[The bootstrap record](Toolchain-Bootstrap)
 contains reproduction commands, whole-product comparisons and remaining work.
 TempleOS remains read-only reference material and is excluded from progress counts.
 

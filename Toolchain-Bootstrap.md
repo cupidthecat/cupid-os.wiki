@@ -1,5 +1,34 @@
 # Toolchain bootstrap
 
+## Retained image-stage requests, 2026-10-10
+
+The held image-stage owner copies the complete original request. Present
+regular files retain the optional file owner's observations; missing views
+expose only the requested name. Missing parents may appear or change while
+the final leaf stays absent. Children of broken parent aliases remain
+missing on both hosts; children of regular-file parents remain missing
+on Windows and reject on Linux. Every borrowed view revalidates, and a
+failed view remains rejected after the earlier path state returns.
+
+Four native/Cupid callers pass 312 new calls: 150 successes and 162
+rejections. Thirty-six capacity calls retain all 4,096 distinct missing
+requests each. Both fresh repository replays preserve all 2,054 current
+API outcomes, 340 legacy passes with twelve declared skips and 48 alias
+methods. Twenty-four whole checked objects on Windows and nineteen on
+Linux, twelve complete checked programs per host, fifteen shared object
+pairs and all 69 strict checks pass independent review. The first
+summary's omitted alias object and four checks have a separate correction;
+its archive and original receipts retain their original bytes.
+
+The [implementation record](https://github.com/cupidthecat/cupid-os/blob/7765296f58ff1a52912a3d4e5b709544c640e68c/docs/bootstrap/NATIVE-SOURCE-STAGE.md)
+contains the combined unapplied patch, complete archives, reproduction
+commands and separate product verifier. Existing file-owner contracts,
+sixty-second runtime deadlines and Linux's 32 MiB/10,240-descriptor limits
+remain. Complete input discovery, root interning, distinct present-stage
+capacity and publication remain open. All 99 normal inputs, fifteen seed
+files, 449 CupidBuild actions and three Python coordinators keep their
+existing ownership. TempleOS stays read-only reference material.
+
 ## OS manual acceptance for retained source files, 2026-10-10
 
 The installed manual records the held required/optional source-file APIs,
