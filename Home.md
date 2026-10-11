@@ -1,6 +1,6 @@
 # cupid-os Wiki
 
-Welcome to the **cupid-os** wiki! cupid-os is a modern, 32-bit operating system written in C and x86 Assembly, combining clean design with nostalgic aesthetics. It runs entirely in ring 0 with no security boundaries — inspired by TempleOS and OsakaOS.
+**cupid-os** is a 32-bit operating system written in C and x86 assembly. Its ring-0 execution model and desktop draw on TempleOS and OsakaOS. The system does not isolate programs from the kernel.
 
 ---
 
@@ -8,21 +8,27 @@ Welcome to the **cupid-os** wiki! cupid-os is a modern, 32-bit operating system 
 
 | Page | Description |
 |------|-------------|
-| [Toolchain Bootstrap](Toolchain-Bootstrap) | Cupid tool ownership, checked seeds, tests and remaining self-hosting work |
 | [Getting Started](Getting-Started) | Build requirements, compiling, booting in QEMU |
+| [Real Hardware](Real-Hardware) | Flashing to USB/disk, BIOS/CSM setup, booting on physical PCs |
 | [Architecture](Architecture) | System overview, memory layout, boot sequence, component diagram |
-| [Shell Commands](Shell-Commands) | Full reference for all 24 built-in shell commands |
-| [CupidScript](CupidScript) | Scripting language guide — variables, loops, functions, examples |
-| [CupidC Compiler](CupidC-Compiler) | HolyC-inspired C compiler — JIT/AOT, inline assembly, kernel bindings |
-| [CupidC 2D Graphics Library](CupidC-2D-Graphics-Library) | Full API reference for the hardware-accelerated 2D graphics library |
+| [Shell Commands](Shell-Commands) | Full reference for built-ins and auto-discovered `/bin` / `/home/bin` commands |
+| [CupidScript](CupidScript) | Scripting language guide - variables, loops, functions, examples |
+| [CupidC Compiler](CupidC-Compiler) | HolyC-inspired C compiler - JIT/AOT, inline assembly, kernel bindings |
+| [Toolchain Bootstrap](Toolchain-Bootstrap) | Checked Cupid tools, staged rebuild, provenance, and fixed-point verification |
+| [CupidDoc CTXT](CupidDoc-CTXT) | TempleOS-inspired executable `.ctxt` documents in Notepad, including clickable code, links, trees, and sprite widgets |
+| [CupidASM Assembler](CupidASM-Assembler) | x86-32 assembler - Intel syntax, JIT/AOT, include files, kernel bindings |
+| [CupidC 2D Graphics Library](CupidC-2D-Graphics-Library) | API reference for the software-rendered 2D graphics library |
 | [User Programs](User-Programs) | Writing and deploying CupidC programs in /bin/ and /home/bin/ |
 | [Ed Editor](Ed-Editor) | How to use the built-in ed(1) line editor |
-| [Desktop Environment](Desktop-Environment) | VBE 640×480 32bpp graphics, window manager, mouse, terminal app |
+| [Desktop Environment](Desktop-Environment) | VBE 640x480 32bpp graphics, window manager, mouse, terminal app |
 | [Process Management](Process-Management) | Scheduler, context switching, process API |
 | [Filesystem](Filesystem) | VFS, RamFS, DevFS, FAT16, disk I/O, program loader |
 | [Disk Setup](Disk-Setup) | Creating and formatting FAT16 disk images for QEMU |
 | [ELF Programs](ELF-Programs) | Compiling, loading, and running ELF32 executables, syscall table API |
 | [Debugging](Debugging) | Serial console, memory safety, crash testing, assertions |
+| [USB](USB) | UHCI + EHCI host controllers, HID keyboard/mouse, hub class, mass storage (BBB + SCSI) |
+| [SMP](SMP) | SMP Tier 2: ACPI/MP discovery, per-CPU LAPIC timer, big kernel lock, IPI reschedule and cross-CPU call |
+| [Networking](Networking) | RTL8139 + E1000 drivers, TCP/UDP/ICMP/ARP/DHCP/DNS, BSD sockets, HTTP/HTTPS, SSH/Telnet |
 
 ---
 
@@ -48,17 +54,18 @@ preserving all 2,916 current API outcomes and 83 strict checks. Temporary
 selectors reject publication borrowing; complete retained observers own
 custody. Full input-owner acceptance remains open after the final Windows
 UNC phase timeouts.
-The current 74,594-byte manual documents the held file, image-stage and
-source selection interfaces after paired and normal-root builds and six strict
-boots. The raw kernel is 9,303,840 bytes; only its exact policy row changes.
-The 939-byte manual growth adds 940 raw-kernel bytes after layout alignment.
-Source selection replays retain `4dab700c` for their original manual/policy guards.
-The separate image-stage owner preserves the command's complete missing-path
-rules and passes all 312 new calls plus both full repository replays. Complete
-image discovery, retained root sharing and native publication remain open.
-[The bootstrap record](Toolchain-Bootstrap)
-contains reproduction commands, whole-product comparisons and remaining work.
-TempleOS remains read-only reference material and is excluded from progress counts.
+The current 75,963-byte manual covers held file, image-stage, source selection
+and retained stream group interfaces after paired and normal-root acceptance.
+All 429 whole object pairs and every byte of the complete image agree. All six
+strict SMP boots, sixteen exact artifact gates per build and seventeen root
+policy methods pass. The raw kernel has 9,305,208 bytes. Its growth is 1,368 bytes
+for 1,369 bytes of new text because padding shrinks by one byte. Only its exact
+policy row changes. Held group replays retain `c2eabb95`; shared-selection
+replays retain `4dab700c` for their original manual and policy guards.
+Complete image discovery, retained root sharing and native publication remain
+open. [The bootstrap record](Toolchain-Bootstrap) contains complete receipts,
+reproduction commands and remaining work. TempleOS stays read-only reference
+material and remains excluded from progress counts.
 
 ## System at a Glance
 
@@ -69,33 +76,39 @@ TempleOS remains read-only reference material and is excluded from progress coun
 │  Desktop │ Terminal │  Notepad  │   User Scripts    │
 │  (GUI)   │  (Shell) │  (Editor) │   (.cup files)    │
 ├──────────┴──────────┴───────────┴───────────────────┤
-│              Shell + CupidScript + CupidC           │
-│   40+ commands │ bash-like scripting │ C compiler   │
-│   colors │ pipes │ redirects │ jobs │ JIT + AOT     │
+│        Shell + Terminal + CupidScript + Tools       │
+│ 100+ cmds │ pipes │ redirects │ jobs │ SSH/Telnet    │
+│  completion │ ANSI/xterm │ browser │ source cmds     │
+├─────────────────────────────────────────────────────┤
+│              CupidC + CupidASM                      │
+│  C-like JIT/AOT │ x86 asm JIT/AOT │ kernel binds     │
 ├─────────────────────────────────────────────────────┤
 │       Virtual File System (VFS)                     │
-│   RamFS (/) │ DevFS (/dev) │ FAT16 (/home)          │
+│ RamFS (/) │ DevFS (/dev) │ FAT16 (/disk) │ homefs    │
+├─────────────────────────────────────────────────────┤
+│       Networking + TLS                              │
+│ RTL8139/E1000 │ TCP/UDP/DNS │ HTTPS │ sshd │ browser │
 ├─────────────────────────────────────────────────────┤
 │              Process Scheduler                      │
-│   Round-robin │ 10ms slices │ 32 kernel threads     │
+│   Round-robin │ 5ms ticks │ 32 kernel threads       │
 ├─────────────────────────────────────────────────────┤
 │              Window Manager (GUI)                   │
 │   16 windows │ z-order │ drag │ focus │ taskbar     │
 ├──────────┬──────────┬───────────┬───────────────────┤
 │ Keyboard │  Mouse   │   VBE     │    Serial         │
-│  (IRQ1)  │ (IRQ12)  │640×480    │   (COM1)          │
+│  (IRQ1)  │ (IRQ12)  │640x480    │   (COM1)          │
 ├──────────┴──────────┴───────────┴───────────────────┤
-│              FAT16 + Block Cache + ATA              │
-│   Block cache │ ATA/IDE PIO │ MBR partitions        │
+│       Storage + Media                               │
+│ FAT16 │ ISO9660 │ block cache │ USB MSC │ ATA PIO    │
 ├─────────────────────────────────────────────────────┤
 │              Memory Management                      │
 │   PMM bitmap │ Paging │ Heap + canaries │ Tracking  │
 ├─────────────────────────────────────────────────────┤
 │              IDT / IRQ / PIC / PIT                  │
-│   Interrupts │ Exceptions │ Timer (100Hz)           │
+│   Interrupts │ Exceptions │ Timer (200Hz)           │
 ├─────────────────────────────────────────────────────┤
 │              Bootloader (boot.asm)                  │
-│   Real mode → Protected mode │ GDT │ Load kernel    │
+│   Real mode -> Protected mode │ GDT │ Load kernel   │
 └─────────────────────────────────────────────────────┘
 ```
 
@@ -103,32 +116,42 @@ TempleOS remains read-only reference material and is excluded from progress coun
 
 ## Philosophy
 
-cupid-os embraces complete user empowerment:
+cupid-os deliberately exposes the machine to programs:
 
-- **No security boundaries** — all code runs in ring 0
-- **Direct hardware access** — no abstraction hiding the metal
-- **Full memory visibility** — no virtual memory restrictions
-- **Transparency** — every byte of the system is inspectable
+- All code runs in ring 0 without a security boundary between applications and the kernel.
+- Programs can access hardware directly.
+- Programs share the flat address space and can inspect kernel memory.
+- The source includes the operating system, desktop, languages, and build tools.
 
-This makes cupid-os ideal for learning how computers really work at the lowest level.
+This model is useful for operating-system experiments and low-level study, but it is not safe for untrusted code.
 
 ---
 
 ## Quick Start
 
+The repository includes a checked static i386 Linux seed and a checked native
+PE32 Windows execution seed. Linux runs the static seed directly. Native
+Windows builds run output-bearing CupidC, CupidASM, CupidObj, CupidLD, and
+CupidDis recipes from the PE32 seed. WSL still runs the Linux seed for
+fixed-point reconstruction and the complete published Toolchain contract
+cohort. The user ABI, artifact-size, and Toolchain manifest contracts run as
+checked native PE files. The last two still inspect Linux publication
+provenance.
+
 ```bash
 # Install dependencies (Ubuntu/Debian)
-sudo apt-get install nasm gcc make qemu-system-x86 dosfstools
+sudo apt-get install python3 make qemu-system-x86
 
 # Build
 make
 
 # Run (with serial output)
 make run
-
-# Run with FAT16 disk
-make run-disk
 ```
+
+On Windows, install GNU Make, Python 3, WSL with a Linux distribution, and
+QEMU. GCC, Clang, binutils, and NASM are needed only for explicit native
+development builds and comparison oracles.
 
 ---
 
@@ -137,44 +160,36 @@ make run-disk
 ```
 cupid-os/
 ├── boot/
-│   └── boot.asm              # Bootloader (real → protected mode)
+│   └── boot.asm              # Bootloader (real -> protected mode)
 ├── kernel/
-│   ├── kernel.c/h             # Main kernel, VGA init, entry point
-│   ├── shell.c/h              # Shell with 38 commands + CWD
-│   ├── vfs.c/h                # Virtual File System core
-│   ├── ramfs.c/h              # In-memory filesystem (RamFS)
-│   ├── devfs.c/h              # Device filesystem (DevFS)
-│   ├── fat16_vfs.c/h          # FAT16 VFS wrapper
-│   ├── exec.c/h               # CUPD program loader
-│   ├── cupidscript*.c/h       # CupidScript scripting language
-│   ├── cupidc.h/c             # CupidC compiler (JIT/AOT driver)
-│   ├── cupidc_lex.c           # CupidC lexer (tokenizer)
-│   ├── cupidc_parse.c         # CupidC parser + x86 code gen
-│   ├── cupidc_elf.c           # CupidC ELF32 binary writer
-│   ├── cupidscript_streams.c/h # Stream system (pipes, fd table)
-│   ├── cupidscript_strings.c  # Advanced string operations
-│   ├── cupidscript_arrays.c/h # Arrays & associative arrays
-│   ├── cupidscript_jobs.c/h   # Background job management
-│   ├── terminal_ansi.c/h      # ANSI escape sequence parser
-│   ├── ed.c/h                 # Ed line editor
-│   ├── process.c/h            # Process scheduler
-│   ├── context_switch.asm     # Assembly context switch
-│   ├── memory.c/h             # Heap, PMM, canaries
-│   ├── fat16.c/h              # FAT16 filesystem driver
-│   ├── gui.c/h                # Window manager
-│   ├── desktop.c/h            # Desktop environment
-│   ├── graphics.c/h           # Drawing primitives
-│   ├── terminal_app.c/h       # GUI terminal
-│   ├── notepad.c/h            # Notepad application (VFS file dialog)
-│   └── ...                    # IDT, IRQ, PIC, panic, etc.
+│   ├── core/                  # kmain, panic, process, scheduler, syscall
+│   ├── cpu/                   # IDT/IRQ/PIC, FPU/SSE, libm, ksyms
+│   ├── fs/                    # VFS, FAT16, ISO9660, ramfs, devfs, homefs
+│   ├── gfx/                   # gfx2d, BMP/PNG/JPEG, fontsys, TTF
+│   ├── gui/                   # window manager, desktop, terminal, ANSI
+│   ├── lang/                  # shell, CupidC, CupidASM, CupidScript, ssh_io
+│   ├── network/               # ARP/IP/ICMP/UDP/TCP/DHCP/DNS/sockets/sshd
+│   ├── tls/                   # TLS records, handshake, CA bundle
+│   ├── crypto/                # AES/ChaCha/RSA/P-256/X25519/X.509 helpers
+│   ├── audio/                 # AC97, mixer, OPL3, MIDI/MUS
+│   ├── doom/                  # doomgeneric port and platform shim
+│   ├── mm/                    # heap, paging, swap
+│   ├── smp/                   # AP bringup, LAPIC/IOAPIC, BKL
+│   └── usb/                   # UHCI/EHCI, HID, hubs, mass storage
 ├── drivers/
-│   ├── keyboard.c/h           # PS/2 keyboard (IRQ1)
-│   ├── mouse.c/h              # PS/2 mouse (IRQ12)
-│   ├── vga.c/h                # VBE 640×480 32bpp
-│   ├── ata.c/h                # ATA/IDE disk
-│   ├── serial.c/h             # COM1 serial port
-│   ├── timer.c/h + pit.c/h    # PIT timer
-│   └── speaker.c/h            # PC speaker
+│   ├── keyboard.cc/h           # PS/2 keyboard (IRQ1)
+│   ├── mouse.cc/h              # PS/2 mouse (IRQ12)
+│   ├── vga.cc/h                # VBE 640x480 32bpp
+│   ├── ata.cc/h                # ATA/IDE disk
+│   ├── serial.cc/h            # COM1 serial port
+│   ├── timer.cc/h + pit.cc/h   # PIT timer
+│   ├── rtl8139.cc/h            # Realtek NIC
+│   ├── e1000.cc/h              # Intel NIC
+│   └── speaker.cc/h            # PC speaker
+├── bin/
+│   ├── browser.cc + browser/  # render-pipeline browser
+│   ├── ssh.cc, telnet.cc      # remote terminal clients
+│   └── *.cc                   # source-backed shell commands
 ├── docs/plans/                # Design documents
 ├── link.ld                    # Linker script
 ├── Makefile                   # Build system
