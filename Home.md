@@ -35,8 +35,9 @@ after paired cold builds, complete product comparisons and strict boots.
 Normal-root build, seed-reader/release-operation and strict boot checks also
 pass. The held optional source-file owner passes both complete repository
 replays, with 382 new contracts and all 1,742 current API calls preserved.
-The installed 73,031-byte manual documents those held APIs after paired
-and normal-root builds and strict boots; the raw kernel is 9,302,276 bytes.
+The installed 73,655-byte manual documents the held file and image-stage
+APIs after paired and normal-root builds and six strict boots. The raw
+kernel is 9,302,900 bytes; only its exact policy row changes.
 The separate image-stage owner preserves the command's complete missing-path
 rules and passes all 312 new calls plus both full repository replays. Complete
 image discovery, retained root sharing and native publication remain open.

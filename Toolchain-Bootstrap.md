@@ -1,5 +1,28 @@
 # Toolchain bootstrap
 
+## Image-stage manual acceptance, 2026-10-10
+
+The installed manual now documents the held image-stage owner, its complete
+missing-path checks, copied request names, borrowed views and permanent
+rejection after failed validation. It distinguishes that contract from
+the optional file owner's first-absence contract.
+
+Windows, Linux and the normal root pass complete builds, users/ABI, all
+sixteen exact artifact gates and six strict boots. Every whole object,
+linked product, user product and complete 200 MiB image agrees. Only the
+embedded manual object changes; all 428 other production objects and
+six user products retain their previous bytes. The root also passes all
+seventeen unchanged artifact-policy methods.
+
+The manual grows by 624 bytes to 73,655 bytes and the raw kernel to
+9,302,900 bytes. Both ELF sizes stay unchanged. Only the raw-kernel
+policy row changes; the other fifteen rows remain exact. Complete
+[manual acceptance](https://github.com/cupidthecat/cupid-os/blob/b0dfb62a833cb063df713a6fb7c806aeef772f71/docs/bootstrap/SOURCE-STAGE-MANUAL.md) retains the paired
+and root receipts. The stage replay retains `7765296f`; the optional
+replay retains `76f345f9`. Installed tools, all 99 producer inputs and
+the three Python coordinators remain unchanged. Full input discovery
+and native image publication remain open.
+
 ## Retained image-stage requests, 2026-10-10
 
 The held image-stage owner copies the complete original request. Present
