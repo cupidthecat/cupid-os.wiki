@@ -1,10 +1,10 @@
 # Ed Editor
 
-cupid-os includes a faithful implementation of the classic Unix `ed(1)` line editor, written entirely in CupidC. Ed operates in-memory and can read/write files through the VFS (both ramfs and FAT16 disk).
+cupid-os includes an implementation of the Unix `ed(1)` line editor written in CupidC. Ed keeps its editing buffer in memory and reads or writes files through the VFS, including ramfs and FAT16.
 
 ## Implementation
 
-Ed is implemented as a CupidC program at `bin/ed.cc`. It is automatically embedded into the kernel image at build time and is available as `/bin/ed.cc` in the in-memory filesystem. When you type `ed` at the shell prompt, the auto-discovery system finds `/bin/ed.cc` and JIT-compiles it.
+The source is `bin/ed.cc`. The build embeds it as `/bin/ed.cc` in the in-memory filesystem. When `ed` is entered at the shell prompt, command discovery finds that file and JIT-compiles it.
 
 Source: `bin/ed.cc` (~900 lines of CupidC)
 
@@ -41,7 +41,7 @@ q                       # Quit
 ```
 > ed myfile.txt
 3                       # Print line count (shows "3")
-1,3p                    # Print lines 1–3
+1,3p                    # Print lines 1-3
 Hello, CupidOS!
 This is my first file.
 Line three.
@@ -152,7 +152,7 @@ Files are read and written through the VFS layer, supporting both the in-memory 
 
 | Command | Description |
 |---------|-------------|
-| `k<x>` | Mark current line with letter x (a–z) |
+| `k<x>` | Mark current line with letter x (a-z) |
 | `H` | Toggle verbose error messages |
 | `h` | Show last error message |
 | `q` | Quit (warns if unsaved) |
@@ -229,7 +229,7 @@ Done!
 | Maximum lines | 1024 |
 | Maximum line length | 256 characters |
 | Undo levels | 1 (single undo) |
-| Marks | 26 (a–z) |
+| Marks | 26 (a-z) |
 
 ---
 

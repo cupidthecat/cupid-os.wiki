@@ -1,40 +1,6 @@
 # Filesystem
 
-## FAT16 reserved cluster boundary, 2026-10-06
-
-The allocator's exclusive limit is the smaller of the represented data extent
-and `0xfff0`. Cluster `0xffef` remains usable; reserved numbers cannot satisfy
-an exhausted volume. Lowest-free selection, one read per scanned FAT sector
-and updating every FAT copy remain the allocation contract.
-
-The maximum-volume regression occupies every usable entry and leaves reserved
-entries free. The allocator reports exhaustion after 256 reads and no writes;
-allocating the final usable cluster takes 258 reads and two writes. All fifteen
-methods pass through native and Cupid-built callers on Windows and Linux.
-The controlled HomeFS replacement retains its exact FAT bytes and makes
-9,708 reads and 634 writes.
-
-[Commit a2e97f97](https://github.com/cupidthecat/cupid-os/commit/a2e97f9746d722c72581b569f82950db01979fe8) includes the source change, tests and embedded
-manual. Both normal build derivatives produce identical complete 200 MiB
-images and pass four strict four-CPU ls/SMP and feature 17 ISO sessions.
-See [the evidence and retained failures](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/FAT16-RESERVED-CLUSTERS.md).
-
-## FAT16 free-cluster allocation, 2026-10-05
-
-`kernel/fs/fat16.cc` allocates the lowest free data cluster by reading each
-examined FAT sector once and inspecting its little-endian entries in memory.
-Reserved entries and unused tail padding are excluded. Invalid geometry or a
-failed scan read returns allocation failure before marking an entry. The
-existing marking helper updates each FAT copy and reports copy-write failures.
-
-HomeFS still reserves its container, writes and syncs a replacement chain,
-publishes the directory entry, then releases the old chain. Sector scanning
-reduces read calls during this replacement without adding an allocation hint
-or shared cache. Native and Cupid-built tests cover ordinary allocation,
-storage faults and invalid geometry on both hosts. See
-[ADR 0425](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/adr/0425-scan-fat16-free-clusters-by-sector.md).
-
-cupid-os implements a Linux-style **Virtual File System (VFS)** that provides a unified file API across multiple filesystem types. The VFS enables a hierarchical directory structure (`/home`, `/dev`, `/tmp`, `/bin`) with three backend drivers: RamFS for in-memory storage, DevFS for device files, and a FAT16 wrapper for persistent disk storage.
+Cupid OS uses a Linux-style **Virtual File System (VFS)** to expose one file API across several filesystem types. The directory tree contains RamFS boot files, DevFS devices, raw FAT16 at `/disk`, and HomeFS at `/home`. HomeFS stores its logical tree in `/disk/HOMEFS.SYS`; direct FAT16 at `/home` is a fallback used only when the HomeFS mount fails.
 
 ---
 
@@ -51,27 +17,36 @@ cupid-os implements a Linux-style **Virtual File System (VFS)** that provides a 
 │   Mount table │ FD table │ Path resolution       │
 ├────────────┬────────────┬────────────────────────┤
 │   RamFS    │   DevFS    │   FAT16 VFS Wrapper    │
-│ (ramfs.c)  │ (devfs.c)  │   (fat16_vfs.c)        │
+│ (ramfs.cc)  │ (devfs.cc)  │   (fat16_vfs.cc)        │
 │            │            ├────────────────────────┤
 │ /          │ /dev       │   FAT16 Driver         │
-│ /bin       │            │   (fat16.c)            │
+│ /bin       │            │   (fat16.cc)           │
 │ /tmp       │            ├────────────────────────┤
 │            │            │   Block Cache (LRU)    │
-│            │            │   (blockcache.c)       │
+│            │            │   (blockcache.cc)       │
 │            │            ├────────────────────────┤
 │            │            │   Block Device Layer   │
-│            │            │   (blockdev.c)         │
+│            │            │   (blockdev.cc)         │
 │            │            ├────────────────────────┤
 │            │            │   ATA/IDE PIO Driver   │
-│            │            │   (ata.c)              │
+│            │            │   (ata.cc)              │
 └────────────┴────────────┴────────────────────────┘
+```
+
+Runtime mount ownership is:
+
+```text
+RamFS   -> /
+DevFS   -> /dev
+FAT16   -> /disk
+homefs  -> /home  (backed by /disk/HOMEFS.SYS)
 ```
 
 ---
 
 ## VFS Layer
 
-The VFS (`kernel/vfs.c/h`) is the top-level abstraction providing a unified file API. All applications - shell, notepad, program loader - use VFS calls exclusively.
+The VFS implementation is in `kernel/fs/vfs.cc/h`. The shell, Notepad, and program loader access files through this API.
 
 ### Features
 
@@ -80,6 +55,7 @@ The VFS (`kernel/vfs.c/h`) is the top-level abstraction providing a unified file
 - **Path resolution** - longest-prefix match finds the correct filesystem
 - **Current working directory** - shell tracks CWD for relative paths
 - **Pluggable backends** - any filesystem implementing `vfs_fs_ops_t` can be mounted
+- **Native rename** - same-mount replacement is delegated to the filesystem; cross-mount requests return `VFS_EXDEV`
 
 ### Mount Points
 
@@ -87,7 +63,8 @@ The VFS (`kernel/vfs.c/h`) is the top-level abstraction providing a unified file
 |------|-----------|---------|
 | `/` | RamFS | Root filesystem, boot-time files |
 | `/dev` | DevFS | Device special files |
-| `/home` | FAT16 | User files on ATA disk |
+| `/disk` | FAT16 | Raw files in the disk partition |
+| `/home` | HomeFS | Persistent logical tree backed by `/disk/HOMEFS.SYS` |
 | `/bin` | RamFS | System programs (subdirectory of root) |
 | `/tmp` | RamFS | Temporary files (subdirectory of root) |
 
@@ -97,7 +74,9 @@ The VFS (`kernel/vfs.c/h`) is the top-level abstraction providing a unified file
 /                        (RamFS root)
 ├── bin/                 (system programs - future)
 ├── tmp/                 (temporary files)
-├── home/                (FAT16 - persistent user files on disk)
+├── disk/                (raw FAT16 partition)
+│   └── HOMEFS.SYS       (homefs backing container)
+├── home/                (persistent homefs logical tree)
 │   ├── HELLO.TXT
 │   ├── SCRIPT.CUP
 │   └── ...
@@ -124,6 +103,7 @@ The VFS (`kernel/vfs.c/h`) is the top-level abstraction providing a unified file
 | `vfs_readdir(fd, dirent)` | Read next directory entry |
 | `vfs_mkdir(path)` | Create a directory |
 | `vfs_unlink(path)` | Delete a file |
+| `vfs_rename(old_path, new_path)` | Rename or replace within one mount |
 
 ### Open Flags
 
@@ -141,10 +121,10 @@ The VFS (`kernel/vfs.c/h`) is the top-level abstraction providing a unified file
 When `vfs_open("/home/README.TXT", O_RDONLY)` is called:
 
 1. **Longest prefix match** - scan mount table for best match
-   - `/home` matches → FAT16 filesystem
+   - `/home` matches -> homefs
 2. **Calculate relative path** - strip mount prefix
-   - `/home/README.TXT` → `README.TXT`
-3. **Call filesystem driver** - `fat16_vfs_open(fs_data, "README.TXT", ...)`
+   - `/home/README.TXT` -> `README.TXT`
+3. **Call filesystem driver** - `homefs_open(fs_data, "README.TXT", ...)`
 4. **Allocate file descriptor** - wrap in VFS fd and return to caller
 
 ### Error Codes
@@ -155,8 +135,12 @@ When `vfs_open("/home/README.TXT", O_RDONLY)` is called:
 | -2 | `VFS_ENOENT` | No such file or directory |
 | -5 | `VFS_EIO` | I/O error |
 | -12 | `VFS_ENOMEM` | Out of memory |
+| -13 | `VFS_EACCES` | Access denied |
+| -16 | `VFS_EBUSY` | A live handle or owner blocks the operation |
 | -17 | `VFS_EEXIST` | File already exists |
+| -18 | `VFS_EXDEV` | Rename crosses mount boundaries |
 | -20 | `VFS_ENOTDIR` | Not a directory |
+| -21 | `VFS_EISDIR` | A file operation selected a directory |
 | -22 | `VFS_EINVAL` | Invalid argument |
 | -24 | `VFS_EMFILE` | Too many open files |
 | -28 | `VFS_ENOSPC` | No space left |
@@ -164,7 +148,7 @@ When `vfs_open("/home/README.TXT", O_RDONLY)` is called:
 
 ### VFS Helpers
 
-High-level convenience functions for common file I/O patterns. These wrap the low-level `vfs_open` / `vfs_read` / `vfs_write` / `vfs_close` sequence into single calls. Defined in `kernel/vfs_helpers.c/h` and available as CupidC bindings.
+The helpers in `kernel/fs/vfs_helpers.cc/h` wrap common `vfs_open`, `vfs_read`, `vfs_write`, and `vfs_close` sequences in single calls. They are also available as CupidC bindings.
 
 | Function | Description |
 |----------|-------------|
@@ -172,8 +156,9 @@ High-level convenience functions for common file I/O patterns. These wrap the lo
 | `vfs_write_all(path, buffer, size)` | Write buffer to file (creates or truncates). Returns bytes written, or negative VFS error. |
 | `vfs_read_text(path, buffer, max_size)` | Read file as null-terminated string. Reserves 1 byte for `\0`. Returns string length. |
 | `vfs_write_text(path, text)` | Write null-terminated string to file. Returns bytes written (excluding null). |
+| `vfs_copy_file(source, destination)` | Copy one regular file and include destination close in the result. |
 
-**Error handling:** All functions return `>= 0` on success, negative VFS error codes on failure (e.g., `VFS_ENOENT`, `VFS_EIO`, `VFS_ENOSPC`). File descriptors are always properly closed, even on error paths.
+All helpers return `>= 0` on success and a negative VFS error code on failure, such as `VFS_ENOENT`, `VFS_EIO`, or `VFS_ENOSPC`. They close file descriptors on both success and error paths, and a failed destination close makes a write or copy fail rather than hiding the commit error.
 
 **Example (CupidC):**
 ```c
@@ -201,7 +186,7 @@ void main() {
 
 ## RamFS
 
-The RAM filesystem (`kernel/ramfs.c/h`) provides an in-memory directory tree used for the root filesystem and temporary storage.
+The RAM filesystem (`kernel/fs/ramfs.cc/h`) provides an in-memory directory tree used for the root filesystem and temporary storage.
 
 ### Features
 
@@ -237,7 +222,7 @@ ramfs_node_t {
 
 ## DevFS
 
-The device filesystem (`kernel/devfs.c/h`) exposes hardware and pseudo-devices as regular files under `/dev`.
+The device filesystem (`kernel/fs/devfs.cc/h`) exposes hardware and pseudo-devices as regular files under `/dev`.
 
 ### Built-in Devices
 
@@ -262,25 +247,27 @@ The device filesystem (`kernel/devfs.c/h`) exposes hardware and pseudo-devices a
 
 ## FAT16 VFS Wrapper
 
-The FAT16 VFS wrapper (`kernel/fat16_vfs.c/h`) adapts the existing FAT16 driver to the VFS interface, making disk files accessible through the unified API.
+The FAT16 VFS wrapper (`kernel/fs/fat16_vfs.cc/h`) adapts the existing FAT16 driver to the VFS interface, making raw disk files accessible at `/disk`. HomeFS separately serializes `/home` into `/disk/HOMEFS.SYS`.
 
 ### How It Works
 
-- `fat16_vfs_open()` wraps `fat16_open()` for reading
+- `fat16_vfs_open()` maps checked missing-file, handle-pool, I/O, invalid-name, and busy results
 - `fat16_vfs_readdir()` uses `fat16_enumerate_root()` to list directory entries
 - `fat16_vfs_unlink()` wraps `fat16_delete_file()`
 - Read operations wrap `fat16_read()` with position tracking
+- Buffered writes publish on close and leave the old entry in place when publication fails
+- Open handles retain the exact directory sector and slot, so replacement and deletion cannot invalidate a live reader
 
 ### Limitations
 
 | Feature | Status |
 |---------|--------|
-| Read files | ✅ via VFS |
-| List directory | ✅ via VFS readdir |
-| Delete files | ✅ via VFS unlink |
-| Write files | ⚠️ Fallback to `fat16_write_file()` |
-| Subdirectories | ❌ (root directory only) |
-| Long filenames | ❌ (8.3 format only) |
+| Read files | Supported through VFS |
+| List directory | Supported through VFS `readdir` |
+| Delete files | Supported through VFS `unlink` |
+| Write files | Buffered through VFS and committed by `fat16_write_file()` on close |
+| Subdirectories | Exactly one directory component is supported |
+| Long filenames | Not supported; 8.3 format only |
 
 ### Filename Rules
 
@@ -289,17 +276,42 @@ The FAT16 VFS wrapper (`kernel/fat16_vfs.c/h`) adapts the existing FAT16 driver 
 - No spaces or special characters
 - Examples: `HELLO.TXT`, `SCRIPT.CUP`, `DATA.BIN`
 
+FAT mutations use an ordered publication rule. New file data and its cluster
+chain are synced before the directory entry names them. Replacement frees the
+old chain only after the new entry is durable. Deletion flushes the deleted
+entry before it frees the detached chain, and directory creation initializes
+the new directory before its parent entry becomes visible. A failed directory
+sync restores the previous sector when possible.
+
+## HomeFS
+
+HomeFS serializes a nested logical tree into the FAT16 `HOMEFS.SYS` container.
+Mounting an existing malformed container fails instead of importing a fresh
+tree over it. The decoder checks sizes, names, duplicate siblings, exact input
+consumption, and a 32-level depth limit.
+
+Only one HomeFS mount may own the container. Mount reserves `HOMEFS.SYS`, so a
+live raw FAT handle blocks the mount and raw writes, deletion, or write-capable
+opens through `/disk/HOMEFS.SYS` fail while HomeFS is active. Unmount flushes
+the tree before releasing that reservation.
+
+Related mutations can use `homefs_batch_begin()` and `homefs_batch_end()`.
+Batches may nest. Intermediate operations update the live tree and mark it
+dirty; the outermost end performs one durable container publish and returns
+its result. An unmatched end fails, and HomeFS cannot unmount with a batch
+open.
+
 ---
 
 ## Program Loader
 
-The program loader (`kernel/exec.c/h`) loads and runs executables from the VFS. It supports two binary formats with automatic detection based on the first 4 bytes of the file.
+The program loader (`kernel/lang/exec.cc/h`) loads and runs executables from the VFS. It supports two binary formats with automatic detection based on the first 4 bytes of the file.
 
 ### Supported Formats
 
 | Format | Magic Bytes | Description |
 |--------|-------------|-------------|
-| **ELF32** | `7F 45 4C 46` (`\x7FELF`) | Standard i386 ELF executables, compiled with GCC/Clang |
+| **ELF32** | `7F 45 4C 46` (`\x7FELF`) | Static i386 ELF executables; the repository examples compile with the checked CupidC seed and link with the checked CupidLD seed |
 | **CUPD** | `43 55 50 44` (`CUPD`) | CupidOS flat binary format (legacy) |
 
 ### Format Detection
@@ -312,16 +324,16 @@ exec("/home/hello", "hello")
 │ Read first 4 bytes  │
 └────┬────────────────┘
      │
-     ├─ 0x7F 'E' 'L' 'F'  → elf_exec()   (ELF32 loader)
+     ├─ 0x7F 'E' 'L' 'F'  -> elf_exec()   (ELF32 loader)
      │
-     ├─ 0x43555044 (CUPD)  → cupd_exec()  (CUPD loader)
+     ├─ 0x43555044 (CUPD)  -> cupd_exec()  (CUPD loader)
      │
-     └─ anything else      → VFS_EINVAL
+     └─ anything else      -> VFS_EINVAL
 ```
 
 ### ELF32 Programs (Primary Format)
 
-ELF is the recommended format. Programs are compiled with a standard GCC cross-compiler and receive a **syscall table** pointer as their first argument. See the full [ELF Programs](ELF-Programs) wiki page for compiling, API reference, and examples.
+ELF is the primary binary format. Checked CupidC compiles the hosted examples to relocatable objects, CupidLD links them, and each program receives a **syscall table** pointer as its first argument. See [ELF Programs](ELF-Programs) for compilation instructions, the API reference, and examples.
 
 **Quick example:**
 
@@ -337,14 +349,13 @@ void _start(cupid_syscall_table_t *sys) {
 
 **Loading process (ELF):**
 
-1. Open file via `vfs_open(path, O_RDONLY)`
-2. Read and validate 52-byte ELF header (architecture, class, endianness)
-3. Read program headers, find all `PT_LOAD` segments
-4. Compute virtual address range (`min_vaddr` → `max_vaddr`)
-5. Reserve physical pages via `pmm_reserve_region()` (identity-mapped)
-6. Zero the entire region, then load each segment to its `p_vaddr`
-7. Create a process with `process_create_with_arg()`, passing the syscall table
-8. Process runs as a normal scheduled kernel thread
+1. Stat and open the file, then validate its ELF32/i386/static header and table bounds
+2. Validate every `PT_LOAD`, executable entry, alignment, file range, and accepted fixed arena
+3. Read the complete zero-initialized image into bounded staging memory
+4. Claim the exclusive external-arena lease when that profile is selected
+5. Commit the staged bytes to their identity-mapped virtual addresses
+6. Call `process_create_with_arg_image_ex()` to transfer image/lease ownership atomically with process publication
+7. Process runs as a normal scheduled kernel thread; cleanup releases the lease, not the permanently reserved pages
 
 ### CUPD Programs (Legacy Format)
 
@@ -387,11 +398,11 @@ CUPD is the original CupidOS flat binary format with a simple 20-byte header.
 
 ## Legacy Disk I/O Stack
 
-The VFS sits on top of the existing disk I/O stack, which remains unchanged.
+The VFS sits on top of the legacy disk I/O stack.
 
 ### Block Device Layer
 
-The block device abstraction (`kernel/blockdev.c`) provides a uniform interface between the filesystem and disk driver.
+The block device abstraction (`kernel/fs/blockdev.cc`) provides a uniform interface between the filesystem and disk driver.
 
 | Function | Description |
 |----------|-------------|
@@ -401,7 +412,7 @@ The block device abstraction (`kernel/blockdev.c`) provides a uniform interface 
 
 ### Block Cache
 
-An LRU (Least Recently Used) write-back cache (`kernel/blockcache.c`) sits between the block device layer and the ATA driver.
+An LRU (Least Recently Used) write-back cache (`kernel/fs/blockcache.cc`) sits between the block device layer and the ATA driver.
 
 | Parameter | Value |
 |-----------|-------|
@@ -413,23 +424,23 @@ An LRU (Least Recently Used) write-back cache (`kernel/blockcache.c`) sits betwe
 How it works:
 
 1. **Read hit**: Return cached sector immediately (no disk I/O)
-2. **Read miss**: Read from disk, store in cache, evict LRU if full
+2. **Read miss**: Write back a dirty victim, then read the incoming sector into scratch storage before changing the entry's LBA or bytes
 3. **Write**: Mark cache entry as dirty, actual write deferred
-4. **Sync**: Flush all dirty entries to disk
-5. **Eviction**: When a dirty entry is evicted, it's written to disk first
+4. **Sync**: Flush all dirty entries and return a device error to the caller
+5. **Failure**: A failed write keeps the old dirty entry; a failed read keeps the old identity and successfully written-back bytes
 
 ### ATA/IDE Driver
 
-The ATA driver (`drivers/ata.c`) implements PIO (Programmed I/O) mode for IDE disk access.
+The ATA driver (`drivers/ata.cc`) implements PIO (Programmed I/O) mode for IDE disk access.
 
 | Feature | Status |
 |---------|--------|
-| PIO read | ✅ |
-| PIO write | ✅ |
-| Identify device | ✅ |
-| DMA | ❌ |
-| ATAPI/CD | ❌ |
-| Secondary channel | ❌ |
+| PIO read | Supported |
+| PIO write | Supported |
+| Identify device | Supported |
+| DMA | Not supported |
+| ATAPI/CD | Not supported |
+| Secondary channel | Not supported |
 
 ---
 
@@ -443,21 +454,21 @@ The ATA driver (`drivers/ata.c`) implements PIO (Programmed I/O) mode for IDE di
 | `pwd` | `pwd` | Print current working directory |
 | `ls` | `ls [path]` | List files in current directory (or given path) |
 | `cat` | `cat <file>` | Display file contents (supports VFS paths) |
+| `mkdir` | `mkdir <dir...>` | Create one or more directories |
+| `rm` | `rm <file...>` | Delete files |
+| `touch` | `touch <file...>` | Create empty files or update timestamps |
+| `cp` | `cp <source> <dest>` | Copy a file |
+| `mv` | `mv <source> <dest>` | Move/rename a file |
+| `find` | `find [path] [name]` | Search a directory tree |
+| `grep` | `grep <pattern> <path...>` | Search file contents |
 | `mount` | `mount` | Show all mounted filesystems |
-| `vls` | `vls [path]` | List files at an absolute VFS path |
-| `vcat` | `vcat <path>` | Display file at an absolute VFS path |
-| `vstat` | `vstat <path>` | Show file/directory info (type, size) |
-| `vmkdir` | `vmkdir <path>` | Create a directory |
-| `vrm` | `vrm <path>` | Delete a file |
-| `vwrite` | `vwrite <path> <text>` | Write text to a file |
+| `umount` | `umount <target>` | Unmount a filesystem |
 | `exec` | `exec <path>` | Load and run a CUPD executable |
 
 ### Legacy Disk Commands
 
 | Command | Description |
 |---------|-------------|
-| `lsdisk` | List files on FAT16 disk directly |
-| `catdisk <file>` | Read a file from FAT16 disk directly |
 | `sync` | Flush block cache to disk |
 | `cachestats` | Show block cache hit/miss statistics |
 
@@ -491,11 +502,12 @@ MOTD.txt
 Mounted filesystems:
   /       ramfs
   /dev    devfs
-  /home   fat16
+  /disk   fat16
+  /home   homefs
 
-/> vmkdir /tmp/test
-/> vwrite /tmp/test/hello.txt Hello World
-/> vcat /tmp/test/hello.txt
+/> mkdir /tmp/test
+/> echo Hello World > /tmp/test/hello.txt
+/> cat /tmp/test/hello.txt
 Hello World
 ```
 
@@ -510,7 +522,7 @@ The Notepad application uses VFS for its file dialog, open, and save operations:
 - **Double-click** a file to open it, or a directory to enter it
 - **Open** reads file contents via `vfs_open()` / `vfs_read()` / `vfs_close()`
 - **Save** writes via `vfs_open(O_WRONLY | O_CREAT | O_TRUNC)` / `vfs_write()` / `vfs_close()`
-- Saving to `/home` persists data to the ATA disk through the FAT16 VFS wrapper
+- Saving to `/home` updates HomeFS, which persists through `/disk/HOMEFS.SYS`
 
 ---
 

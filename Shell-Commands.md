@@ -1,8 +1,8 @@
 # Shell Commands
 
-cupid-os provides shell commands through a mix of built-in functions and auto-discovered CupidC programs in `/bin/`. The shell features command history (arrow up/down), tab completion for commands and filenames, current working directory tracking, prompt display showing the CWD, and ANSI terminal color support.
+cupid-os shell commands come from built-in functions and discovered CupidC programs in `/bin/` and `/home/bin/`. The shell supports command history, context-aware completion for commands and paths, current-directory tracking, pipes, redirects, and ANSI terminal colors.
 
-Commands marked with _(CupidC)_ are user programs in `/bin/` that are JIT-compiled when invoked. See [User Programs](User-Programs) for how to write your own.
+Commands marked with _(CupidC)_ are programs in `/bin/` that are JIT-compiled when invoked. See [User Programs](User-Programs) for authoring instructions.
 
 ---
 
@@ -24,6 +24,23 @@ Commands marked with _(CupidC)_ are user programs in `/bin/` that are JIT-compil
 | `cupidfetch` | `cupidfetch` | Show system info with ASCII art (includes date/time) |
 | `godspeak` | `godspeak` | Print one random word from `/god/Vocab.DD` in GodSpeak format _(CupidC)_ |
 | `godsong` | `godsong [seed]` | Play a TempleOS-inspired randomized PC speaker melody _(CupidC)_ |
+| `fontswitch` | `fontswitch` | GUI font picker for bundled/user TTF faces and bitmap fallback _(CupidC)_ |
+
+### Networking, Remote Shells, and Browser
+
+| Command | Usage | Description |
+|---------|-------|-------------|
+| `ifconfig` | `ifconfig` | Show primary NIC address, gateway, DNS, MAC, link, and counters _(CupidC)_ |
+| `arp` | `arp` | Show ARP cache _(CupidC)_ |
+| `ping` | `ping <host-or-ip>` | ICMP echo test _(CupidC)_ |
+| `resolve` | `resolve <host>` | DNS A-record lookup _(CupidC)_ |
+| `netstat` | `netstat` | Show socket table state _(CupidC)_ |
+| `curl` | `curl [opts] <url>` | HTTP/HTTPS client with GET/POST, headers, output files, and redirects _(CupidC)_ |
+| `wget` | `wget [opts] <url>` | HTTP/HTTPS downloader with auto-named or `-O` output _(CupidC)_ |
+| `browser` | `browser [url]` | Graphical HTTP/HTTPS browser with HTML/CSS layout and forms _(CupidC)_ |
+| `ssh` | `ssh [opts] user@host [command]` | SSH-2 client with host-key verification, password auth, PTY shell, and remote exec _(CupidC)_ |
+| `telnet` | `telnet <host> [port]` | Telnet client with option negotiation, TTYPE, NAWS, and Ctrl-] local prompt _(CupidC)_ |
+| `sshd` | `sshd [start\|stop\|status\|passwd]` | Start/manage the in-kernel SSH server on guest port 22 |
 
 ### Filesystem Commands (VFS)
 
@@ -33,7 +50,18 @@ Commands marked with _(CupidC)_ are user programs in `/bin/` that are JIT-compil
 | `pwd` | `pwd` | Print current working directory _(CupidC)_ |
 | `ls` | `ls [path]` | List files in the current directory or given path _(CupidC)_ |
 | `cat` | `cat <file>` | Display file contents (relative to CWD or absolute) _(CupidC)_ |
+| `head` | `head [-n N] <file>` | Print the first lines of a file _(CupidC)_ |
+| `tail` | `tail [-n N] <file>` | Print the last lines of a file _(CupidC)_ |
+| `wc` | `wc <file>` | Count lines, words, and bytes _(CupidC)_ |
+| `sort` | `sort <file>` | Sort file lines _(CupidC)_ |
+| `cp` | `cp <source> <dest>` | Copy files _(CupidC)_ |
 | `mount` | `mount` | Show all mounted filesystems _(CupidC)_ |
+| `mkdir` | `mkdir <dir...>` | Create directories _(CupidC)_ |
+| `rmdir` | `rmdir <dir...>` | Remove empty directories _(CupidC)_ |
+| `rm` | `rm <file...>` | Remove files _(CupidC)_ |
+| `touch` | `touch <file...>` | Create empty files _(CupidC)_ |
+| `find` | `find [path] [name]` | Find files/directories recursively _(CupidC)_ |
+| `grep` | `grep <pattern> <path...>` | Search file contents _(CupidC)_ |
 | `mv` | `mv <source> <dest>` | Move/rename a file _(CupidC)_ |
 | `exec` | `exec <path>` | Load and run a CUPD executable |
 
@@ -49,6 +77,7 @@ Commands marked with _(CupidC)_ are user programs in `/bin/` that are JIT-compil
 | Command | Usage | Description |
 |---------|-------|-------------|
 | `ed` | `ed [filename]` | Launch the ed line editor - CupidC program ([details](Ed-Editor)) |
+| `ctxt` | `ctxt <file.ctxt>` | Render/inspect CupidDoc `.ctxt` files _(CupidC)_ |
 | `cupid` | `cupid <script.cup> [args...]` | Run a CupidScript file |
 
 Scripts can also be run as:
@@ -78,10 +107,25 @@ Color values: 0=Black, 1=Blue, 2=Green, 3=Cyan, 4=Red, 5=Magenta, 6=Brown, 7=Lig
 |---------|-------|-------------|
 | `ps` | `ps` | List all processes with PID, state, and name _(CupidC)_ |
 | `kill` | `kill <pid>` | Terminate a process by PID (cannot kill PID 1) _(CupidC)_ |
-| `spawn` | `spawn [n]` | Create 1–16 test counting processes _(CupidC)_ |
+| `spawn` | `spawn [n]` | Create 1-16 test counting processes _(CupidC)_ |
 | `yield` | `yield` | Voluntarily yield CPU to the next process _(CupidC)_ |
 
 ### Debug Commands
+
+`dis FILE` lists an ELF binary or compiles a `.cc` source listing. Saved raw
+images require an explicit mode and origin, or the map written by CupidASM:
+
+```text
+dis --raw --mode 16 --base 0x7c00 boot.bin
+dis --raw --range-map boot.map --require-known boot.bin
+```
+
+The map supplies the origin and code16, code32, or data boundaries. Both
+`cupid.raw-map.v1` and `v2` are accepted. Its recorded size must match the
+image. `--require-known` rejects unknown, invalid, or truncated code before
+printing a listing; declared data remains `db` rows. Paths resolve against
+the current directory and use unquoted tokens. Mode/base options and a map
+cannot be combined. `exec -d FILE` keeps its ELF or `.cc` form.
 
 | Command | Usage | Description |
 |---------|-------|-------------|
@@ -178,9 +222,10 @@ jobs -l                 # List with PIDs
 ```
 
 ### Tab Completion
-- Type partial command name + Tab → completes command
-- `cat ` + Tab → completes filenames from current directory
-- Multiple matches → lists all possibilities
+- Press Tab after a partial command name to complete built-ins and discovered commands from `/bin` and `/home/bin`.
+- Press Tab after a path prefix to complete files and directories relative to the current directory or an absolute path.
+- Directory prefixes such as `cupidasm /demos/` list matching entries and keep the editable prefix intact.
+- When several entries match, the shell lists them without consuming the current command line.
 
 ### Command History
 - **Up arrow** - Previous command
@@ -239,8 +284,8 @@ REPL notes:
 ```
 
 - Reset persistent REPL state with `reset`.
-- Forward-call patches now stay in the long-lived REPL compiler state, so a
-  later function definition can satisfy earlier REPL-defined callers.
+- Forward-call patches remain in the long-lived REPL compiler state, so a later
+  function definition can satisfy earlier REPL-defined callers.
 
 ---
 

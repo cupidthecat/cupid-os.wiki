@@ -1,5 +1,47 @@
 # Toolchain bootstrap
 
+## Source-owner integration, 2026-11-08
+
+Current producer plans include the path, file, stage, integer, option and
+complete image-input owners. Windows also selects the observer callback
+adapter and CreateThread imports. The complete long-path/user-link source
+closure has 114 inputs. Linux builds 45 objects and Windows builds 54;
+both produce six hosted tools.
+
+Each stage now builds and validates its current CupidC before using it for
+the remaining tools. This lets peer source use the compiler's new flexible
+array support. Its compiler prerequisites still use the incoming compiler.
+Checked stage-two builds pass on both hosts, as do the eleven input-owner
+methods with native and checked callers on each host. Fresh original lifetime
+runs pass 236 calls, and all twelve 4,096-input capacity cases pass with their
+existing time and memory limits.
+
+The installed-seed image also passes all sixteen exact artifact checks and a
+four-CPU boot with all 62 TLS checks and ordered JIT/terminal completion. The
+final CTXT update changes three measured kernel size-policy rows. Replacement
+tools still need their own cold OS builds and consumer acceptance.
+
+Named producer preparations now match stages three and four on both hosts.
+Behavior qualification exposed a missing C manifest-reader profile. The reader
+now checks the complete owner plan and exact worker imports; native tests and
+Cupid-built CLI replays pass on both hosts. Both refreshed full qualifications
+now pass for committed `3e83d557`. Independent checks verify 333 artifacts,
+111 complete final-stage pairs and all 114 source inputs against Git. A first
+Windows access-denied launch remains recorded alongside its passing full retry.
+Python consumers also recognize the exact owner source/link plan and five
+worker import profiles; twenty paired-host method executions pass. Production
+pins remain unchanged. The first consumer builds produce identical sets of
+429 objects and baseline-identical kernels, then reject stale seed-size policy
+rows. A replay with twelve corrected seed-size bindings passes all sixteen
+artifact gates. Fresh full image and user builds now pass on both hosts. Independent checks
+verify identical objects, user products and complete images. All four strict
+private four-CPU boots pass ls and feature 17 ISO with all 62 TLS checks.
+SDK and complete public-entry checks remain required before seed adoption. Image
+publication and the normal image-command handoff remain unfinished. The
+normal graph still has 449 CupidBuild transforms and three Python transforms.
+See the [integration record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/SOURCE-OWNER-INTEGRATION.md)
+for the measured scope and remaining checks.
+
 ## Bounded templates and directory discovery, 2026-10-16
 
 CupidObj source can produce a complete pristine disk prefix through bounded
@@ -5842,3 +5884,192 @@ The corrected four-method Linux rerun also passes with the explicit Git paths.
 Both hosts now pass every affected method, including missing-resolver rejection
 and the final manifest-drift failure. The full initial 125-method run and the
 separate corrected reruns remain recorded as distinct evidence.
+
+## Current private wide-store checks, 2026-11-09
+
+The rebuilt private host passes 104 native and Cupid-built case executions on
+Linux and Windows: legacy tool launches, frozen-input marking, ranges, precise
+metadata drift and real four-thread store calls. Linux retains its 32 MiB process
+limit. The final thread fixture uses explicit 256 KiB stacks and a checked-stack
+canary after retained stack failures. All four complete publications above four
+GiB also pass for that adapter, with every byte independently checked twice.
+A later private adapter adds the two missing store-phase guards to the
+output-capturing launch API. Its 52 original and 68 expanded executions pass
+after twelve real unauthorized launches reproduce before the fix.
+The current reconstruction also transfers accepted checked output into frozen
+input custody without copying its payload. Its final 92 transfer executions and
+68 unchanged launch regressions pass on both hosts. Complete ELF, stdout, empty
+and 3 MiB payloads are published byte for byte. The same adapter also passes
+four complete 4,294,967,361-byte store publications; every byte receives two
+independent checks. Four-GiB checked-output transfer remains separate.
+Superseded large outputs and closed debug-image duplicates are retired after
+complete digest checks; source, failure records and current replacements remain.
+The private bounded-input reader
+also passes seventy range and eight real-thread executions, including actual
+metadata changes around reads. Twenty complete-image range cases also pass:
+twelve reconstruct the retained 200 MiB image and eight reject invalid requests.
+An earlier Linux failure under full storage remains recorded. Both original
+uninstrumented programs now pass all eight replay cases after recovery.
+Active image-command integration remains open. Installed seeds and
+the three Python-coordinated normal transforms are unchanged. The
+[current store record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/PRIVATE-WIDE-STORES-CURRENT.md)
+links the source, failures, probes and independently reviewed evidence.
+
+The combined private publisher also passes sixteen native/Cupid-built cases.
+It consumes an actual checked CupidObj template through frozen input ranges,
+composes and publishes the complete 200 MiB image, and preserves the previous
+FAT contents during reuse. That image matches the earlier accepted manual image.
+Formatting and absent-image cases match Python; a wrong checked template
+rejects before composition writes. The
+[publisher record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/PRIVATE-RETAINED-CHECKED-PUBLISHER.md)
+links the complete evidence and remaining active-command integration work.
+
+The updated guest manual passes a guarded relink, all sixteen artifact gates,
+seventeen policy tests, the ownership audit and a strict private four-CPU boot.
+All 62 TLS checks and ordered command completion pass. Two measured kernel-size
+rows change; installed seed files remain unchanged. The
+[manual/image record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/RETAINED-PUBLISHER-MANUAL-IMAGE.md)
+retains the linked products, preceding image and serial evidence.
+
+The SDK policy also recognizes the exact incoming owner-plan seed context.
+The shared reader still validates the selected cohort before capture; the
+native policy retains manifest/tool identity checks and complete stage-pair
+comparisons. Both 186-method native/Python selections and both 73-method
+Cupid-built author selections pass. All four fresh complete ordinary/long
+publications also pass on native Windows and Linux. Independent review checks
+336 complete pairs, 88 ELF artifacts and four actual native author replays.
+Every profile publishes the same 22 artifact bytes. The
+[SDK policy record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/SDK-OWNER-SEED-CONTEXT.md)
+retains the original failures and accepted correction.
+
+The public full-bootstrap methods now pass on native Linux and Windows. Four
+159-method historical/current fixture selections, Windows long/alias preparation
+and the actual native Windows Make target also pass. Independent review checks
+all 3,492 Make products and sixty final pairs. The original Windows CLI succeeds;
+its old runtime-PE test golden is corrected from two retained qualified images.
+The [entry record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/SOURCE-OWNER-PUBLIC-ENTRYPOINTS.md)
+retains the failure and rerun. The actual Linux Make target also passes with
+all nine conventional producers forbidden. Independent review checks its 4,423
+published files and 51 final object/tool pairs against the qualified Linux
+cohort. Full current repository checks and installed seed adoption remain open.
+
+Current source-owner fixture checks select observer workers from the exact seed
+profile and include all later source modules. Both 65-test selections pass,
+alongside eight actual Cupid-built conditional executions. Exact inventories,
+negative checks and generated/checked comparisons remain enforced. The
+[fixture record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/SOURCE-OWNER-INVENTORY-FIXTURES.md)
+retains the failures and source reconciliation; other full-replay failures
+remain under investigation.
+
+The remaining ownership and fixed-point fixtures also retain every rejection
+case while checking the current startup, source and manifest inventories.
+Complete native-host replays cover all ten selected methods. Both actual user
+Make ABI targets pass with Python and nine conventional producers forbidden,
+agreeing on all 103 fields and 101 providers. The active checked recipe keeps
+its existing input selection.
+
+Historical release tests now keep image imports consistent with their declared
+plans, including rejection when hashes match but worker imports do not. Both
+native hosts pass the complete Cupid-built ABI module with the current Windows
+worker bridge. Sparse-file checks and Python oracles use portable host fixtures.
+The [image-profile record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/SOURCE-OWNER-IMAGE-PROFILE-FIXTURES.md)
+retains the original failures; complete repository acceptance remains open.
+
+The exact historical profile tests now keep their earlier plans independent of
+installed source-owner plans. Current captures still require every owner input.
+Complete ninety-method selections pass on both native hosts and with the
+installed Windows cohort; full repository acceptance remains open.
+
+The active assembly manifest covers all 194 mode-specific signatures, including
+five observer-bridge representatives. Native NASM/CupidASM bytes agree on both
+hosts, strict disassembly rejects every truncated prefix, and complete native
+and Cupid-built x86 contract selections pass. The encoder and decoder keep
+their existing instruction behavior.
+
+Strict native verification now checks current frontend and object inventories,
+explicit test-input alignment and required Make flags. Complete 159-method
+selections pass on both hosts; actual native Make builds also verify every ABI
+field. The [native fixture record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/SOURCE-OWNER-NATIVE-ORACLE-FIXTURES.md)
+keeps the checked-runtime limits and remaining full-replay work explicit.
+
+Actual Windows Unicode and user-ELF fixtures now carry the complete observer
+worker profile. Both hosts pass their corrected complete modules. Fresh
+Cupid-built callers also pass the larger self-host frontier and adapter cases.
+A native-storage kernel diagnostic retains all 156 repeated object checks under
+the original timeout; its earlier input snapshot remains distinct from final
+repository acceptance. The [closure record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/SOURCE-OWNER-WORKER-KERNEL-FIXTURES.md)
+retains those boundaries before the next full replay.
+
+The private Windows wide store also passes a normal build with only two added
+runtime imports. Ten native/Cupid-built cases cover nonempty and empty
+publication, range errors and live file drift. Independent NASM checks preserve
+all original bridge code and agree with the two added stubs. The
+[binding record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/PRIVATE-WIDE-STORE-WINDOWS-BRIDGE.md)
+keeps this prerequisite separate from active integration and seed adoption.
+
+The private retained image publisher now also stages complete FAT16 files.
+Twenty native/Cupid-built cases pass across both hosts, including Unicode names,
+empty files, shorter replacement and guarded stage failures. Complete images
+match the independent author, and the staged reuse oracle passes a strict
+four-CPU boot. The [staging record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/PRIVATE-RETAINED-STAGED-PUBLISHER.md)
+retains that proof while external capture and the active image-command handoff
+remain open.
+
+Current Windows coordinator fixtures now select the observer bridge and its
+matching import in plans, source capture and executable links. All 33 selected
+methods pass, including complete checked user-compile and user-link modules;
+three native-only race-hook skips remain explicit. The [closure record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/SOURCE-OWNER-WORKER-KERNEL-FIXTURES.md#current-coordinator-executables)
+retains the failed links and fresh proofs. Full repository acceptance and seed
+adoption remain open.
+
+Doom now receives its complete letter/digit map and correct Use, Run and Strafe
+codes. Save names accept spaces under the default mapping, and game keys no
+longer replay at the shell after quitting. All 83 Doom and 156 kernel objects
+match independent reconstruction. A four-CPU save/quit/`ls` run and an
+exact-image reboot/load/quit/`ls` run pass with all 62 TLS checks. The
+[input record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/DOOM-KEYBOARD-AND-HANDOFF.md)
+keeps full gameplay, audio quality, timedemo completion and seed adoption open.
+
+### Publication without an implicit source
+
+The current private wide adapter can retain output authority before any input
+is selected. Every input is registered explicitly; the five existing
+constructors still capture their source. Eighty constructor cases and twenty
+complete staged-image cases pass across native/Cupid-built Windows and Linux,
+including the normal Windows bridge. A 558-line extraction preserves complete
+checked objects. The [constructor record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/PRIVATE-SOURCE-FREE-PUBLICATION.md)
+retains failures, independent review and exact image-oracle limits. External
+observer capture, active integration and the three Python coordinators remain
+open.
+
+The current private adapter also avoids duplicate complete frozen-set walks
+within a live-input validation call. Two qualifying rows cause one walk; a
+later call performs another. All other guard boundaries remain. Sixty-four
+counted checks and the complete clean constructor/image matrices pass on both
+hosts. The [validation record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/PRIVATE-COALESCED-WIDE-INPUTS.md)
+retains exact work counts, failed fixtures and the older handoff timeout as a
+separate result. Installed tools and the normal image command are unchanged.
+
+The current private wide adapter can also borrow distinct external observer
+roots after primary binding. Exact selected authority, original path requests,
+payloads, absences and complete root metadata stay checked through publication.
+All 124 native/Cupid-built executions pass across both hosts. They include
+actual 528-root capacity and rollback after installed-byte verification when an
+external payload or original alias changes. The [authority record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/PRIVATE-WIDE-EXTERNAL-OBSERVERS.md)
+keeps external payload freezing and complete native image ownership open.
+
+### Verification across seed generations
+
+Current verification keeps explicit release authority, all eight sealed runner
+inputs and all 194 active preprocessor vectors. The optional NASM boot oracle
+permits adjacent operand/address size-prefix ordering only inside strictly
+validated 16-bit instructions; the frozen CupidASM hash and all other bytes
+remain exact. Historical Windows API checks use the actual pre-worker
+CupidBuild profile separately from current tools. Complete 200-method native
+selections and sixteen release-operation methods pass. The
+[verification record](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/FINAL-REPLAY-VERIFICATION-FIXTURES.md)
+retains original failures. The [filesystem follow-up](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/FILESYSTEM-VERIFICATION-FIXTURES.md)
+explains blocked DrvFS renames and keeps rejection after actual parent drift.
+Complete 216-method native selections and five additional DrvFS repetitions
+pass; the include inventory also matches the two Doom keyboard headers.
+Fresh full repository acceptance and installed seed adoption remain required.

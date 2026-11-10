@@ -1,6 +1,6 @@
 # Getting Started
 
-This guide walks you through building Cupid OS from source and running it in QEMU.
+This guide covers building Cupid OS from source and running it in QEMU.
 
 ---
 
@@ -8,17 +8,14 @@ This guide walks you through building Cupid OS from source and running it in QEM
 
 | Tool | Purpose |
 |------|---------|
+| **Checked Cupid toolchain** | The repository carries a verified static i386 Linux seed and a checked native PE32 Windows execution seed. CupidC, CupidASM, CupidObj, CupidLD, and CupidDis own the normal C, assembly, object, link, and inspection transforms |
+| **Python 3** | Portable host-side image and code-generation helpers |
 | **GNU Make** | Build system |
-| **Python 3** | Remaining build coordination, verification and image publication |
-| **Checked Cupid Toolchain seeds** | Compile, assemble, link and inspect normal build outputs |
 | **QEMU** (`qemu-system-i386`) | x86 emulator for testing |
-| **Windows or Linux host** | Runs its checked native six-tool seed cohort |
-
-The paired seeds ship in `bootstrap/seeds/`. Normal OS, user and hosted
-toolchain builds do not require GCC, Clang, NASM or a host linker. Those tools
-remain optional development and comparison tools. QEMU is needed for guest
-testing. CupidObj constructs the normal image templates; the Python image
-publisher retains filesystem and replacement checks.
+| **WSL** (Windows only) | Runs the checked Linux seed for Linux fixed-point work and the remaining published Linux Toolchain contract cohort; native Windows fixed-point reconstruction, the user ABI gate, artifact-size verification, and Toolchain manifest verification do not use WSL |
+| **mtools** (optional) | Manual FAT16 inspection/copying from Linux hosts |
+| **GCC, Clang, and binutils** (optional) | Native development builds and comparison oracles; they do not produce normal OS artifacts |
+| **NASM** (optional) | Comparison oracle used by `make nasm-assembly-oracle` when installed |
 
 ---
 
@@ -26,31 +23,85 @@ publisher retains filesystem and replacement checks.
 
 ### Ubuntu / Debian
 ```bash
-sudo apt-get install make python3 qemu-system-x86
+sudo apt-get install python3 make qemu-system-x86
+```
+
+Install native compiler and comparison tools only when you plan to run the
+optional oracle targets. The complete `make test` suite includes native
+compiler comparisons too:
+
+```bash
+sudo apt-get install gcc gcc-multilib clang binutils nasm
 ```
 
 ### Arch Linux
 ```bash
-sudo pacman -S make python qemu-full
+sudo pacman -S python make qemu-full
 ```
 
+The optional native oracles also use GCC, binutils, or NASM:
+
+```bash
+sudo pacman -S gcc clang binutils nasm
+```
+
+### Native Windows
+Install GNU Make, Python 3, and QEMU, make sure they are on `PATH`, then
+enable WSL with a Linux distribution.
+
+```powershell
+choco install make python qemu
+wsl --install
+```
+
+Run `make` from PowerShell or another native Windows shell. Output-bearing
+recipes run the checked PE32 Cupid tools directly. The Makefile still uses WSL
+for the remaining Linux Toolchain contract cohort. Artifact-size policy keeps
+the Linux manifest as provenance, but its checker builds and runs as a native PE.
+The user ABI gate also builds and runs a checked PE directly. The current
+`bootstrap-windows` command pairs the PE execution seed with the verified
+Linux plan. The Windows seed supplies every stage-two producer, and native
+stages three and four then converge without WSL. A source-current proof passed
+with WSL unavailable: 23 C objects, three assembly objects, and all six tool
+images matched between the final two stages, with all 37 behavior cases
+passing. The final production build and a four-CPU GUI-terminal boot smoke also
+passed with the checked Windows seed. Run `make verify-windows-bootstrap-seed`,
+then
+`make bootstrap-windows-from-seed`; a successful proof publishes under
+`build/bootstrap/checked-windows-seed`. Python still coordinates this path,
+and the remaining Linux-seed contract work on Windows still uses WSL.
+Install LLVM only for the explicit native
+Toolchain contracts and native Windows comparison targets:
+
+```powershell
+choco install llvm
+```
+
+QEMU defaults to no host audio on Windows so booting does not depend on a
+working DirectSound device; use `make QEMU_AUDIODEV=dsound,id=speaker run` to
+enable DirectSound.
+
 ### WSL (Windows Subsystem for Linux)
-Same as Ubuntu/Debian. For display, ensure an X server (VcXsrv, WSLg) is available for QEMU's graphical output.
+When you build entirely inside WSL, install the Ubuntu or Debian requirements
+in that distribution. Native Windows builds normally start QEMU outside WSL,
+so they do not need an X server. Running QEMU inside WSL requires WSLg or an X
+server such as VcXsrv.
 
 ---
 
 ## Building
 
 ```bash
-git clone --branch bootstrap/cupid-self-hosting https://github.com/cupidthecat/cupid-os.git
+git clone https://github.com/your-username/cupid-os.git
 cd cupid-os
 make
 ```
 
 This produces:
-- `boot/boot.bin` - 2,560-byte bootloader with its second stage
-- `kernel/kernel.bin` - Flat binary kernel
-- `cupidos.img` - Bootable IDE HDD image (default 200 MiB) with embedded FAT16 partition
+
+- `boot/boot.bin`: 2,560-byte image with a 512-byte stage 1 and 2 KiB stage 2
+- `kernel/kernel.bin`: flat binary kernel
+- `cupidos.img`: bootable IDE HDD image, 200 MB by default, with an embedded FAT16 partition
 
 ### Choose HDD Size
 
@@ -71,7 +122,13 @@ Default is `HDD_MB=200`.
 | `make distclean` | Remove build artifacts + `cupidos.img` |
 | `make run` | Build and run in QEMU (serial to stdout) |
 | `make run-log` | Build and run with serial output saved to `debug.log` |
-| `make sync-demos` | Copy local `demos/*.asm` into `/home/demos` in `cupidos.img` |
+| `make run-headless` | Build and boot a serial-only shell for scripts/tests |
+| `make run-usb` | Boot with UHCI/EHCI and a FAT16 USB mass-storage image |
+| `make run-net` | Boot with RTL8139 networking and host port 8080 forwarded to guest port 80 |
+| `make run-ssh` | Boot with RTL8139 networking and host port 2222 forwarded to guest port 22 |
+| `make test-net` | Run the headless networking integration harness |
+| `make stage-wads` | Copy Freedoom WAD files into `/disk/wads/` |
+| `make sync-demos` | Stage local `demos/*.asm` into `/home/demos` in `cupidos.img` |
 
 ---
 
@@ -90,31 +147,59 @@ make run-log
 ```
 All serial output (debug logs, kernel messages) saved to `debug.log`.
 
----
-
-## HDD image and persistent files
-
-`cupidos.img` contains the bootloader, kernel prefix and a FAT16 partition.
-The default FAT start is LBA 20480, byte offset `10485760`. Cupid OS mounts
-raw FAT at `/disk`. Persistent `/home` files use HomeFS, whose `HOMEFS.SYS`
-container is stored on FAT16.
-
-## Stage host files
-
-Use the image publisher after building the image:
+### Networking and SSH Server
 
 ```bash
+make run-ssh
+```
+
+Inside CupidOS, run `sshd`. From the host:
+
+```bash
+ssh -p 2222 root@127.0.0.1
+```
+
+The default login is `root` / `cupid`; change it in the guest with
+`sshd passwd <new-password>`.
+
+---
+
+## HDD Image Notes
+
+`make` creates one HDD image, `cupidos.img`, containing:
+
+- MBR boot sector + Stage 2 + kernel area
+- FAT16 partition mounted as `/disk`
+- persistent `/home` data stored in `HOMEFS.SYS` on FAT16
+
+By default, FAT starts at LBA 20480 (offset `10485760` bytes).
+
+The build does not use a separate `test-disk.img`.
+
+---
+
+## Copy Host Files Into the Disk Image
+
+Use the portable host helper against the FAT partition inside `cupidos.img`:
+
+```bash
+# Host file -> OS /disk/cupid.bmp
 python3 tools/hostbuild.py stage --image cupidos.img --fat-start-lba 20480 cupid.bmp:/cupid.bmp
 ```
 
-On Windows, use the configured Python executable. The staged file is available
-as `/disk/cupid.bmp`. A fresh first boot imports staged files into HomeFS;
-an existing image can copy a new file with `cp /disk/cupid.bmp /home/cupid.bmp`
-in the guest. Staging requires no external `mcopy` utility.
+On Windows, use `python` instead of `python3`.
 
-`make sync-user` builds and stages the three validated ELF examples. See
-[ELF programs](ELF-Programs) for their entry contract and guest commands.
-If `FAT_START_LBA` changes, the byte offset is `FAT_START_LBA * 512`.
+If you prefer `mtools`, use the FAT byte offset:
+
+```bash
+mcopy -o -i cupidos.img@@10485760 cupid.bmp ::/cupid.bmp
+
+# Verify the FAT root (visible in CupidOS as /disk)
+mdir -i cupidos.img@@10485760 ::/
+```
+
+If `FAT_START_LBA` changes, recompute offset:
+`offset_bytes = FAT_START_LBA * 512`.
 
 ---
 
@@ -124,11 +209,11 @@ When cupid-os boots, you'll see:
 
 1. **Bootloader** - Loads kernel from HDD LBA sectors to 0x100000, switches to protected mode
 2. **Kernel init** - IDT, PIC, PIT, keyboard, memory, paging, serial
-3. **Desktop** - VBE 640×480 32bpp graphical desktop with pastel theme
+3. **Desktop** - VBE 640x480 32bpp graphical desktop with pastel theme
 
 ### Live Docs
 
-CupidOS ships a TempleOS-inspired DolDoc-like manual set inside the OS.
+CupidOS includes a TempleOS-inspired set of DolDoc-like manuals in the OS.
 
 Open **Notepad**, browse to `/docs/00INDEX.ctxt`, and press `F2` to switch
 between raw source and rendered view.
@@ -143,7 +228,7 @@ examples and widget demos.
 
 ### Exploring the Shell
 
-Click the **Terminal** icon on the desktop (or boot in text mode). You'll see:
+Click the **Terminal** icon on the desktop (or use `make run-headless`). You'll see:
 
 ```
 cupid-os shell
@@ -154,14 +239,39 @@ Try these commands to get started:
 ```
 help              # List all commands
 sysinfo           # System information
-ls                # List in-memory files
+ls                # List files in the current directory
 ls /docs          # List embedded manuals
-lsdisk            # List files on FAT16 disk
+ls /disk          # List the FAT16 disk mount
+ls /home          # List persistent homefs
 ed hello.cup      # Create a script with the editor
 cupid hello.cup   # Run your script
+browser http://example.com/
+ssh user@host
+telnet telehack.com
 ```
 
 ---
+
+## Source formatting
+
+Use the repository's `.clang-format` for Cupid C source:
+
+```sh
+clang-format -i path/to/file.cc
+clang-format --dry-run --Werror path/to/file.cc
+```
+
+## Editing the wiki
+
+Edit the Markdown pages, sidebar and images in `wiki/`. Pushing changes to
+`bootstrap/cupid-self-hosting` runs **Publish wiki**, which copies the tracked
+files into the GitHub wiki and commits any changes. Pages edited only on the
+website remain there unless the same path is tracked in `wiki/`.
+
+To remove or rename a tracked page, make that change in the repository. The
+workflow removes paths deleted by the push and publishes the current files.
+It leaves other wiki pages alone. Check the workflow run after pushing; a failed
+run can be rerun from the repository's Actions page.
 
 ## Next Steps
 
