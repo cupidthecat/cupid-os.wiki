@@ -4,6 +4,7 @@
     "Bootstrap-history.md",
     "Commands-cupidfetch.md",
     "Commands-rm.md",
+    "Cupid-Toolchain-Reference.md",
     "CupidASM-Assembler.md",
     "CupidBuild.md",
     "CupidC-2D-Graphics-Library.md",
@@ -33,5 +34,5 @@
     "_Sidebar.md"
   ],
   "schema": 1,
-  "source_revision": "bed26300950bb3f130decc147fe720332c2d34da"
+  "source_revision": "d792de32d19c2405176e8e9b5e17b2a6cfef373c"
 }
