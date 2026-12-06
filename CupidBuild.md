@@ -18,9 +18,10 @@ GNU Make schedules the build graph. CupidBuild participates in all 457 steps.
 It publishes the OS disk and the hosted SDK. The checked Linux and Windows
 seeds start the SDK rebuild. Each later generation runs its predecessor's
 CupidBuild.
-CupidBuild bundles the sources, builds both contract generations and checks
-the stage-four i386 runtime. It builds the manifest author and captures
-the staged artifacts, frozen seed, source digests and both generations.
+One CupidBuild worker bundles the sources, builds both contract generations,
+checks the stage-four i386 runtime and stages the SDK artifacts. CupidBuild
+builds the manifest author and captures the staged artifacts, frozen seed,
+source digests and both generations.
 CupidBuild runs the author and stages the manifest on
 both hosts. Python checks the fixed-point evidence independently before
 CupidBuild installs the SDK.
@@ -143,8 +144,9 @@ From `/home/project`, that executable builds the kernel and release disk.
 [Prepare and boot the work disk](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/FREESTANDING-COMPILER-ENGINE.md#keep-a-bootable-source-work-disk)
 
 Once the guest has built the tools and kernel, it can publish another
-editable work disk at `/home/project/build/work.img`. The source list
-controls which project files carry over. [Publish the next work disk](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/FREESTANDING-COMPILER-ENGINE.md#publish-the-next-source-work-disk-inside-cupid-os)
+editable work disk at `/home/project/build/work.img`. Export and verify
+the release before freeing its HomeFS copy. The fixed-point checker can
+compare the release with a hosted image. [Publish the next work disk](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/FREESTANDING-COMPILER-ENGINE.md#publish-the-next-source-work-disk-inside-cupid-os)
 
 The host QEMU check can save the first tool generation as a verified HomeFS
 snapshot. Use it to run the second generation in a separate boot.
