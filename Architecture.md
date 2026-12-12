@@ -123,7 +123,9 @@ promotion and adoption.
 The bootloader lives in `src/boot`. The kernel uses assembly under
 `src/kernel` for interrupt entry, context switches, processor startup
 and Doom drawing. The running scheduler lives in `kernel/core/process.cc`.
-Directories named `legacy` hold earlier implementations.
+Bundled programs live in `src/apps/bin`. The browser includes its
+components from `src/apps/bin/browser`. At boot the kernel installs
+these files under `/bin`. Directories named `legacy` hold earlier implementations.
 
 The kernel compiler searches the following subsystem directories for
 headers. Most files can use a bare name such as `#include "process.h"`.
@@ -234,7 +236,7 @@ core     → (nothing)
 | Process Mgr | `process.cc/h`, `src/kernel/scheduler/context_switch.asm` | Scheduler, context switching |
 | GUI | `gui.cc/h`, `desktop.cc/h`, `graphics.cc/h`, `font_8x8.cc/h` | Window manager, desktop |
 | Terminal | `terminal_app.cc/h` | GUI terminal application |
-| Notepad | `bin/notepad.cc` | Text editor application (VFS file dialog) |
+| Notepad | `src/apps/bin/notepad.cc` | Text editor application (VFS file dialog) |
 | Clipboard | `clipboard.cc/h` | System clipboard |
 | Calendar | `calendar.cc/h` | Calendar math, time/date formatting, popup state |
 
@@ -256,19 +258,17 @@ core     → (nothing)
 
 ## Execution Model
 
-cupid-os uses **deferred preemptive multitasking**:
+IRQ0 sets a flag. The desktop and idle loops call `kernel_check_reschedule`
+when they can safely switch stacks. A task can also yield directly.
 
-1. **PIT IRQ0** fires every 5ms -> sets `need_reschedule` flag
-2. Flag is checked at **safe voluntary points** only:
-   - Desktop main loop (before `HLT`)
-   - `process_yield()` calls
-   - Idle process loop
-3. Context switch happens via pure assembly `context_switch()`:
-   - Save EBP, EDI, ESI, EBX, EFLAGS on current stack
-   - Store ESP into old process PCB
-   - Load new process ESP and jump to new EIP
+In `kernel/core/process.cc`, `schedule_locked` scans the process table
+in round-robin order. It skips tasks still running on another CPU.
+Each secondary CPU keeps its own idle context.
 
-Deferring the switch keeps context changes out of interrupt handlers, where a switch could corrupt the active stack.
+`src/kernel/scheduler/context_switch.asm` saves the registers, stack
+pointer and floating-point state. It releases the kernel lock after
+switching stacks. New tasks enter a trampoline. Resumed tasks return
+to their suspended caller.
 
 ---
 
