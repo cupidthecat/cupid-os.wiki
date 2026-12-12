@@ -25,6 +25,7 @@
     "Networking.md",
     "Process-Management.md",
     "Real-Hardware.md",
+    "Rebuild-Cupid-OS.md",
     "SMP.md",
     "Shell-Commands.md",
     "Swap.md",
@@ -34,5 +35,5 @@
     "_Sidebar.md"
   ],
   "schema": 1,
-  "source_revision": "40e2c359cdd8c98193750b5ef9a6dac731ffffca"
+  "source_revision": "678a6bb55d15fb677f3a3c07c180f3dd8c9722ba"
 }
