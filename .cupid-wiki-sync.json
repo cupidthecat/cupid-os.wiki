@@ -26,6 +26,7 @@
     "Process-Management.md",
     "Real-Hardware.md",
     "Rebuild-Cupid-OS.md",
+    "Relink-a-Kernel.md",
     "SMP.md",
     "Shell-Commands.md",
     "Swap.md",
@@ -35,5 +36,5 @@
     "_Sidebar.md"
   ],
   "schema": 1,
-  "source_revision": "678a6bb55d15fb677f3a3c07c180f3dd8c9722ba"
+  "source_revision": "1191c7b24539562da2e5e49efb1afccb419ceba9"
 }
