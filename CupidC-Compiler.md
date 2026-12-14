@@ -86,7 +86,7 @@ and REPL declarations. It can infer the first bound, pad a partial row
 with zeros and initialize character rows from strings. See the
 [array examples](CupidC-Language-Reference#private-halfword-integers-and-array-lists).
 
-Run `feature24_widetypes` to check three-dimensional wide integers,
+Run `cc /demos/cupidc/feature24_widetypes.cc` to check three-dimensional wide integers,
 block-static doubles and character rows. The demo also checks that
 `||` skips a counter update after a true wide or floating operand.
 
@@ -454,7 +454,7 @@ also works in standalone statements and `for` increments. Aggregate values,
 incomplete array rows, function pointers, `float4`, and `double2` are not
 scalar update targets. The feature-13 gate requires
 `[feature13-indirect-update] PASS score=41 once=3 zero=0x80000000`, compiles
-`/bin/feature13_derived_aot.cc`, runs the resulting ELF, and requires
+`/demos/cupidc/feature13_derived_aot.cc`, runs the resulting ELF, and requires
 `[feature13-derived-aot] PASS score=41 once=2 zero=0x80000000` before the same
 loaded PID exits.
 
@@ -1867,7 +1867,7 @@ The `mv` command is a CupidC user program at `/bin/mv.cc`:
 > mv /home/a.txt /home/b/   # absolute paths
 ```
 
-Source (`src/apps/bin/mv.cc`):
+Source (`src/apps/commands/files/mv.cc`):
 
 ```c
 // mv.cc - move/rename files for CupidOS

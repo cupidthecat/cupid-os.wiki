@@ -94,6 +94,6 @@ ordinary kernel pointers.
   benign ops. Run after init:
   ```
   > swapinit
-  > feature18_swap
+  > cc /demos/cupidc/feature18_swap.cc
   ```
   Expected output: `PASS feature18_swap`.
