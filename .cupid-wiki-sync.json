@@ -19,13 +19,16 @@
     "Debugging.md",
     "Desktop-Environment.md",
     "Disk-Setup.md",
+    "Doom-Runtime.md",
     "ELF-Programs.md",
     "Ed-Editor.md",
     "Filesystem.md",
     "Floating-Point.md",
     "Getting-Started.md",
     "Home.md",
+    "Host-Builds.md",
     "ISO9660.md",
+    "Installed-Commands.md",
     "Networking.md",
     "Process-Management.md",
     "Real-Hardware.md",
@@ -33,6 +36,7 @@
     "Relink-a-Kernel.md",
     "SMP.md",
     "Shell-Commands.md",
+    "Source-Layout.md",
     "Swap.md",
     "Toolchain-Bootstrap.md",
     "USB.md",
@@ -40,5 +44,5 @@
     "_Sidebar.md"
   ],
   "schema": 1,
-  "source_revision": "5f1e42a210ac0d6fc4e92fde9e0f5454b0c0d12a"
+  "source_revision": "b24f8bef40d5323f4f0fe9d7410e1d3387b3f788"
 }
