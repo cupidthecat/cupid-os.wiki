@@ -28,8 +28,9 @@ Select either `cupid` or `doom` for each job. Ordinary jobs use C11.
 The [language reference](#language-reference), [kernel bindings](#kernel-bindings)
 and [shell examples](#examples) cover the interactive compiler.
 
-The shell REPL reads the next token's kind from cached lookahead. Its
-parser uses about 15 KiB less stack for its fixed frame.
+The [interactive compiler](https://github.com/cupidthecat/cupid-os/tree/bootstrap/cupid-self-hosting/src/kernel/lang/cupidc) reads one token ahead.
+If a string, character literal or block comment runs off the end of the
+file, the diagnostic points to its opening line.
 
 ## Bit-fields in local records
 
@@ -120,7 +121,7 @@ separate from the checked seed and private JIT/AOT parser.
 | Source extension | `.cc` |
 | Code/data limit | 1 MB code buffer, 8 MB data/string buffer |
 | Max source file | 256 KB |
-| Max functions | 1024 |
+| Forward calls and function addresses awaiting resolution | 4096 shared slots |
 | Max symbols | 4096 |
 | Max structs | 64 (up to 32 fields each) |
 
@@ -289,9 +290,8 @@ units retain their 32-entry budget. A depth or capacity failure rolls the
 new handles back with the surrounding source or REPL transaction, so a later
 valid compile can reuse the state. This covers the active
 `void (*p_icon_set_drawer)(int, void (*)(int, int))` binding for
-`set_icon_drawer` in `src/kernel/lang/cupidc/cupidc.cc`. That source keeps its existing
-production owner, checked-seed hosted CupidC; this private parser capability
-does not move it to the in-OS compiler.
+`set_icon_drawer` in `src/kernel/lang/cupidc/bindings/cupidc_desktop.cc`.
+The checked CupidC seed builds that module.
 
 Native bindings also have a public fixed-signature registration seam. A
 reviewed entry publishes the existing `cc_function_pointer_signature_t`, so a
@@ -424,8 +424,9 @@ The table includes the 46 effects, bitmap-font, transform, GUI, and theme
 bindings that were missing for `gfxgui_test.cc`. Three accessors return
 pointers to the built-in constant themes. The remaining entries call linked
 kernel implementations directly. The guest AOT check compiles all 107
-embedded programs. Notepad includes `ctxt.cc` and the browser includes
-its 24 fragments. The same check runs the embedded top-level, class,
+embedded programs. Notepad includes `ctxt.cc` and three headers for the
+document, view and CTXT actions. The browser includes 26 fragments.
+The same check runs the embedded top-level, class,
 `#exe`, allocation, and `reg` and `noreg` demos through the JIT and
 checks their results.
 The fixed guest frontier runs the graphics test as
@@ -560,7 +561,7 @@ storage.
 A fixed `int` or `unsigned int` parameter may also receive a represented
 object pointer as one unchanged i386 word. Narrow and floating destinations
 remain rejected, and the existing represented pointer-category rule is
-unchanged. The unchanged `/bin/ctxt.cc` call to `ctxt_parse_action` reaches
+unchanged. The unchanged `/lib/cupidc/notepad/ctxt.cc` call to `ctxt_parse_action` reaches
 this coercion boundary. The file is an include fragment, and
 `/bin/notepad.cc` includes it completely and passes private AOT compilation.
 ADR 0230 records the rule and recovery contracts.
@@ -1142,8 +1143,8 @@ PNG decoder handles 8-bit color types 0/2/3/6 (gray, RGB, palette, RGBA), filter
 
 | Function | Signature | Description |
 |----------|-----------|-------------|
-| `file_dialog_open` | `int file_dialog_open(char* start, char* result, char* ext)` | Show modal file open dialog; returns 1 if selected, 0 if cancelled |
-| `file_dialog_save` | `int file_dialog_save(char* start, char* name, char* result, char* ext)` | Show modal file save dialog; returns 1 if confirmed, 0 if cancelled |
+| `file_dialog_open` | `int file_dialog_open(char* start, char* result, char* ext)` | Open a file. Pass a 512-byte result buffer. Returns 1 on selection, 0 on cancel or a negative error. |
+| `file_dialog_save` | `int file_dialog_save(char* start, char* name, char* result, char* ext)` | Choose a save path. Pass a 512-byte result buffer. Returns 1 on confirmation, 0 on cancel or a negative error. |
 
 The `result` buffer must be 128 bytes. Pass `0` for `ext` to show all files.
 
@@ -1540,13 +1541,19 @@ The shell compiler emits i386 machine code as it parses a translation unit.
 [Source .cc]
      |
      v
-[Expand includes and directives]        cupidc.cc
+[Expand includes and directives]        cupidc_lex.cc
      |
      v
 [Tokenize]                              cupidc_lex.cc
      |
      v
-[Parse and emit i386 machine code]      cupidc_parse.cc
+[Parse and select operand types]        cupidc_parse.cc and parser/
+     |
+     v
+[Emit arithmetic and conversions]       cupidc_elf.cc
+     |
+     v
+[Resolve calls, pointers and labels]    cupidc_elf.cc
      |
      +--> [JIT runs from memory]        cupidc.cc
      |
@@ -1558,10 +1565,26 @@ The shell compiler emits i386 machine code as it parses a translation unit.
 | File | Role |
 |------|------|
 | `cupidc.h` | Tokens, types, limits, compiler state, and public API |
-| `cupidc.cc` | JIT/AOT driver, preprocessor, kernel bindings, and state setup |
-| `cupidc_lex.cc` | Lexer for keywords, literals, operators, and delimiters |
-| `cupidc_parse.cc` | Recursive-descent parser and direct x86/SSE code generator |
-| `cupidc_elf.cc` | Fixed-address ELF32 executable writer for AOT mode |
+| `cupidc.cc` | Load source, start the compiler and manage the REPL |
+| `bindings/cupidc_bindings.cc` | Register kernel functions and build typed signatures |
+| `bindings/cupidc_desktop.cc` | Register graphics, desktop and input calls |
+| `bindings/cupidc_bindings.h` | Share registration helpers between the two modules |
+| `cupidc_lex.cc` | Source expansion, token scanning, lookahead and numeric literals |
+| `cupidc_parse.cc` | Parse a whole program or a REPL line |
+| `parser/cupidc_types.cc` | Resolve type names, field offsets and sizes |
+| `parser/cupidc_expressions.cc` | Parse operators and track result types |
+| `parser/cupidc_statements.cc` | Compile blocks, loops, branches and returns |
+| `parser/cupidc_symbols.cc` | Look up names and restore definitions after errors |
+| `cupidc_elf.cc` | i386 arithmetic, conversions, data layout, fixups and ELF32 output |
+
+Each compiler session keeps its own expression state and rollback records.
+When a REPL submission fails, the shell can restore earlier definitions
+without changing another session. See the [parser files](https://github.com/cupidthecat/cupid-os/tree/bootstrap/cupid-self-hosting/src/kernel/lang/cupidc/parser)
+for calls, callbacks, assignments and inline assembly.
+
+An anonymous record has its own layout. In
+`typedef struct { int x; int y; } Point;`, the name `Point` is an alias.
+The declaration leaves the tag `struct Point` available for a separate type.
 
 ### Lexer
 
@@ -1576,7 +1599,11 @@ Whitespace, `//` comments, and `/* ... */` comments are skipped.
 
 ### Parser & Code Generator
 
-The parser (`cupidc_parse.cc`) is recursive descent and writes x86 machine-code bytes directly into the code buffer. There is no AST or intermediate representation in this private compiler.
+The recursive-descent parser emits code as it reads each expression.
+For example, `x / y` and `x /= y` call the same integer encoder once the
+parser has chosen signed or unsigned division. The assignment also stores
+the result in `x`. The encoder checks that a four-byte field fits before
+writing any of it. A full buffer stops compilation with `code section overflow`.
 
 **Key parsing functions:**
 
@@ -1739,6 +1766,11 @@ In shell CupidC, a `#exe` block runs once before JIT entry. AOT skips the
 block and warns once. Both modes compile code after the closing brace,
 including on the same line. An open block at the end of a source file or
 header is a preprocessing error.
+
+Shell identifiers can be up to 95 bytes long. Object-like macros accept
+up to 255 replacement bytes. Each compilation tracks up to 64 distinct
+paths marked with `#pragma once`. A longer name or value, or a 65th
+marked file, stops compilation.
 
 Start and end each `#ifdef` or `#ifndef` in the same file. An included
 header can use macros from its caller and define macros for later lines.

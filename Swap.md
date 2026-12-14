@@ -89,7 +89,7 @@ ordinary kernel pointers.
 
 ## Testing
 
-- `bin/feature18_swap.cc` - end-to-end smoke test covering per-class
+- `/demos/cupidc/feature18_swap.cc` - end-to-end smoke test covering per-class
   round-trip, disk-cap exhaustion, nested-pin refcount, invalid-handle
   benign ops. Run after init:
   ```

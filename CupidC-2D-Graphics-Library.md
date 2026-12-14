@@ -7,7 +7,7 @@
 ## Overview
 
 CupidC programs call `gfx2d_*` functions directly. The kernel registers them
-in `src/kernel/lang/cupidc/cupidc.cc`. The public declarations live in
+in `src/kernel/lang/cupidc/bindings/cupidc_desktop.cc`. The public declarations live in
 `src/kernel/gfx/drawing/gfx2d.h`.
 
 | To change | Look under `src/kernel/gfx/` |
@@ -321,7 +321,10 @@ void gfx2d_blend_mode(int mode);
 
 ### Offscreen Surfaces
 
-Create offscreen render targets for compositing and effects.
+Allocate a surface and select it to draw offscreen. Width and height must
+be positive. Freeing the active surface returns drawing to the screen.
+Blits respect the current clip rectangle, including when scaled or blended.
+Scaling uses the nearest source pixel.
 
 ```c
 int  gfx2d_surface_alloc(int w, int h);      // returns handle 0..7, or -1
@@ -331,6 +334,7 @@ void gfx2d_surface_set_active(int handle);   // redirect drawing here
 void gfx2d_surface_unset_active();           // back to screen
 void gfx2d_surface_blit(int handle, int x, int y);
 void gfx2d_surface_blit_alpha(int handle, int x, int y, int alpha);
+void gfx2d_surface_blit_scaled(int handle, int x, int y, int w, int h);
 ```
 
 ### Tweening / Easing
@@ -386,7 +390,7 @@ void gfx2d_tri_fill(int x0, int y0, int x1, int y1,
 // Anti-aliased line (Wu's algorithm)
 void gfx2d_line_aa(int x0, int y0, int x1, int y1, unsigned int color);
 
-// Flood fill (iterative BFS, ~2KB stack)
+// Fill connected runs within the current surface and clip rectangle.
 void gfx2d_flood_fill(int x, int y, unsigned int color);
 ```
 
@@ -426,52 +430,34 @@ void gfx2d_cursor_hide();   // restore pixels under cursor (call before drawing 
 
 ### File Dialogs
 
-Modal file open/save dialogs with directory navigation. The dialog blocks the caller with its own event loop (keyboard + mouse) until the user confirms or cancels. Visual style matches the Win95-inspired notepad dialog.
+Use `file_dialog_open` or `file_dialog_save` in a CupidC program.
+Both wait for a choice and return 1 on confirmation, 0 on cancellation
+or a negative error code. Reserve 512 bytes for the result. A name can
+use up to 127 bytes and the full path can use up to 511. An oversized
+path leaves the output unchanged.
 
 ```c
-int gfx2d_file_dialog_open(char *start_path, char *result_path, char *filter_ext);
-int gfx2d_file_dialog_save(char *start_path, char *default_name,
-                           char *result_path, char *filter_ext);
+int file_dialog_open(char *start, char *result, char *extension);
+int file_dialog_save(char *start, char *name, char *result, char *extension);
 ```
 
-**Parameters:**
+Use an empty extension to see all files. A filter such as `.bmp` also
+matches `.BMP`. The dialog lists up to 2,048 entries, with folders first.
+Select a folder and press Enter to open it. Choose `..` to go up one level.
 
-| Parameter | Description |
-|-----------|-------------|
-| `start_path` | Initial directory to browse (e.g., `"/"`, `"/home"`) |
-| `default_name` | Pre-filled filename for save dialog (e.g., `"untitled.bmp"`) |
-| `result_path` | Output buffer for selected path (must be 128 bytes / `VFS_MAX_PATH`) |
-| `filter_ext` | Extension filter (e.g., `".bmp"`, `".txt"`) or `0` for all files |
-
-**Returns:** `1` if user confirmed, `0` if cancelled, negative on error.
-
-**Dialog features:**
-- Directory listing with `[D]` icons for folders, `|=` for files
-- Click or Enter to navigate into directories, `..` goes up
-- Double-click file to select (open) or type a filename (save)
-- Scrollable file list (up to 64 entries)
-- OK and Cancel buttons
-- Extension filter shown in title bar: `"Open (*.bmp)"`
-
-**Example:**
 ```c
-void main() {
+int main() {
+    char path[512];
     gfx2d_fullscreen_enter();
     gfx2d_init();
-
-    char path[128];
-
-    // Open dialog filtered to .bmp files
     if (file_dialog_open("/home", path, ".bmp") == 1) {
-        int spr = gfx2d_sprite_load(path);
-        if (spr >= 0) {
-            gfx2d_sprite_draw(spr, 0, 0);
+        if (bmp_decode_to_fb(path, 0, 0) == 0) {
             gfx2d_flip();
-            gfx2d_sprite_free(spr);
+            sleep_ms(1000);
         }
     }
-
     gfx2d_fullscreen_exit();
+    return 0;
 }
 ```
 
@@ -614,14 +600,17 @@ void draw_window(int x, int y, int w, int h, char *title) {
 | File | Purpose |
 |------|---------|
 | `src/kernel/gfx/drawing/gfx2d.h` | Public API header (including file dialogs) |
-| `src/kernel/gfx/drawing/gfx2d.cc` | Library implementation (including file dialog UI + event loop) |
+| `src/kernel/gfx/drawing/graphics.cc` | Drawing targets, clipping, shapes, text and blits |
+| `src/kernel/gfx/drawing/gfx2d.cc` | Surface allocation, frame timing, modal input and window ownership |
+| `src/kernel/gfx/assets/gfx2d_assets.cc` | Images, sprites and file selection |
+| `src/kernel/gui/ui.cc` | File dialog layout and drawing |
 | `src/kernel/gfx/images/bmp.h` | BMP encoding/decoding API header |
 | `src/kernel/gfx/images/bmp.cc` | BMP format implementation |
 | `src/kernel/fs/vfs/vfs_helpers.h` | High-level VFS convenience functions |
 | `src/kernel/fs/vfs/vfs_helpers.cc` | VFS helpers implementation |
-| `src/kernel/lang/cupidc/cupidc.cc` | Binding registration (~100 entries) |
+| `src/kernel/lang/cupidc/bindings/cupidc_desktop.cc` | Drawing and window bindings |
 | `cupidc_lex.cc` | `unsigned`, `typedef`, `const` keywords |
-| `cupidc_parse.cc` | Type parsing for new keywords |
+| `parser/cupidc_types.cc` | Parse type names and compute field offsets |
 
 ---
 

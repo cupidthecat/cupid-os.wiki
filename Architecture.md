@@ -199,7 +199,7 @@ core     → (nothing)
 ### Subsystems
 | Subsystem | Files | Purpose |
 |-----------|-------|---------|
-| Shell | `shell.cc/h` | interactive shell with CWD, REPL fallback, completion, pipes/redirects |
+| Shell | `shell.cc`, `shell_dispatch.cc`, `shell_builtins.cc` | Terminal input, JIT sessions, command lookup, completion and output redirection |
 | CupidScript | `cupidscript*.cc/h` | Bash-like scripting language |
 | Ed Editor | `ed.cc/h` | Unix ed(1) line editor |
 | VFS | `vfs.cc/h` | Virtual File System with mount table and path resolution |
@@ -213,7 +213,7 @@ core     → (nothing)
 | Process Mgr | `process.cc/h`, `src/kernel/scheduler/context_switch.asm` | Scheduler, context switching |
 | GUI | `gui.cc/h`, `desktop.cc/h`, `graphics.cc/h`, `font_8x8.cc/h` | Window manager, desktop |
 | Terminal | `terminal_app.cc/h` | GUI terminal application |
-| Notepad | `src/apps/editor/notepad/notepad.cc` | Text editor application (VFS file dialog) |
+| Notepad | `src/apps/editor/notepad/notepad.cc` | Editor and file dialogs. The three `notepad_*.h` headers handle edits, drawing and CTXT actions. |
 | Clipboard | `clipboard.cc/h` | System clipboard |
 | Calendar | `calendar.cc/h` | Calendar math, time/date formatting, popup state |
 

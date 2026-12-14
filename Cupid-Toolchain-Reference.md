@@ -12,6 +12,14 @@ Terminal, change to `/home/project` on a source work disk and run
 
 ## CupidC
 
+The preprocessor's lexer, macro expansion, conditional expressions, and
+directives live in `toolchain/cupidc/preprocessor`. `cupidc_pp.h` declares
+the preprocessing entry point.
+
+The frontend under `toolchain/cupidc/frontend` parses and checks the
+program. The IR modules lower the typed result, and the emitter under
+`toolchain/cupidc/emitter` writes an i386 object.
+
 The checked host compiler uses logical paths under `--root`. Use
 `--freestanding` for code that uses the Cupid OS headers and runtime.
 Add `-I` to search quoted and angle includes, `--include-angle` to search
@@ -43,6 +51,9 @@ to exit if another CupidC launch reports that the region is busy.
 
 ## CupidASM
 
+The source under `toolchain/cupidasm` has separate modules for parsing,
+section layout, and writing raw bytes or ELF32 objects.
+
 Use `-f bin` for raw bytes and `-f elf32` for relocatable objects.
 The bootloader example emits the full five-sector boot chain.
 
@@ -70,6 +81,9 @@ name. In Cupid OS, run an installed executable with
 `exec /home/project/src/user/build/hello.elf`.
 
 ## CupidDis
+
+The source under `toolchain/cupiddis` separates raw ranges, validation
+and report rendering. It uses the shared decoder under `toolchain/shared/x86`.
 
 Select `--headers`, `--sections`, `--symbols`, `--relocations` or
 `--disassemble` as needed. A raw file has no ELF mode or load address.

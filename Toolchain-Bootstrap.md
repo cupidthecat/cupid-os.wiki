@@ -12,6 +12,9 @@ For the Linux SDK, stage four builds the first worker. The worker reads
 the checkout, builds both sets of contracts and checks the i386 runtime.
 CupidBuild then checks the manifest and installs 22 executables. Windows
 uses WSL to build the SDK and native CupidBuild to install it.
+Both host verifiers read 53 object comparisons and 16 program comparisons.
+The CupidC object test links 34 modules with its driver. CupidDis links
+its driver with separate raw instruction and image tests.
 
 See [CupidBuild](CupidBuild) for commands and [Getting Started](Getting-Started)
 for host setup. Python runs the independent checks, including the build
@@ -41,6 +44,10 @@ Run from the repository root.
 
 The [ownership audit](https://github.com/cupidthecat/cupid-os/blob/bootstrap/cupid-self-hosting/docs/bootstrap/ACTIVE-SOURCE-AUDIT.md)
 shows which tool produces each part of the current build.
+
+When changing an SDK contract, run `make check-bootstrap-audit` from the
+checkout. It compares the worker's sources, compile time limits, output
+names and link order with the publisher's plans.
 
 `make sync-demos` and `make sync-user` call `image --existing-image` in
 the checked CupidBuild. The command stages the files on FAT16, keeps the
@@ -196,7 +203,8 @@ those formats. With two lines, it reads ELF32.
 
 Run `make -C bootstrap/guest guest-build` to build the guest CupidBuild
 executable with the checked host tools. This step runs without Python.
-The disk preparation script installs the result at `/b` on FAT16.
+Run the disk preparation script from the checkout. It reads the kernel
+and worker from `build/seed` and installs the worker at `/b` on FAT16.
 
 The editable work disk also includes the hosted Cupid tool sources and
 the OS sources outside the build plan under `/home/project`.
