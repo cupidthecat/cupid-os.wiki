@@ -2,6 +2,7 @@
   "files": [
     "Architecture.md",
     "Bootstrap-history.md",
+    "CTool.md",
     "Commands-cupidfetch.md",
     "Commands-rm.md",
     "Cupid-Toolchain-Reference.md",
@@ -10,7 +11,10 @@
     "CupidC-2D-Graphics-Library.md",
     "CupidC-Compiler.md",
     "CupidC-Language-Reference.md",
+    "CupidDis.md",
     "CupidDoc-CTXT.md",
+    "CupidLD.md",
+    "CupidObj.md",
     "CupidScript.md",
     "Debugging.md",
     "Desktop-Environment.md",
@@ -36,5 +40,5 @@
     "_Sidebar.md"
   ],
   "schema": 1,
-  "source_revision": "d91342696097801193db6b22df4d0198f6c87b35"
+  "source_revision": "5f1e42a210ac0d6fc4e92fde9e0f5454b0c0d12a"
 }
