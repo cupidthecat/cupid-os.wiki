@@ -43,6 +43,7 @@
     "Real-Hardware.md",
     "Rebuild-Cupid-OS.md",
     "Release-checks.md",
+    "Release-qualification.md",
     "Relink-a-Kernel.md",
     "Runtime-and-assets.md",
     "Runtime-behavior.md",
@@ -59,5 +60,5 @@
     "_Sidebar.md"
   ],
   "schema": 1,
-  "source_revision": "23c611f4e32eb1a1471528e47ae4a37bc8cadb78"
+  "source_revision": "3ff14c7645013ca9a12462b9dded1104d6a7f084"
 }
